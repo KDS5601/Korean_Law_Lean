@@ -5,10 +5,15 @@ namespace KoreanLaw
 inductive Code where
   | constitution | civil | criminal | commercial
   | civilProcedure | criminalProcedure | administrative
+  | october27 | itaewon | report112 | rescue119
+  | emergency119 | flightDecember29 | veterans1959 | dismissal1980
+  | soloEnterprise | pyeongChang2018
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
-  [.constitution, .civil, .criminal, .commercial, .civilProcedure, .criminalProcedure, .administrative]
+  [.constitution, .civil, .criminal, .commercial, .civilProcedure, .criminalProcedure, .administrative,
+    .october27, .itaewon, .report112, .rescue119, .emergency119,
+    .flightDecember29, .veterans1959, .dismissal1980, .soloEnterprise, .pyeongChang2018]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -18,6 +23,16 @@ def Code.title : Code → String
   | .civilProcedure => "민사소송법"
   | .criminalProcedure => "형사소송법"
   | .administrative => "행정기본법"
+  | .october27 => "10ㆍ27법난 피해자의 명예회복 등에 관한 법률"
+  | .itaewon => "10ㆍ29이태원참사 피해자 권리보장과 진상규명 및 재발방지를 위한 특별법"
+  | .report112 => "112신고의 운영 및 처리에 관한 법률"
+  | .rescue119 => "119구조ㆍ구급에 관한 법률"
+  | .emergency119 => "119긴급신고의 관리 및 운영에 관한 법률"
+  | .flightDecember29 => "12ㆍ29여객기참사 피해구제 및 지원 등을 위한 특별법"
+  | .veterans1959 => "1959년 12월 31일 이전에 퇴직한 군인의 퇴직급여금지급에 관한 특별법"
+  | .dismissal1980 => "1980년해직공무원의보상등에관한특별조치법"
+  | .soloEnterprise => "1인 창조기업 육성에 관한 법률"
+  | .pyeongChang2018 => "2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where
