@@ -85,6 +85,56 @@ import KoreanLaw.Source.NationalTerritory
 import KoreanLaw.Source.WaterManagement
 import KoreanLaw.Source.InternationalDevelopment
 import KoreanLaw.Source.Architecture
+import KoreanLaw.Source.HealthScreening
+import KoreanLaw.Source.SupplyChains
+import KoreanLaw.Source.PoliceWelfare
+import KoreanLaw.Source.Tourism
+import KoreanLaw.Source.SpatialData
+import KoreanLaw.Source.VeteransPolicy
+import KoreanLaw.Source.Heritage
+import KoreanLaw.Source.Standards
+import KoreanLaw.Source.SafetyEducation
+import KoreanLaw.Source.Leisure
+import KoreanLaw.Source.MilitaryMeals
+import KoreanLaw.Source.MilitaryWelfare
+import KoreanLaw.Source.MilitaryService
+import KoreanLaw.Source.WorkerWelfare
+import KoreanLaw.Source.RemoteEducation
+import KoreanLaw.Source.CulturalIndustry
+import KoreanLaw.Source.CivilDefense
+import KoreanLaw.Source.Communications
+import KoreanLaw.Source.Charges
+import KoreanLaw.Source.Forestry
+import KoreanLaw.Source.LifeSafety
+import KoreanLaw.Source.FirefighterWelfare
+import KoreanLaw.Source.Fisheries
+import KoreanLaw.Source.Sports
+import KoreanLaw.Source.FoodSafety
+import KoreanLaw.Source.ViolencePrevention
+import KoreanLaw.Source.Film
+import KoreanLaw.Source.Population
+import KoreanLaw.Source.HumanResources
+import KoreanLaw.Source.Qualifications
+import KoreanLaw.Source.Volunteering
+import KoreanLaw.Source.OverseasKoreans
+import KoreanLaw.Source.ForeignResidents
+import KoreanLaw.Source.ElectricityIndustry
+import KoreanLaw.Source.Telecommunications
+import KoreanLaw.Source.ProductSafety
+import KoreanLaw.Source.Housing
+import KoreanLaw.Source.Infrastructure
+import KoreanLaw.Source.IntellectualProperty
+import KoreanLaw.Source.TruthCommission
+import KoreanLaw.Source.Railways
+import KoreanLaw.Source.YoungAdults
+import KoreanLaw.Source.KoreanWave
+import KoreanLaw.Source.MaritimeSafety
+import KoreanLaw.Source.OceanPolicy
+import KoreanLaw.Source.Museums
+import KoreanLaw.Source.Disability
+import KoreanLaw.Source.OlderPersons
+import KoreanLaw.Source.PublicHealth
+import KoreanLaw.Source.YouthProtection
 
 namespace KoreanLaw
 
@@ -176,6 +226,56 @@ def edition : Code → Edition
   | .waterManagement => Source.WaterManagement.edition
   | .internationalDevelopment => Source.InternationalDevelopment.edition
   | .architecture => Source.Architecture.edition
+  | .healthScreening => Source.HealthScreening.edition
+  | .supplyChains => Source.SupplyChains.edition
+  | .policeWelfare => Source.PoliceWelfare.edition
+  | .tourism => Source.Tourism.edition
+  | .spatialData => Source.SpatialData.edition
+  | .veteransPolicy => Source.VeteransPolicy.edition
+  | .heritage => Source.Heritage.edition
+  | .standards => Source.Standards.edition
+  | .safetyEducation => Source.SafetyEducation.edition
+  | .leisure => Source.Leisure.edition
+  | .militaryMeals => Source.MilitaryMeals.edition
+  | .militaryWelfare => Source.MilitaryWelfare.edition
+  | .militaryService => Source.MilitaryService.edition
+  | .workerWelfare => Source.WorkerWelfare.edition
+  | .remoteEducation => Source.RemoteEducation.edition
+  | .culturalIndustry => Source.CulturalIndustry.edition
+  | .civilDefense => Source.CivilDefense.edition
+  | .communications => Source.Communications.edition
+  | .charges => Source.Charges.edition
+  | .forestry => Source.Forestry.edition
+  | .lifeSafety => Source.LifeSafety.edition
+  | .firefighterWelfare => Source.FirefighterWelfare.edition
+  | .fisheries => Source.Fisheries.edition
+  | .sports => Source.Sports.edition
+  | .foodSafety => Source.FoodSafety.edition
+  | .violencePrevention => Source.ViolencePrevention.edition
+  | .film => Source.Film.edition
+  | .population => Source.Population.edition
+  | .humanResources => Source.HumanResources.edition
+  | .qualifications => Source.Qualifications.edition
+  | .volunteering => Source.Volunteering.edition
+  | .overseasKoreans => Source.OverseasKoreans.edition
+  | .foreignResidents => Source.ForeignResidents.edition
+  | .electricityIndustry => Source.ElectricityIndustry.edition
+  | .telecommunications => Source.Telecommunications.edition
+  | .productSafety => Source.ProductSafety.edition
+  | .housing => Source.Housing.edition
+  | .infrastructure => Source.Infrastructure.edition
+  | .intellectualProperty => Source.IntellectualProperty.edition
+  | .truthCommission => Source.TruthCommission.edition
+  | .railways => Source.Railways.edition
+  | .youngAdults => Source.YoungAdults.edition
+  | .koreanWave => Source.KoreanWave.edition
+  | .maritimeSafety => Source.MaritimeSafety.edition
+  | .oceanPolicy => Source.OceanPolicy.edition
+  | .museums => Source.Museums.edition
+  | .disability => Source.Disability.edition
+  | .olderPersons => Source.OlderPersons.edition
+  | .publicHealth => Source.PublicHealth.edition
+  | .youthProtection => Source.YouthProtection.edition
 
 def article? (code : Code) (main : Nat) (sub : Nat := 0) : Option Article :=
   (edition code).find? main sub

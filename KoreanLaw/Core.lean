@@ -33,6 +33,23 @@ inductive Code where
   | cooperatives | scienceTechnology | intelligentInformatization
   | electronicDocuments | nationalTerritory | waterManagement
   | internationalDevelopment | architecture
+  | healthScreening | supplyChains | policeWelfare
+  | tourism | spatialData | veteransPolicy
+  | heritage | standards | safetyEducation
+  | leisure | militaryMeals | militaryWelfare
+  | militaryService | workerWelfare | remoteEducation
+  | culturalIndustry | civilDefense | communications
+  | charges | forestry | lifeSafety
+  | firefighterWelfare | fisheries | sports
+  | foodSafety | violencePrevention | film
+  | population | humanResources | qualifications
+  | volunteering | overseasKoreans | foreignResidents
+  | electricityIndustry | telecommunications | productSafety
+  | housing | infrastructure | intellectualProperty
+  | truthCommission | railways | youngAdults
+  | koreanWave | maritimeSafety | oceanPolicy
+  | museums | disability | olderPersons
+  | publicHealth | youthProtection
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -63,7 +80,20 @@ def Code.all : List Code :=
     .koreanLanguage, .consumers, .smallEnterprises,
     .cooperatives, .scienceTechnology, .intelligentInformatization,
     .electronicDocuments, .nationalTerritory, .waterManagement,
-    .internationalDevelopment, .architecture]
+    .internationalDevelopment, .architecture,
+    .healthScreening, .supplyChains, .policeWelfare, .tourism,
+    .spatialData, .veteransPolicy, .heritage, .standards,
+    .safetyEducation, .leisure, .militaryMeals, .militaryWelfare,
+    .militaryService, .workerWelfare, .remoteEducation, .culturalIndustry,
+    .civilDefense, .communications, .charges, .forestry,
+    .lifeSafety, .firefighterWelfare, .fisheries, .sports,
+    .foodSafety, .violencePrevention, .film, .population,
+    .humanResources, .qualifications, .volunteering, .overseasKoreans,
+    .foreignResidents, .electricityIndustry, .telecommunications, .productSafety,
+    .housing, .infrastructure, .intellectualProperty, .truthCommission,
+    .railways, .youngAdults, .koreanWave, .maritimeSafety,
+    .oceanPolicy, .museums, .disability, .olderPersons,
+    .publicHealth, .youthProtection]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -153,6 +183,56 @@ def Code.title : Code → String
   | .waterManagement => "물관리기본법"
   | .internationalDevelopment => "국제개발협력기본법"
   | .architecture => "건축기본법"
+  | .healthScreening => "건강검진기본법"
+  | .supplyChains => "경제안보를 위한 공급망 안정화 지원 기본법"
+  | .policeWelfare => "경찰공무원 보건안전 및 복지 기본법"
+  | .tourism => "관광기본법"
+  | .spatialData => "국가공간정보 기본법"
+  | .veteransPolicy => "국가보훈 기본법"
+  | .heritage => "국가유산기본법"
+  | .standards => "국가표준기본법"
+  | .safetyEducation => "국민 안전교육 진흥 기본법"
+  | .leisure => "국민여가활성화기본법"
+  | .militaryMeals => "군급식기본법"
+  | .militaryWelfare => "군인복지기본법"
+  | .militaryService => "군인의 지위 및 복무에 관한 기본법"
+  | .workerWelfare => "근로복지기본법"
+  | .remoteEducation => "디지털 기반의 원격교육 활성화 기본법"
+  | .culturalIndustry => "문화산업진흥 기본법"
+  | .civilDefense => "민방위기본법"
+  | .communications => "방송통신발전 기본법"
+  | .charges => "부담금관리 기본법"
+  | .forestry => "산림기본법"
+  | .lifeSafety => "생명안전기본법"
+  | .firefighterWelfare => "소방공무원 보건안전 및 복지 기본법"
+  | .fisheries => "수산업ㆍ어촌 발전 기본법"
+  | .sports => "스포츠기본법"
+  | .foodSafety => "식품안전기본법"
+  | .violencePrevention => "여성폭력방지기본법"
+  | .film => "영상진흥기본법"
+  | .population => "인구전략기본법"
+  | .humanResources => "인적자원개발 기본법"
+  | .qualifications => "자격기본법"
+  | .volunteering => "자원봉사활동 기본법"
+  | .overseasKoreans => "재외동포기본법"
+  | .foreignResidents => "재한외국인 처우 기본법"
+  | .electricityIndustry => "전기산업발전기본법"
+  | .telecommunications => "전기통신기본법"
+  | .productSafety => "제품안전기본법"
+  | .housing => "주거기본법"
+  | .infrastructure => "지속가능한 기반시설 관리 기본법"
+  | .intellectualProperty => "지식재산 기본법"
+  | .truthCommission => "진실ㆍ화해를 위한 과거사정리 기본법"
+  | .railways => "철도산업발전기본법"
+  | .youngAdults => "청년기본법"
+  | .koreanWave => "한류산업진흥 기본법"
+  | .maritimeSafety => "해사안전기본법"
+  | .oceanPolicy => "해양수산발전 기본법"
+  | .museums => "박물관 및 미술관 진흥법"
+  | .disability => "장애인복지법"
+  | .olderPersons => "노인복지법"
+  | .publicHealth => "국민건강증진법"
+  | .youthProtection => "청소년 보호법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

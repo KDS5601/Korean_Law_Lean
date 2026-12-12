@@ -106,9 +106,19 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 87) "수록 법령 수"
+  check (Code.all.length == 137) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
+  check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"
+  check (decide (YoungAdults.ageRule 19 False False ∧ YoungAdults.ageRule 34 False False ∧
+    ¬ YoungAdults.ageRule 18 False False ∧ ¬ YoungAdults.ageRule 35 False False)) "청년 연령 경계"
+  check (decide (YoungAdults.ageRule 35 True True ∧ ¬ YoungAdults.ageRule 35 True False ∧
+    ¬ YoungAdults.ageRule 35 False True)) "다른 법령ㆍ조례의 연령 기준"
+  check ((article? .youthProtection 2).any (·.text.contains "19세가 되는 해의 1월 1일")) "청소년 보호법 단서"
+  check (decide (YouthProtection.youth 18 False ∧ ¬ YouthProtection.youth 18 True ∧
+    ¬ YouthProtection.youth 19 True)) "청소년 보호법 연령 제외"
+  check (decide (YoungAdults.items24s4p4 False True False ∧
+    ¬ YoungAdults.items8p2 True True True False True True True)) "각 호의 선택과 필수 포함"
   check (!(edition .constitution).preamble.isEmpty) "헌법 전문"
   check ((article? .constitution 130).isSome) "헌법 제130조"
   check ((article? .civil 826 2).isSome) "민법 제826조의2"
