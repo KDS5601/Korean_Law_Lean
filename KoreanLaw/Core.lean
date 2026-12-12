@@ -12,6 +12,10 @@ inductive Code where
   | administrativeInvestigation | publicOrder | civilExecution
   | nonContentious | courtOrganization | nationalTaxes
   | localTaxes
+  | nationality | constitutionalCourt | nationalAssembly
+  | governmentOrganization | localAutonomy | nationalOfficials
+  | localOfficials | petition | informationDisclosure
+  | personalInformation
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -21,7 +25,11 @@ def Code.all : List Code :=
     .administrativeProcedure, .administrativeAppeals, .administrativeLitigation,
     .administrativeInvestigation, .publicOrder, .civilExecution,
     .nonContentious, .courtOrganization, .nationalTaxes,
-    .localTaxes]
+    .localTaxes,
+    .nationality, .constitutionalCourt, .nationalAssembly,
+    .governmentOrganization, .localAutonomy, .nationalOfficials,
+    .localOfficials, .petition, .informationDisclosure,
+    .personalInformation]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -51,6 +59,16 @@ def Code.title : Code → String
   | .courtOrganization => "법원조직법"
   | .nationalTaxes => "국세기본법"
   | .localTaxes => "지방세기본법"
+  | .nationality => "국적법"
+  | .constitutionalCourt => "헌법재판소법"
+  | .nationalAssembly => "국회법"
+  | .governmentOrganization => "정부조직법"
+  | .localAutonomy => "지방자치법"
+  | .nationalOfficials => "국가공무원법"
+  | .localOfficials => "지방공무원법"
+  | .petition => "청원법"
+  | .informationDisclosure => "공공기관의 정보공개에 관한 법률"
+  | .personalInformation => "개인정보 보호법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

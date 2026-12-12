@@ -26,7 +26,7 @@ private def checkEdition (code : Code) : IO Unit := do
   IO.println s!"{code.title}  본문 {e.articles.size}  삭제 표시 {(e.articles.filter (·.deleted)).size}  부칙 {e.addenda.size}"
 
 def main : IO Unit := do
-  check (Code.all.length == 27) "수록 법령 수"
+  check (Code.all.length == 37) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check (!(edition .constitution).preamble.isEmpty) "헌법 전문"

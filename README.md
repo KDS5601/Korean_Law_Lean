@@ -63,7 +63,7 @@ open KoreanLaw
 
 ### 분야별 일반법
 
-행정절차와 행정쟁송, 민사집행과 비송사건, 법원 조직, 국세와 지방세 등 각 분야에서 공통 기준이 되는 법률을 모았습니다. 이 분류는 열람을 위한 것이며 개별 사건에서의 우선순위를 정하지 않습니다.
+국적과 국가기관, 지방자치, 공무원, 청원, 정보공개와 개인정보 보호, 행정절차와 행정쟁송, 민사집행과 비송사건, 법원 조직, 국세와 지방세 등 각 분야에서 공통 기준이 되는 법률을 모았습니다. 이 분류는 열람을 위한 것이며 개별 사건에서의 우선순위를 정하지 않습니다.
 
 | 법령 | 시행일 | 본문 | 삭제 표시 | Lean 정의 |
 |---|---|---:|---:|---:|
@@ -77,6 +77,16 @@ open KoreanLaw
 | [법원조직법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290233&efYd=20261002) | 2026-10-02 | [132](KoreanLaw/Source/CourtOrganization.lean) | 2 | [11](KoreanLaw/CourtOrganization.lean) |
 | [국세기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289999&efYd=20261002) | 2026-10-02 | [142](KoreanLaw/Source/NationalTaxes.lean) | 11 | [12](KoreanLaw/NationalTaxes.lean) |
 | [지방세기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290139&efYd=20261002) | 2026-10-02 | [165](KoreanLaw/Source/LocalTaxes.lean) | 0 | [14](KoreanLaw/LocalTaxes.lean) |
+| [국적법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286415&efYd=20261203) | 2026-12-03 | [32](KoreanLaw/Source/Nationality.lean) | 0 | [14](KoreanLaw/Nationality.lean) |
+| [헌법재판소법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284151&efYd=20260312) | 2026-03-12 | [86](KoreanLaw/Source/ConstitutionalCourt.lean) | 1 | [17](KoreanLaw/ConstitutionalCourt.lean) |
+| [국회법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289167&efYd=20261002) | 2026-10-02 | [218](KoreanLaw/Source/NationalAssembly.lean) | 3 | [18](KoreanLaw/NationalAssembly.lean) |
+| [정부조직법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285135&efYd=20261002) | 2026-10-02 | [49](KoreanLaw/Source/GovernmentOrganization.lean) | 1 | [17](KoreanLaw/GovernmentOrganization.lean) |
+| [지방자치법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285291&efYd=20261015) | 2026-10-15 | [215](KoreanLaw/Source/LocalAutonomy.lean) | 0 | [16](KoreanLaw/LocalAutonomy.lean) |
+| [국가공무원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286457&efYd=20261203) | 2026-12-03 | [138](KoreanLaw/Source/NationalOfficials.lean) | 9 | [17](KoreanLaw/NationalOfficials.lean) |
+| [지방공무원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286499&efYd=20261203) | 2026-12-03 | [132](KoreanLaw/Source/LocalOfficials.lean) | 6 | [17](KoreanLaw/LocalOfficials.lean) |
+| [청원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=224695&efYd=20221223) | 2022-12-23 | [27](KoreanLaw/Source/Petition.lean) | 0 | [19](KoreanLaw/Petition.lean) |
+| [공공기관의 정보공개에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=251019&efYd=20231117) | 2023-11-17 | [33](KoreanLaw/Source/InformationDisclosure.lean) | 0 | [20](KoreanLaw/InformationDisclosure.lean) |
+| [개인정보 보호법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283839&efYd=20260911) | 2026-09-11 | [131](KoreanLaw/Source/PersonalInformation.lean) | 2 | [22](KoreanLaw/PersonalInformation.lean) |
 
 ### 기타 법률
 
@@ -95,9 +105,7 @@ open KoreanLaw
 | [1인 창조기업 육성에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281977&efYd=20260331) | 2026-03-31 | [24](KoreanLaw/Source/SoloEnterprise.lean) | 0 | [24](KoreanLaw/SoloEnterprise.lean) |
 | [2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) | 2024-10-22 | [99](KoreanLaw/Source/PyeongChang2018.lean) | 0 | [17](KoreanLaw/PyeongChang2018.lean) |
 
-총 **27개 법령**의 본문 5,769개 조문(삭제 표시 285개 포함)과 헌법 전문, 부칙 497건을 수록했습니다. 삭제 표시가 없는 5,484개 조문 중 550개에 개별 Lean 정의가 있습니다.
-
-본문과 항 10,971개 중 2,750개에서 조건을, 262개에서 예외 단서를 자동으로 분리했습니다. 한 항에 두 요소가 함께 있을 수 있습니다. 검토 후보는 4,987건입니다.
+총 **37개 법령**의 본문 6,830개 조문(삭제 표시 307개 포함)과 헌법 전문, 부칙 806건을 수록했습니다. 삭제 표시가 없는 6,523개 조문 중 727개에 개별 Lean 정의가 있습니다.
 
 ## 실행
 
@@ -124,7 +132,7 @@ open KoreanLaw
 ## 출처와 한계
 
 - [국가법령정보센터](https://www.law.go.kr/) 본문에서 줄바꿈과 공백을 정리하고 조 번호, 개정 주석, 삭제 표시를 유지합니다. 헌법 전문과 부칙은 별도 텍스트로 둡니다.
-- 평창 특별법 부칙에 이미지로 실린 표 두 개는 각 행을 읽어 당시의 법령명과 문구대로 옮겼습니다. 국세기본법과 지방세기본법의 산식 5개에는 원문 이미지의 LaTeX 대체 텍스트와 변수 설명을 사용했습니다. Lean 산식은 반올림 전 값을 유리수로 표현합니다.
+- 정부조직법과 평창 특별법 부칙에 이미지로 실린 표는 각각 17개와 2개로, 각 행을 읽어 당시의 법령명과 문구대로 옮겼습니다. 국세기본법과 지방세기본법의 산식 5개에는 원문 이미지의 LaTeX 대체 텍스트와 변수 설명을 사용했습니다. Lean 산식은 반올림 전 값을 유리수로 표현합니다.
 - 현행 법률에도 유효기간이 지난 조문이 남아 있을 수 있습니다. 예를 들어 [평창 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) 제정 부칙 제2조는 제5조 등 일부 조문의 유효기간을 2019년 3월 31일까지로 정했습니다.
 - [변환 스크립트](scripts/import_laws.py)는 시행본 번호와 시행일을 고정합니다. 원문 대조에는 Python 3.10 이상과 `beautifulsoup4`, `lxml`이 필요합니다. `python scripts/import_laws.py --check`로 다시 대조할 수 있습니다.
 - `lake test`는 자료의 구조와 조문 번호를 검사합니다. 형식화의 법적 타당성, 개별 조문의 유효기간, 경과규정 적용은 원문을 확인하세요.
