@@ -1,4 +1,4 @@
-import KoreanLaw.Source
+import KoreanLaw.Checked
 
 open KoreanLaw
 
@@ -6,7 +6,8 @@ private def usage : String :=
   "사용법  lake exe law [법령명] [조 번호 | 전문 | 부칙]\n" ++
   "예시    lake exe law 헌법 49\n" ++
   "        lake exe law 형사소송법 제275조의2\n" ++
-  "        lake exe law 검색 무죄"
+  "        lake exe law 검색 무죄\n" ++
+  "        lake exe law 오류"
 
 private def failWith (message : String) : IO UInt32 := do
   IO.eprintln s!"{message}\n{usage}"
@@ -33,6 +34,10 @@ def main (args : List String) : IO UInt32 := do
     for code in Code.all do IO.println (summary (edition code))
     IO.println s!"\n{usage}"
   | ["검색", query] => return ← search query
+  | ["오류"] =>
+    let report := Consistency.checkAll
+    IO.println report.summary
+    for finding in report.findings do IO.println finding.label
   | name :: rest =>
     let some code := Code.ofString? name | return ← failWith s!"등록되지 않은 법령입니다. {name}"
     let e := edition code

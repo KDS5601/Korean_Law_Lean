@@ -18,8 +18,8 @@ nav{padding-bottom:16px;border-bottom:1px solid #36514d}
 nav a{display:flex;padding:10px 13px;margin-bottom:3px;gap:11px;border-radius:8px;font-weight:550;font-size:15px}
 nav a:hover,#laws a:hover{color:#fff;background:#21433f}
 nav .selected,nav .selected:hover{background:#d5f2e4;color:#133e35;font-weight:700}
-#reviewCount{font:500 11px/1.7 ui-monospace,monospace;color:#f2d2a5;margin-left:auto;background:#ffffff12;border-radius:5px;padding:0 6px;letter-spacing:0}
-.selected #reviewCount{color:#135d4e;background:#badfce}
+nav a span{font:500 12px/1.7 ui-monospace,monospace;color:#bfdad1;margin-left:auto;background:#ffffff12;border-radius:5px;padding:0 6px;letter-spacing:0}
+nav .selected span{color:#135d4e;background:#badfce}
 .sideTitle{padding:19px 9px 11px;display:flex;align-items:center;justify-content:space-between;color:#c7d7d1;font-size:13px;font-weight:600}
 #totalLaws{font-size:12px;color:#99b7af;font-weight:400}
 .filter{display:flex;align-items:center;border:1px solid #45605c;background:#203e3a;padding:7px 10px;gap:6px;margin:0 3px 8px;border-radius:7px;color:#a6bfb9;font-size:13px}
@@ -131,7 +131,22 @@ footer{font-size:12.5px;color:var(--mute);margin-top:17px}
 .resultRef span{color:#59706a}
 .resultText{margin:7px 0 4px;color:#223936;font-size:15px;line-height:1.8}
 .tags{flex-wrap:wrap;margin-top:11px;gap:5px 8px;font-size:12px;color:#716c60}
-.warn{background:#fcf0dc;color:#885619}
+.warn{background:#eaf1f7;color:#37566c}
+.flag,.why{color:#395d76}
+.coverage{margin:22px 0 18px;padding:19px 22px;border-radius:12px;background:#e9f1ec;color:#1a4c42}
+.coverage h2{font-size:16px;letter-spacing:-.04em}
+.coverage dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0}
+.coverage dl>div{display:flex;flex-direction:column;padding:0}
+.coverage dt{width:auto;line-height:1.5;font-size:14px;color:#416459}
+.coverage dd{font-size:24px;font-weight:650;line-height:1.45;font-variant-numeric:tabular-nums}
+.coverage p{font-size:14px;color:#425f55}
+.checkFilters #selLaw{width:min(100%,360px);max-width:100%}
+.issue .resultRef strong{font-size:16px}
+.issue .resultText{font-size:16px}
+.issueSource{display:block;margin:12px 0 0;padding:5px 12px;border-left:3px solid #bdd8ce}
+.issueSource strong{display:flex;align-items:center;gap:6px;color:var(--green);font-size:14px}
+.issueSource span{display:block;margin-top:5px;font-family:var(--serif);font-size:16px;line-height:1.75}
+.issueSource:hover strong{text-decoration:underline}
 mark{background:#fae8ba;color:inherit}
 .result:hover,#found a:hover{background:#f1f8f5}
 dialog{border:0;border-radius:14px;width:min(670px,93vw);padding:0;box-shadow:0 14px 60px #0a231e44;color:var(--ink);max-height:85vh}
@@ -212,4 +227,9 @@ body:has(dialog[open]){overflow:hidden}
  .tags span:last-child{flex-basis:100%}
  .resultText{font-size:14px}
  .reviewHead{gap:6px}
+ .coverage{padding:16px}
+ .coverage dl{grid-template-columns:1fr 1fr}
+ .coverage dd{font-size:21px}
+ .checkFilters #selLaw{width:calc(100% - 62px)}
+ .modes button{flex-wrap:wrap;justify-content:center}
 }

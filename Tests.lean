@@ -1,11 +1,76 @@
-import KoreanLaw
+import KoreanLaw.Checked
 
-/-! 원문 자료와 문장 구조 분리 및 검토 목록의 선정 기준을 검사한다. -/
+/-! 원문 자료와 문장 구조 분리 및 자동 검사 규칙을 검사한다. -/
 
 open KoreanLaw
 
 private def check (ok : Bool) (message : String) : IO Unit :=
   unless ok do throw (IO.userError message)
+
+namespace Synthetic
+open KoreanLaw.Consistency
+
+private def impossibleAge (n : Nat) : Prop := 18 ≤ n ∧ n < 18
+private def possibleAge (n : Nat) : Prop := 18 ≤ n ∧ n ≤ 18
+private def impossibleGuard (n : Nat) (p : Prop) : Prop := n < 5 ∧ n ≥ 6 → p
+private def impossibleEffect (p : Prop) : Prop := p → ¬p
+private def negated (p q : Prop) : Prop := (p ∧ q) ∧ ¬p
+private def alternative (p : Prop) : Prop := p ∨ ¬p
+private def independent (m n : Nat) : Prop := m < 3 ∧ n ≥ 3
+
+open Lean Meta in
+run_meta do
+  for (name, expected) in [(``impossibleAge, true), (``possibleAge, false),
+      (``impossibleGuard, true), (``impossibleEffect, true), (``negated, true),
+      (``alternative, false), (``independent, false)] do
+    let .defnInfo d ← getConstInfo name | throwError "test definition missing"
+    let got ← lambdaTelescope d.value fun _ b => Consistency.DefinitionCheck.reason? b
+    unless got.isSome == expected do throwError "synthetic check failed for {name}"
+
+private def article (n : Nat) (text : String) (deleted := false) : Article :=
+  ⟨⟨n, 0⟩, deleted, "", "", #[⟨.body, text⟩]⟩
+
+private def fixture (code : Code) (articles : Array Article) : Edition :=
+  ⟨code, 0, "", "", "", articles, #[]⟩
+
+private def compareTwo (a b : String) : Report :=
+  scan [fixture .civil #[article 1 a], fixture .commercial #[article 1 b]]
+
+def checks : IO Unit := do
+  let action := "기관은 결과를 공개하여야 한다."
+  let ban := "기관은 결과를 공개하여서는 아니 된다."
+  let conflict := compareTwo action ban
+  check (conflict.findings.size == 1 && !conflict.findings[0]!.internal &&
+    conflict.findings[0]!.kind == .action) "다른 법률의 의무와 금지"
+  check ((compareTwo "담당자는 열람할 수 있다." "담당자는 열람할 수 없다.").findings.size == 1)
+    "명시적 허용과 금지"
+  let upper := "위원 수는 10명 이하로 한다."
+  check ((compareTwo upper "위원 수는 11명 이상으로 한다.").findings.size == 1) "수치 충돌"
+  check ((compareTwo upper "위원 수는 10명 이상으로 한다.").findings.isEmpty) "등호 경계"
+  for (a, b) in [(action, action), (action, "기관은 결과를 공개할 수 있다."),
+      (action, "위원은 결과를 공개할 수 없다."), ("필요한 경우에는 " ++ action, ban),
+      (action ++ " 다만, 비공개인 경우에는 그러하지 아니하다.", ban),
+      (upper, "직원 수는 11명 이상으로 한다."), (upper, "위원 수는 11회 이상으로 한다."),
+      ("대상은 법률로 정한다.", "제1조를 준용한다.")] do
+    check (compareTwo a b).findings.isEmpty "다른 적용 문맥 또는 양립 가능한 조건"
+  let paragraph : Article := { article 1 "" with lines :=
+    #[⟨.paragraph 1, "① " ++ action⟩, ⟨.paragraph 2, "② " ++ ban⟩] }
+  let one := scan [fixture .civil #[paragraph, article 2 ban true]]
+  check (one.findings.size == 1 && one.findings[0]!.internal &&
+    one.findings[0]!.first.paragraph == 1 && one.findings[0]!.second.any (·.paragraph == 2))
+    "한 조문 두 항과 삭제 조문 제외"
+  for s in ["위원 수는 10명 이상 9명 이하로 한다.",
+      "인원이 8명 이상이고 8명 미만인 경우에는 통지한다.",
+      "공개인 경우에는 통지한다. 다만, 공개인 경우에는 그러하지 아니하다."] do
+    let r := scan [fixture .civil #[article 1 s]]
+    check (r.findings.size == 1 && r.findings[0]!.internal) s
+  for s in ["위원 수는 10명 이상 10명 이하로 한다.", "인원이 8명 이상 또는 3명 이하인 경우에는 통지한다.",
+      "위원 수는 8명 이상 3회 이하로 한다.", "문장을 검토한다. 다른 문장을 읽는다."] do
+    check (scan [fixture .civil #[article 1 s]]).findings.isEmpty s
+  check (DefinitionCheck.location? "제12조의3제4항. 시험" == some (12, 3, 4)) "가지번호와 항"
+  check (definitions.examined > 0) "개별 명제 검사 연결"
+
+end Synthetic
 
 private def checkUnsplit (text : String) (connective sentence : Option String) : IO Unit := do
   let article : Article := ⟨⟨1, 0⟩, false, "", "", #[⟨.body, text⟩]⟩
@@ -31,6 +96,7 @@ private def checkEdition (code : Code) : IO Unit := do
   IO.println s!"{code.title}  본문 {e.articles.size}  삭제 표시 {(e.articles.filter (·.deleted)).size}  부칙 {e.addenda.size}"
 
 def main : IO Unit := do
+  Synthetic.checks
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none

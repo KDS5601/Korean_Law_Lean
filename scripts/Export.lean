@@ -1,4 +1,4 @@
-import KoreanLaw.Translation
+import KoreanLaw.Checked
 import Lean.Data.Json
 
 open KoreanLaw Lean
@@ -35,6 +35,20 @@ private def articleJson (a : Article) : Json := Id.run do
     ("path", toJson a.path), ("deleted", toJson a.deleted), ("clauses", Json.arr cs),
     ("lines", toJson (a.lines.map (·.text)))]
 
+private def refJson (r : Consistency.Ref) : Json :=
+  Json.mkObj [("seq", toJson (edition r.code).seq), ("num", toJson r.number.label),
+    ("paragraph", toJson r.paragraph)]
+
+private def findingJson (f : Consistency.Finding) : Json :=
+  Json.mkObj [("internal", toJson f.internal), ("kind", toJson f.kind.label),
+    ("first", refJson f.first), ("second", (f.second.map refJson).getD Json.null),
+    ("reason", toJson f.reason)]
+
+private def reportJson (r : Consistency.Report) : Json :=
+  Json.mkObj [("articles", toJson r.articles), ("clauses", toJson r.clauses),
+    ("rules", toJson r.rules), ("pairs", toJson r.pairs), ("definitions", toJson r.definitions),
+    ("findings", Json.arr (r.findings.map findingJson))]
+
 def main : IO Unit := do
   for code in Code.all do
     let e := edition code
@@ -43,3 +57,4 @@ def main : IO Unit := do
       ("preamble", toJson e.preamble), ("addenda", toJson e.addenda),
       ("articles", Json.arr (e.articles.map articleJson))]
     IO.println law.compress
+  IO.println (reportJson Consistency.checkAll).compress

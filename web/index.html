@@ -10,7 +10,11 @@
 <div id="shade"></div>
 <aside id="side" aria-label="법령과 화면 선택">
   <a class="brand" href="#read/61603/0"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7Q11 6 18 11Q25 6 33 7V26Q24 25 18 30Q12 25 3 26Z"/><path d="M18 11V30M7 12Q12 12 15 15M7 17Q12 17 15 20M21 21L25 13L29 21M23 17H27"/></svg>한국법 <span>Lean</span></a>
-  <nav><a id="readTab" href="#read" data-icon="book">조문 열람</a><a id="reviewTab" href="#review" data-icon="inspect">검토할 문장 <span id="reviewCount"></span></a></nav>
+  <nav>
+    <a id="readTab" href="#read" data-icon="book">조문 열람</a>
+    <a id="checksTab" href="#checks" data-icon="inspect">Lean 모순 검사 <span id="checksCount"></span></a>
+    <a id="reviewTab" href="#review" data-icon="tree">번역 상태 <span id="reviewCount" title="미분리 문장 수"></span></a>
+  </nav>
   <div class="sideTitle"><span>법령 목록</span><span id="totalLaws"></span></div>
   <label class="filter" data-icon="search"><input autocomplete="off" id="filter" placeholder="법령명으로 찾기" aria-label="법령명으로 찾기"></label>
   <div id="laws"></div>
@@ -26,6 +30,7 @@
 <dialog id="more"><div class="dialogTitle"><h2 id="moreTitle"></h2><button class="dismiss" aria-label="닫기" data-close data-icon="x"></button></div><div id="moreBody"></div></dialog>
 <div id="toast" role="status"></div>
 <script type="application/json" id="source">/*DATA*/</script>
+<script type="application/json" id="report">/*REPORT*/</script>
 <script>/*APP*/</script>
 </body>
 </html>

@@ -33,19 +33,29 @@ def attach_definitions(law):
 core = (ROOT / "KoreanLaw/Core.lean").read_text(encoding="utf-8")
 TITLES = {key[0].upper() + key[1:]: value for key, value in
           re.findall(r'^  \| \.(\w+) => "(.+)"$', core, re.M)}
-subprocess.run(["lake", "build", "KoreanLaw"], cwd=ROOT, check=True)
+subprocess.run(["lake", "build", "KoreanLaw.Checked"], cwd=ROOT, check=True)
 export = subprocess.check_output(["lake", "env", "lean", "--run", "scripts/Export.lean"],
                                  cwd=ROOT, encoding="utf-8")
 laws = [json.loads(line) for line in export.splitlines()]
+report = laws.pop()
 for law in laws:
     attach_definitions(law)
 if len(laws) != len(TITLES):
     raise ValueError("Check Code.all")
 articles = [a for law in laws for a in law["articles"]]
+if report["articles"] != sum(not a["deleted"] for a in articles) or not report["definitions"]:
+    raise ValueError("Incomplete Lean consistency scan")
+refs = {(law["seq"], a["num"]) for law in laws for a in law["articles"] if not a["deleted"]}
+for finding in report["findings"]:
+    for ref in [finding["first"], finding["second"]]:
+        if ref and (ref["seq"], ref["num"]) not in refs:
+            raise ValueError("Unresolved Lean consistency report location")
 payload = json.dumps(laws, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+diagnostics = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 page = (WEB / "index.html").read_text(encoding="utf-8")
 for token, file in [("/*STYLE*/", "style.css"), ("/*APP*/", "app.js")]:
     page = page.replace(token, (WEB / file).read_text(encoding="utf-8"))
 DIST.mkdir(exist_ok=True)
-(DIST / "index.html").write_text(page.replace("/*DATA*/", payload), encoding="utf-8")
+(DIST / "index.html").write_text(page.replace("/*REPORT*/", diagnostics).replace("/*DATA*/", payload),
+                                encoding="utf-8")
 print(len(laws), "법령", len(articles), "조문", sum("code" in a for a in articles), "개별 정의 수록 조문")
