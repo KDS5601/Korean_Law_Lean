@@ -1,0 +1,99 @@
+import KoreanLaw.Source
+
+/-!
+조·항의 문장 구조를 Lean으로 옮긴다. 원문의 일부만 떼어 법적 효과를 결정하지 않는다.
+한 문장에 단서가 붙은 경우를 제외하고, 복수 문장과 중첩 조건에는 분해를 시도하지 않는다.
+-/
+
+namespace KoreanLaw
+
+/-- 종결 표현을 구별한다. '할 수 있다'가 구체적으로 어떤 권한인지는 별개이다. -/
+inductive Ending where
+  | must | can | cannot | presumed | deemed | appliedMutatisMutandis | penalty | other
+  deriving Repr, BEq, Inhabited
+
+/-- 번호 없는 본문 또는 한 항. 열거된 호·목은 해당 본문과 함께 읽는다. -/
+structure Clause where
+  original : Line
+  items : Array Line := #[]
+  condition : Option String := none
+  exceptWhen : Option String := none
+  effect : String
+  ending : Ending := .other
+  deriving Repr, Inhabited
+
+namespace Clause
+
+private def endingOf (s : String) : Ending :=
+  if s.endsWith "야 한다." then .must
+  else if s.endsWith " 수 있다." then .can
+  else if s.endsWith " 수 없다." || s.endsWith "지 못한다." ||
+      s.endsWith "여서는 아니 된다." || s.endsWith "여서는 안 된다." then .cannot
+  else if s.endsWith " 추정한다." || s.endsWith " 추정된다." then .presumed
+  else if s.endsWith "로 본다." || s.endsWith " 간주한다." then .deemed
+  else if s.endsWith " 준용한다." then .appliedMutatisMutandis
+  else if s.endsWith " 처한다." then .penalty
+  else .other
+
+private def markers := [" 경우에는", " 때에는"]
+
+/-- '다만 … 그러하지 아니하다'처럼 앞 문장의 적용만 배제하는 단서. -/
+private def separateException (s : String) : String × Option String := Id.run do
+  for sep in [". 다만, ", ". 그러나 "] do
+    if let [main, tail] := s.splitOn sep then
+      if let [ex, ""] := tail.splitOn " 그러하지 아니하다." then
+        if !ex.contains "." && markers.any (ex.endsWith ·) then
+          return (main ++ ".", some ex)
+  return (s, none)
+
+/-- 괄호 안의 조건을 항 전체에 적용하지 않는다. -/
+private def separateCondition (s : String) : Option String × String := Id.run do
+  for marker in markers do
+    if let [before, after] := s.splitOn (marker ++ " ") then
+      if !before.isEmpty && !after.isEmpty &&
+          !markers.any (fun m => before.contains m || after.contains m) &&
+          !before.contains "(" && !before.contains "“" && !before.contains "「" then
+        return (some (before ++ marker), after)
+  return (none, s)
+
+/-- 원래의 항 번호와 개정 이력은 original에 남기고 문장 부분만 나눈다. -/
+private def readLine (line : Line) : Option Clause := do
+  let raw := match line.part with
+    | .paragraph _ => (line.text.drop 1).trimAscii.toString
+    | _ => line.text
+  let text := if raw.endsWith ">" then (raw.splitOn " <").headD raw else raw
+  guard (text != "삭제")
+  let (main, exceptWhen) := separateException text
+  if !main.endsWith "." || (main.dropEnd 1).toString.contains "." then
+    return { original := line, effect := text }
+  let (condition, effect) := separateCondition main
+  return { original := line, condition, exceptWhen, effect, ending := endingOf effect }
+
+/-- 각 문구의 의미는 원문과 열거 항목을 포함한 문맥에서 제공한다.
+단서가 성립할 때 반대 결론을 도출하지 않는다. -/
+def toProp (c : Clause) (fact : String → Prop) (result : Ending → String → Prop) : Prop :=
+  let conclusion := result c.ending c.effect
+  match c.condition, c.exceptWhen with
+  | some h, some ex => fact h ∧ ¬ fact ex → conclusion
+  | some h, none => fact h → conclusion
+  | none, some ex => ¬ fact ex → conclusion
+  | none, none => conclusion
+
+end Clause
+
+/-- 삭제된 조·항 및 개정 주석은 원문에서만 조회한다. -/
+def Article.clauses (a : Article) : Array Clause := Id.run do
+  if a.deleted then return #[]
+  let mut out := #[]
+  let mut current : Option Clause := none
+  for line in a.lines do
+    match line.part with
+    | .body | .paragraph _ =>
+      if let some c := current then out := out.push c
+      current := Clause.readLine line
+    | .note => continue
+    | _ => current := current.map fun c => { c with items := c.items.push line }
+  if let some c := current then out := out.push c
+  return out
+
+end KoreanLaw

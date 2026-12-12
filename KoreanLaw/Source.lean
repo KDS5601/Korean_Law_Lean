@@ -15,6 +15,16 @@ import KoreanLaw.Source.Veterans1959
 import KoreanLaw.Source.Dismissal1980
 import KoreanLaw.Source.SoloEnterprise
 import KoreanLaw.Source.PyeongChang2018
+import KoreanLaw.Source.AdministrativeProcedure
+import KoreanLaw.Source.AdministrativeAppeals
+import KoreanLaw.Source.AdministrativeLitigation
+import KoreanLaw.Source.AdministrativeInvestigation
+import KoreanLaw.Source.PublicOrder
+import KoreanLaw.Source.CivilExecution
+import KoreanLaw.Source.NonContentious
+import KoreanLaw.Source.CourtOrganization
+import KoreanLaw.Source.NationalTaxes
+import KoreanLaw.Source.LocalTaxes
 
 namespace KoreanLaw
 
@@ -36,6 +46,16 @@ def edition : Code → Edition
   | .dismissal1980 => Source.Dismissal1980.edition
   | .soloEnterprise => Source.SoloEnterprise.edition
   | .pyeongChang2018 => Source.PyeongChang2018.edition
+  | .administrativeProcedure => Source.AdministrativeProcedure.edition
+  | .administrativeAppeals => Source.AdministrativeAppeals.edition
+  | .administrativeLitigation => Source.AdministrativeLitigation.edition
+  | .administrativeInvestigation => Source.AdministrativeInvestigation.edition
+  | .publicOrder => Source.PublicOrder.edition
+  | .civilExecution => Source.CivilExecution.edition
+  | .nonContentious => Source.NonContentious.edition
+  | .courtOrganization => Source.CourtOrganization.edition
+  | .nationalTaxes => Source.NationalTaxes.edition
+  | .localTaxes => Source.LocalTaxes.edition
 
 def article? (code : Code) (main : Nat) (sub : Nat := 0) : Option Article :=
   (edition code).find? main sub

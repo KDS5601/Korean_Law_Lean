@@ -1,0 +1,42 @@
+import KoreanLaw.Translation
+import Lean.Data.Json
+
+open KoreanLaw Lean
+
+private def endingText : Ending → String
+  | .must => "의무"
+  | .can => "가능"
+  | .cannot => "금지·제한"
+  | .presumed => "추정"
+  | .deemed => "간주"
+  | .appliedMutatisMutandis => "준용"
+  | .penalty => "형벌"
+  | .other => ""
+
+private def clauseJson (c : Clause) (i : Nat) : Json :=
+  let paragraph := match c.original.part with
+    | .paragraph n => n
+    | _ => 0
+  Json.mkObj [("i", toJson i), ("n", toJson paragraph),
+    ("when", toJson c.condition), ("except", toJson c.exceptWhen),
+    ("effect", toJson c.effect), ("form", toJson (endingText c.ending))]
+
+private def articleJson (a : Article) : Json := Id.run do
+  let mut cs := #[]
+  let mut j := 0
+  for c in a.clauses do
+    while j < a.lines.size && a.lines[j]!.part != c.original.part do j := j + 1
+    cs := cs.push (clauseJson c j)
+    j := j + 1
+  return Json.mkObj [("num", toJson a.number.label), ("title", toJson a.heading),
+    ("path", toJson a.path), ("deleted", toJson a.deleted), ("clauses", Json.arr cs),
+    ("lines", toJson (a.lines.map (·.text)))]
+
+def main : IO Unit := do
+  for code in Code.all do
+    let e := edition code
+    let law := Json.mkObj [("name", toJson code.title), ("seq", toJson e.seq),
+      ("date", toJson e.effective), ("url", toJson e.url), ("description", toJson e.description),
+      ("preamble", toJson e.preamble), ("addenda", toJson e.addenda),
+      ("articles", Json.arr (e.articles.map articleJson))]
+    IO.println law.compress

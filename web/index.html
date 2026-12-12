@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국법 Lean · 조문 열람</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="shade"></div>
+<aside id="side" aria-label="법령과 화면 선택">
+  <a class="brand" href="#read/61603/0"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7Q11 6 18 11Q25 6 33 7V26Q24 25 18 30Q12 25 3 26Z"/><path d="M18 11V30M7 12Q12 12 15 15M7 17Q12 17 15 20M21 21L25 13L29 21M23 17H27"/></svg>한국법 <span>Lean</span></a>
+  <nav><a id="readTab" href="#read" data-icon="book">조문 열람</a><a id="reviewTab" href="#review" data-icon="inspect">검토할 문장 <span id="reviewCount"></span></a></nav>
+  <div class="sideTitle"><span>법령 목록</span><span id="totalLaws"></span></div>
+  <label class="filter" data-icon="search"><input autocomplete="off" id="filter" placeholder="법령명으로 찾기" aria-label="법령명으로 찾기"></label>
+  <div id="laws"></div>
+  <a class="repo" href="https://github.com/KDS5601/Korean_Law_Lean" target="_blank" rel="noopener" data-icon="git">GitHub 저장소<span data-icon="external"></span></a>
+</aside>
+<div id="workspace">
+  <header><button class="mobile" id="toggle" aria-label="법령 목록" data-icon="menu"></button><div id="crumbs"></div>
+    <button class="searchBtn" id="openSearch" data-icon="search" aria-label="전체 법령 검색"><span>조문 번호 또는 내용 검색</span><kbd>/</kbd></button>
+  </header>
+  <main id="main"></main>
+</div>
+<dialog id="searchBox"><div class="searchRow" data-icon="search"><input type="search" id="query" autocomplete="off" placeholder="법령명, 조 번호, 본문 검색" aria-label="검색어"><button class="dismiss" aria-label="닫기" data-close data-icon="x"></button></div><div id="found"></div></dialog>
+<dialog id="more"><div class="dialogTitle"><h2 id="moreTitle"></h2><button class="dismiss" aria-label="닫기" data-close data-icon="x"></button></div><div id="moreBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="application/json" id="source">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

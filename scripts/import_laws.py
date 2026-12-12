@@ -31,6 +31,16 @@ EDITIONS = [
     ("Dismissal1980", "1980년해직공무원의보상등에관한특별조치법", 3274, "19890329", 6, 6, 0, 1),
     ("SoloEnterprise", "1인 창조기업 육성에 관한 법률", 281977, "20260331", 23, 24, 0, 9),
     ("PyeongChang2018", "2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법", 265869, "20241022", 92, 99, 0, 38),
+    ("AdministrativeProcedure", "행정절차법", 239291, "20230324", 56, 70, 0, 15),
+    ("AdministrativeAppeals", "행정심판법", 249041, "20230321", 61, 65, 0, 8),
+    ("AdministrativeLitigation", "행정소송법", 285913, "20260512", 46, 46, 1, 11),
+    ("AdministrativeInvestigation", "행정조사기본법", 285391, "20261208", 29, 29, 0, 7),
+    ("PublicOrder", "질서위반행위규제법", 290635, "20261002", 57, 61, 0, 9),
+    ("CivilExecution", "민사집행법", 268837, "20260201", 312, 313, 1, 14),
+    ("NonContentious", "비송사건절차법", 290717, "20261002", 251, 288, 131, 25),
+    ("CourtOrganization", "법원조직법", 290233, "20261002", 82, 132, 2, 51),
+    ("NationalTaxes", "국세기본법", 289999, "20261002", 90, 142, 11, 76),
+    ("LocalTaxes", "지방세기본법", 290139, "20261002", 154, 165, 0, 21),
 ]
 
 # Rows 245 and 246 in two images, retained in their historical wording.
@@ -101,6 +111,14 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
         if image.get("alt") == "위임행정규칙" and image.find_parent("div", class_="btn_rule"):
             continue
         key = image["src"].split("flSeq=")[-1]
+        alt = image.get("alt", "")
+        if alt.startswith("@@LATEX@@"):
+            # Preserve the official accessible formula and the definitions of its variables.
+            formula, end, definitions = alt.removeprefix("@@LATEX@@").partition("@@/LATEX@@")
+            if not end or not formula:
+                raise ValueError(f"Incomplete formula in {key}")
+            image.replace_with("\n" + formula + definitions + "\n")
+            continue
         if key not in TABLES:
             raise ValueError(f"Check for text in {image['src']}")
         image.replace_with("\n".join(TABLES[key]))

@@ -4,6 +4,23 @@
 
 현재는 **조문을 옮기는 단계**입니다. 법령 사이의 충돌을 판정하거나 우선 적용할 조문을 선택하지 않습니다.
 
+## 열람 페이지
+
+저장소에서 [Lean 4](https://lean-lang.org/install/)와 Python 3.10 이상으로 다음 명령을 실행합니다.
+
+```sh
+python scripts/build_site.py
+```
+
+생성된 `dist/index.html`을 브라우저에서 여세요. 원문, 부칙, Lean 코드와 검색 기능을 한 파일에 담아 오프라인에서도 읽을 수 있습니다. 외부 출처 링크를 열 때는 인터넷이 필요합니다.
+
+- **조문 열람**에서 법령을 선택하고 조 번호를 누르면 원하는 조로 이동합니다. `/` 키로 전체 검색을 열고 `민법 제119조`, `무죄로 추정`, `ageOfMajority`처럼 검색할 수 있습니다.
+- **개별 정의**에는 해당 조문에서 직접 옮긴 Lean 코드가 표시됩니다. 공통 정의와 자료형은 연결된 모듈에서 확인하세요. 개별 정의를 작성하지 않은 조문에는 **구조 조회** 예제가 표시됩니다.
+- **검토할 문장**에서는 조건과 단서가 복잡한 문장, 해석이 필요한 표현, 여러 문장이 이어지는 항, 준용·위임 표현 및 구조가 분리되지 않은 문장을 모아 봅니다. 법령과 사유를 선택하고 결과를 누르면 원문에서 해당 위치가 강조됩니다.
+- **개별 정의 없는 조문**에는 삭제 표시를 제외하고 아직 별도 정의를 작성하지 않은 조문을 모았습니다.
+
+[페이지 생성기](scripts/build_site.py)는 [Lean이 출력한 조문 자료](scripts/Export.lean)와 각 모듈의 조 번호 주석을 연결합니다. [검토 후보](web/app.js)는 문구를 기준으로 자동 선별하므로 누락이나 오분류가 있을 수 있습니다. 집계 단위는 번호 없는 본문 또는 한 항입니다. 호와 목은 해당 본문이나 항에 속합니다.
+
 ## 조문 읽기
 
 `KoreanLaw/Source`에는 국가법령정보센터의 시행본을 조·항·호·목 단위로 수록합니다.
@@ -13,6 +30,18 @@
 ```lean
 abbrev ageOfMajority (age : Nat) := 19 ≤ age
 ```
+
+[문장 구조](KoreanLaw/Translation.lean)는 삭제되지 않은 조문에서 본문과 항을 읽고 조건, 예외 단서, 효과 및 종결 표현을 구별합니다. 예컨대 민법 제119조는 대리인이 여러 명이라는 조건과 법률 또는 수권행위로 달리 정한 경우의 예외를 포함합니다.
+
+```lean
+import KoreanLaw
+open KoreanLaw
+
+#eval (article? .civil 119).map (·.clauses)
+#check Clause.toProp
+```
+
+`Clause.toProp`은 조건과 효과 문구의 의미를 입력받습니다. 조건과 단서가 함께 있으면 `조건 ∧ ¬ 예외 → 효과`로 옮깁니다. 단서가 성립하는 경우의 결과는 추론하지 않습니다. 문장을 분리하기 어려우면 원문을 유지합니다.
 
 ## 수록 범위
 
@@ -32,7 +61,24 @@ abbrev ageOfMajority (age : Nat) := 19 ≤ age
 | [형사소송법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290189&efYd=20261002) | 2026-10-02 | [617](KoreanLaw/Source/CriminalProcedure.lean) | 13 | [31](KoreanLaw/CriminalProcedure.lean) |
 | [행정기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=269955&efYd=20260319) | 2026-03-19 | [41](KoreanLaw/Source/Administrative.lean) | 0 | [41](KoreanLaw/Administrative.lean) |
 
-### 추가 법률
+### 분야별 일반법
+
+행정절차와 행정쟁송, 민사집행과 비송사건, 법원 조직, 국세와 지방세 등 각 분야에서 공통 기준이 되는 법률을 모았습니다. 이 분류는 열람을 위한 것이며 개별 사건에서의 우선순위를 정하지 않습니다.
+
+| 법령 | 시행일 | 본문 | 삭제 표시 | Lean 정의 |
+|---|---|---:|---:|---:|
+| [행정절차법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=239291&efYd=20230324) | 2023-03-24 | [70](KoreanLaw/Source/AdministrativeProcedure.lean) | 0 | [12](KoreanLaw/AdministrativeProcedure.lean) |
+| [행정심판법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=249041&efYd=20230321) | 2023-03-21 | [65](KoreanLaw/Source/AdministrativeAppeals.lean) | 0 | [13](KoreanLaw/AdministrativeAppeals.lean) |
+| [행정소송법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285913&efYd=20260512) | 2026-05-12 | [46](KoreanLaw/Source/AdministrativeLitigation.lean) | 1 | [12](KoreanLaw/AdministrativeLitigation.lean) |
+| [행정조사기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285391&efYd=20261208) | 2026-12-08 | [29](KoreanLaw/Source/AdministrativeInvestigation.lean) | 0 | [10](KoreanLaw/AdministrativeInvestigation.lean) |
+| [질서위반행위규제법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290635&efYd=20261002) | 2026-10-02 | [61](KoreanLaw/Source/PublicOrder.lean) | 0 | [10](KoreanLaw/PublicOrder.lean) |
+| [민사집행법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268837&efYd=20260201) | 2026-02-01 | [313](KoreanLaw/Source/CivilExecution.lean) | 1 | [11](KoreanLaw/CivilExecution.lean) |
+| [비송사건절차법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290717&efYd=20261002) | 2026-10-02 | [288](KoreanLaw/Source/NonContentious.lean) | 131 | [11](KoreanLaw/NonContentious.lean) |
+| [법원조직법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290233&efYd=20261002) | 2026-10-02 | [132](KoreanLaw/Source/CourtOrganization.lean) | 2 | [11](KoreanLaw/CourtOrganization.lean) |
+| [국세기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289999&efYd=20261002) | 2026-10-02 | [142](KoreanLaw/Source/NationalTaxes.lean) | 11 | [12](KoreanLaw/NationalTaxes.lean) |
+| [지방세기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290139&efYd=20261002) | 2026-10-02 | [165](KoreanLaw/Source/LocalTaxes.lean) | 0 | [14](KoreanLaw/LocalTaxes.lean) |
+
+### 기타 법률
 
 [국가법령정보센터 현행법령 목록](https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=15&tabMenuId=81&lsCls=AA1&outmax=60)에서 시행 예정본을 제외하고 법령명 오름차순으로 처음 10개 법률을 골랐습니다.
 
@@ -49,7 +95,9 @@ abbrev ageOfMajority (age : Nat) := 19 ≤ age
 | [1인 창조기업 육성에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281977&efYd=20260331) | 2026-03-31 | [24](KoreanLaw/Source/SoloEnterprise.lean) | 0 | [24](KoreanLaw/SoloEnterprise.lean) |
 | [2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) | 2024-10-22 | [99](KoreanLaw/Source/PyeongChang2018.lean) | 0 | [17](KoreanLaw/PyeongChang2018.lean) |
 
-총 17개 법령의 본문 4,458개 조문(삭제 표시 139개 포함)과 헌법 전문, 부칙 260건을 수록했습니다. 이 중 본문 434개 조문에 별도 Lean 정의가 있습니다.
+총 **27개 법령**의 본문 5,769개 조문(삭제 표시 285개 포함)과 헌법 전문, 부칙 497건을 수록했습니다. 삭제 표시가 없는 5,484개 조문 중 550개에 개별 Lean 정의가 있습니다.
+
+본문과 항 10,971개 중 2,750개에서 조건을, 262개에서 예외 단서를 자동으로 분리했습니다. 한 항에 두 요소가 함께 있을 수 있습니다. 검토 후보는 4,987건입니다.
 
 ## 실행
 
@@ -59,6 +107,7 @@ abbrev ageOfMajority (age : Nat) := 19 ≤ age
 lake build
 lake test
 lake exe law 헌법 49
+lake exe law 국세기본법 27
 lake exe law 형사소송법 제275조의2
 lake exe law "1인 창조기업 육성에 관한 법률" 2
 lake exe law 검색 "무죄로 추정"
@@ -75,7 +124,7 @@ open KoreanLaw
 ## 출처와 한계
 
 - [국가법령정보센터](https://www.law.go.kr/) 본문에서 줄바꿈과 공백을 정리하고 조 번호, 개정 주석, 삭제 표시를 유지합니다. 헌법 전문과 부칙은 별도 텍스트로 둡니다.
-- 평창 특별법 부칙에 이미지로 실린 표 두 개는 각 행을 읽어 당시의 법령명과 문구대로 옮겼습니다.
+- 평창 특별법 부칙에 이미지로 실린 표 두 개는 각 행을 읽어 당시의 법령명과 문구대로 옮겼습니다. 국세기본법과 지방세기본법의 산식 5개에는 원문 이미지의 LaTeX 대체 텍스트와 변수 설명을 사용했습니다. Lean 산식은 반올림 전 값을 유리수로 표현합니다.
 - 현행 법률에도 유효기간이 지난 조문이 남아 있을 수 있습니다. 예를 들어 [평창 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) 제정 부칙 제2조는 제5조 등 일부 조문의 유효기간을 2019년 3월 31일까지로 정했습니다.
 - [변환 스크립트](scripts/import_laws.py)는 시행본 번호와 시행일을 고정합니다. 원문 대조에는 Python 3.10 이상과 `beautifulsoup4`, `lxml`이 필요합니다. `python scripts/import_laws.py --check`로 다시 대조할 수 있습니다.
 - `lake test`는 자료의 구조와 조문 번호를 검사합니다. 형식화의 법적 타당성, 개별 조문의 유효기간, 경과규정 적용은 원문을 확인하세요.

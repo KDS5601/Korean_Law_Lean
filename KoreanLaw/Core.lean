@@ -8,12 +8,20 @@ inductive Code where
   | october27 | itaewon | report112 | rescue119
   | emergency119 | flightDecember29 | veterans1959 | dismissal1980
   | soloEnterprise | pyeongChang2018
+  | administrativeProcedure | administrativeAppeals | administrativeLitigation
+  | administrativeInvestigation | publicOrder | civilExecution
+  | nonContentious | courtOrganization | nationalTaxes
+  | localTaxes
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
   [.constitution, .civil, .criminal, .commercial, .civilProcedure, .criminalProcedure, .administrative,
     .october27, .itaewon, .report112, .rescue119, .emergency119,
-    .flightDecember29, .veterans1959, .dismissal1980, .soloEnterprise, .pyeongChang2018]
+    .flightDecember29, .veterans1959, .dismissal1980, .soloEnterprise, .pyeongChang2018,
+    .administrativeProcedure, .administrativeAppeals, .administrativeLitigation,
+    .administrativeInvestigation, .publicOrder, .civilExecution,
+    .nonContentious, .courtOrganization, .nationalTaxes,
+    .localTaxes]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -33,6 +41,16 @@ def Code.title : Code → String
   | .dismissal1980 => "1980년해직공무원의보상등에관한특별조치법"
   | .soloEnterprise => "1인 창조기업 육성에 관한 법률"
   | .pyeongChang2018 => "2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법"
+  | .administrativeProcedure => "행정절차법"
+  | .administrativeAppeals => "행정심판법"
+  | .administrativeLitigation => "행정소송법"
+  | .administrativeInvestigation => "행정조사기본법"
+  | .publicOrder => "질서위반행위규제법"
+  | .civilExecution => "민사집행법"
+  | .nonContentious => "비송사건절차법"
+  | .courtOrganization => "법원조직법"
+  | .nationalTaxes => "국세기본법"
+  | .localTaxes => "지방세기본법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where
