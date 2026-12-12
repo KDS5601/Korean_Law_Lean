@@ -1,0 +1,19 @@
+name = "KoreanLaw"
+version = "0.1.0"
+defaultTargets = ["KoreanLaw", "law"]
+testDriver = "checks"
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "KoreanLaw"
+
+[[lean_exe]]
+name = "law"
+root = "Main"
+
+[[lean_exe]]
+name = "checks"
+root = "Tests"

@@ -1,2 +1,62 @@
-# Korean_Law_Lean
-한국법을 Lean으로 번역, 구조내 모순을 밝히고, 법 이용을 편리하게 변경
+# Korean Law in Lean
+
+대한민국 법령을 Lean 4로 형식화해 조문 간의 모순을 찾고, 누구나 법을 더 쉽게 이해하고 활용할 수 있도록 돕습니다.
+
+현재는 **조문을 옮기는 단계**입니다. 법령 사이의 충돌을 판정하거나 우선 적용할 조문을 선택하지 않습니다.
+
+## 조문 읽기
+
+`KoreanLaw/Source`에는 국가법령정보센터의 시행본을 조·항·호·목 단위로 수록합니다.
+각 법령의 **Lean 정의** 파일에는 조문에 명시된 조건, 예외, 수치 등을 논리식이나 자료형으로 옮깁니다.
+예를 들어 민법 제4조의 성년 기준은 만 나이 `age`에 대해 다음과 같이 씁니다.
+
+```lean
+abbrev ageOfMajority (age : Nat) := 19 ≤ age
+```
+
+## 수록 범위
+
+2026년 12월 12일 기준입니다. 법령명을 누르면 해당 시행본이 열립니다.
+본문 수에는 가지번호와 삭제 표시가 포함됩니다. 정의 수는 조문의 일부라도 별도 정의로 옮긴 **조 번호의 수**입니다.
+한 조의 모든 항과 예외를 형식화했다는 뜻은 아닙니다.
+
+### 육법과 행정기본법
+
+| 법령 | 시행일 | 본문 | 삭제 표시 | Lean 정의 |
+|---|---|---:|---:|---:|
+| [대한민국헌법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=61603&efYd=19880225) | 1988-02-25 | [130](KoreanLaw/Source/Constitution.lean) | 0 | [130](KoreanLaw/Constitution.lean) |
+| [민법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284415&efYd=20260317) | 2026-03-17 | [1,193](KoreanLaw/Source/Civil.lean) | 77 | [35](KoreanLaw/Civil.lean) |
+| [형법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290185&efYd=20261002) | 2026-10-02 | [402](KoreanLaw/Source/Criminal.lean) | 7 | [18](KoreanLaw/Criminal.lean) |
+| [상법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273629&efYd=20260910) | 2026-09-10 | [1,186](KoreanLaw/Source/Commercial.lean) | 41 | [18](KoreanLaw/Commercial.lean) |
+| [민사소송법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290113&efYd=20261002) | 2026-10-02 | [523](KoreanLaw/Source/CivilProcedure.lean) | 0 | [19](KoreanLaw/CivilProcedure.lean) |
+| [형사소송법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290189&efYd=20261002) | 2026-10-02 | [617](KoreanLaw/Source/CriminalProcedure.lean) | 13 | [31](KoreanLaw/CriminalProcedure.lean) |
+| [행정기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=269955&efYd=20260319) | 2026-03-19 | [41](KoreanLaw/Source/Administrative.lean) | 0 | [41](KoreanLaw/Administrative.lean) |
+
+총 7개 법령의 본문 4,092개 조문(삭제 표시 138개 포함)과 헌법 전문, 부칙 176건을 수록했습니다. 이 중 본문 292개 조문에 별도 Lean 정의가 있습니다.
+
+## 실행
+
+[Lean 설치](https://lean-lang.org/install/) 후 저장소에서 실행합니다. Lean 버전은 [lean-toolchain](lean-toolchain)에 고정돼 있습니다.
+
+```sh
+lake build
+lake test
+lake exe law 헌법 49
+lake exe law 형사소송법 제275조의2
+lake exe law 검색 "무죄로 추정"
+```
+
+```lean
+import KoreanLaw
+open KoreanLaw
+
+#eval (article? .civil 4).map (·.text)
+#check Constitution.ordinary
+```
+
+## 출처와 한계
+
+- [국가법령정보센터](https://www.law.go.kr/) 본문에서 줄바꿈과 공백을 정리하고 조 번호, 개정 주석, 삭제 표시를 유지합니다. 헌법 전문과 부칙은 별도 텍스트로 둡니다.
+- [변환 스크립트](scripts/import_laws.py)는 시행본 번호와 시행일을 고정합니다. 원문 대조에는 Python 3.10 이상과 `beautifulsoup4`, `lxml`이 필요합니다. `python scripts/import_laws.py --check`로 다시 대조할 수 있습니다.
+- `lake test`는 자료의 구조와 조문 번호를 검사합니다. 형식화의 법적 타당성, 개별 조문의 유효기간, 경과규정 적용은 원문을 확인하세요.
+- 직접 작성한 코드에는 [Apache License 2.0](LICENSE)을 적용합니다. 인용한 법령 원문은 [저작권법 제7조](https://www.law.go.kr/법령/저작권법/제7조)를 참조하세요.
