@@ -1,11 +1,16 @@
 import KoreanLaw
 
-/-! 원문 자료의 누락·중복 및 조문 번호만 검사한다. -/
+/-! 원문 자료와 문장 구조 분리 및 검토 목록의 선정 기준을 검사한다. -/
 
 open KoreanLaw
 
 private def check (ok : Bool) (message : String) : IO Unit :=
   unless ok do throw (IO.userError message)
+
+private def checkUnsplit (text : String) (connective sentence : Option String) : IO Unit := do
+  let article : Article := ⟨⟨1, 0⟩, false, "", "", #[⟨.body, text⟩]⟩
+  let some c := article.clauses[0]? | throw (IO.userError "문장 분리 실패")
+  check (c.unsplitConnective? == connective && c.unsplitSentence? == sentence) text
 
 private def checkEdition (code : Code) : IO Unit := do
   let e := edition code
@@ -26,6 +31,15 @@ private def checkEdition (code : Code) : IO Unit := do
   IO.println s!"{code.title}  본문 {e.articles.size}  삭제 표시 {(e.articles.filter (·.deleted)).size}  부칙 {e.addenda.size}"
 
 def main : IO Unit := do
+  checkUnsplit "상당한 기간을 둔다." none none
+  checkUnsplit "요건은 법률로 정한다." none none
+  checkUnsplit "제1조를 준용한다." none none
+  checkUnsplit "정당한 사유가 있는 경우에는 기한을 연장할 수 있다." none none
+  checkUnsplit "신청한다. 다만, 부득이한 사유가 있는 때에는 그러하지 아니하다." none none
+  checkUnsplit "2026. 1. 1.부터 시행한다." none none
+  checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
+  checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
+  checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
   check (Code.all.length == 37) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c

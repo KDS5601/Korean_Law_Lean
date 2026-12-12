@@ -69,6 +69,22 @@ private def readLine (line : Line) : Option Clause := do
   let (condition, effect) := separateCondition main
   return { original := line, condition, exceptWhen, effect, ending := endingOf effect }
 
+/-- 이미 분리한 조건과 단서는 제외하고, 효과에 남은 연결 표현만 찾는다. -/
+def unsplitConnective? (c : Clause) : Option String := do
+  let cues := markers.map (· ++ " ") ++
+    ["다만, ", "다만 ", "그러나 ", "제외하고는 ", "에도 불구하고 "]
+  let cue ← cues.find? (fun cue => c.effect.contains cue)
+  return cue.trimAscii.toString
+
+/-- 한 효과에 둘 이상의 문장이 남은 경우, 강조할 다음 문장을 돌려준다.
+날짜나 번호 안의 마침표는 문장 경계로 세지 않는다. -/
+def unsplitSentence? (c : Clause) : Option String := Id.run do
+  let parts := (c.effect.replace "\n" " ").splitOn ". "
+  for before in parts, after in parts.drop 1 do
+    if (before.endsWith "다" || before.endsWith "요") && !after.trimAscii.isEmpty then
+      return some after.trimAscii.toString
+  return none
+
 /-- 각 문구의 의미는 원문과 열거 항목을 포함한 문맥에서 제공한다.
 단서가 성립할 때 반대 결론을 도출하지 않는다. -/
 def toProp (c : Clause) (fact : String → Prop) (result : Ending → String → Prop) : Prop :=

@@ -17,8 +17,11 @@ private def clauseJson (c : Clause) (i : Nat) : Json :=
   let paragraph := match c.original.part with
     | .paragraph n => n
     | _ => 0
+  let unsplit := [("connective", c.unsplitConnective?), ("sentence", c.unsplitSentence?)]
+    |>.filterMap fun (key, part) => part.map fun s => (key, toJson s)
   Json.mkObj [("i", toJson i), ("n", toJson paragraph),
     ("when", toJson c.condition), ("except", toJson c.exceptWhen),
+    ("unsplit", Json.mkObj unsplit),
     ("effect", toJson c.effect), ("form", toJson (endingText c.ending))]
 
 private def articleJson (a : Article) : Json := Id.run do

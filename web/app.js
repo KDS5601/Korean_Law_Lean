@@ -23,20 +23,11 @@ document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afte
 const data = JSON.parse($('source').textContent)
 const groups = [['기본 법전',data.slice(0,7)],['일반법',data.slice(17)],['기타 법률',data.slice(7,17)]]
 const laws=groups.flatMap(([name,ls])=>ls.map(l=>Object.assign(l,{group:name})))
-const reasons = ['복합 조건·단서','해석이 필요한 표현','여러 문장','준용·위임','구조 미분리']
-const rationale = [
-  '조건이나 단서의 범위를 자동으로 나누기 어렵습니다.',
-  '구체적 사정에 따라 판단해야 하는 표현이 있습니다.',
-  '여러 문장이 한 항에 있어 각각의 효과를 구분해야 합니다.',
-  '인용한 규정이나 위임받은 법령의 내용이 필요합니다.',
-  '별도 정의가 없고 조건이나 종결 형태도 인식되지 않았습니다.'
-]
-const tests=[
-  /다만[,\s]|그러나 | 경우에는 | 때에는 |제외하고는|불구하고|예외로/,
-  /상당한 (?:기간|이유|근거|사유)|합리적(?:인)? (?:사유|이유|범위)|정당한 (?:사유|이유|이익)|선량한 풍속|공공복리|부득이한 (?:사유|경우|사정)|사회질서|현저히|필요하다고 인정|특별한 사정/,
-  /[다요]\.\s+\S/,
-  /준용|대통령령으로|대법원규칙으로|부령으로|법률로 정|조례로 정/
-]
+const criteria = {
+  connective: {label:'조건·단서 미분리', why:'조건이나 단서를 잇는 표현이 효과에 남아 있습니다.'},
+  sentence: {label:'여러 문장 미분리', why:'여러 문장이 하나의 효과에 담겨 있습니다.'}
+}
+const reasons = Object.keys(criteria)
 const clean=s=>s.replace(/<[^>]+>/g,'').trim()
 const plain=s=>s.toLowerCase().replace(/\s/g,'').replace(/[·ㆍ]/g,'.')
 const searchIndex=[], review=[], missing=[]
@@ -49,13 +40,8 @@ for (const l of laws) {
     if(!a.deleted && !a.code) missing.push(info)
     for(const c of a.clauses) {
       c.effect ??= a.lines[c.i]
-      c.reasons=[]
+      c.reasons=reasons.filter(key=>c.unsplit[key])
       const original=clean(a.lines[c.i]).replace(/^([①-⑳])\s*/,'$1 ')
-      for(const [k,re] of tests.entries()) {
-        const part = k === 0 || k === 2 ? c.effect : original
-        if(re.test(part)) c.reasons.push(k)
-      }
-      if(!a.code&&!c.form&&!c.when&&!c.except&&!c.reasons.length) c.reasons.push(4)
       if(c.reasons.length) review.push({...info,c,original,href:href+'/'+c.i})
     }
   }
@@ -99,7 +85,7 @@ function sourceText(a,focus) {
     return '<p id="line'+i+'" class="'+(focus===i?'focus ':'')+(note?'note':/^\d+(의\d+)?\. |^[가-힣]\. /.test(s)?'item':'')+'">'+escapeHTML(s).replace(/^([①-⑳])\s*/,'<span class="para">$1</span> ')+'</p>'
   }).join('')
 }
-function chip(k){return '<span class="warn">'+reasons[k]+'</span>'}
+function chip(k){return '<span class="warn">'+criteria[k].label+'</span>'}
 function structure(c,a,focus) {
   const row=(k,t)=>'<div><dt>'+k+'</dt><dd>'+escapeHTML(t)+'</dd></div>'
   const extracted=c.when||c.except||c.form
@@ -107,7 +93,7 @@ function structure(c,a,focus) {
     (c.form?'<span class="form">'+c.form+'</span>':'')+c.reasons.map(chip).join('')+'</div>'+
     '<dl>'+(c.when?row('조건',c.when):'')+(c.except?row('예외',c.except):'')+
     row(extracted?'효과':'원문',c.effect)+'</dl>'+
-    (c.reasons.length?'<p class="why">'+rationale[c.reasons[0]]+'</p>':'')+'</section>'
+    (c.reasons.length?'<p class="why">'+criteria[c.reasons[0]].why+'</p>':'')+'</section>'
 }
 const sourcePath=l=>'https://github.com/KDS5601/Korean_Law_Lean/blob/main/KoreanLaw/'+l.module+'.lean'
 function leanSource(l,a){
@@ -150,12 +136,13 @@ function renderReview() {
   crumbs(['검토할 문장',laws.find(l=>l.seq==filters.law)?.name||'전체 법령'])
   const mode=filters.onlyMissing
   $('main').innerHTML='<div class="reviewHead"><h1>검토할 문장</h1><button class="help" data-more="method">'+icon('info')+' 선정 기준</button></div>'+
-    '<p class="sub">원문을 Lean으로 옮길 때 문장 구조나 표현을 살펴볼 곳입니다. 법적 모순이나 오류를 판정한 결과는 아닙니다.</p>'+
+    '<p class="sub">'+(mode?'삭제된 조문을 제외하고 개별 Lean 정의가 없는 조문을 모았습니다.':
+      'Lean이 조건·단서를 분리하지 못했거나 여러 문장을 하나의 효과로 남긴 경우만 모았습니다.')+'</p>'+
     '<div class="modes"><button data-mode="review" class="'+(mode?'':'active')+'">문장 검토 후보 <small>'+fmt(review.length)+'</small></button>'+
     '<button data-mode="missing" class="'+(mode?'active':'')+'">개별 정의 없는 조문 <small>'+fmt(missing.length)+'</small></button></div>'+
     '<div class="filters"><select id="selLaw" aria-label="검토 법령"><option value="">전체 법령</option>'+
     groups.map(([group,ls])=>'<optgroup label="'+group+'">'+ls.map(l=>'<option value="'+l.seq+'">'+escapeHTML(l.name)+'</option>').join('')+'</optgroup>').join('')+'</select>'+
-    (mode?'':'<select id="reason" aria-label="검토 사유"><option value="">모든 사유</option>'+reasons.map((r,k)=>'<option value="'+k+'">'+r+'</option>').join('')+'</select>')+
+    (mode?'':'<select id="reason" aria-label="검토 사유"><option value="">모든 사유</option>'+reasons.map(k=>'<option value="'+k+'">'+criteria[k].label+'</option>').join('')+'</select>')+
     '<label class="find">'+icon('search')+'<input type="search" id="within" aria-label="결과 내 검색" placeholder="결과 내 검색"></label><button id="clear">초기화</button></div>'+
     '<div id="resultList"></div>'
   $('selLaw').value=filters.law
@@ -173,30 +160,27 @@ function renderReview() {
   }
   renderResults()
 }
-function markText(text,reason){
-  const re=reason===2?/(?<=[다요]\.\s)[^.]+(?:\.|$)/:
-    reason===3?/(?:준용|대통령령으로|대법원규칙으로|부령으로|법률로 정|조례로 정)[^.,\s]*/:tests[reason]
-  if(!re)return escapeHTML(text)
-  const m=text.match(re)
-  if(!m)return escapeHTML(text)
-  return escapeHTML(text.slice(0,m.index))+'<mark>'+escapeHTML(m[0])+'</mark>'+escapeHTML(text.slice(m.index+m[0].length))
+function markText(text,phrase){
+  const start=text.indexOf(phrase)
+  if(start<0)return escapeHTML(text)
+  return escapeHTML(text.slice(0,start))+'<mark>'+escapeHTML(phrase)+'</mark>'+escapeHTML(text.slice(start+phrase.length))
 }
 function renderResults() {
   const q=plain(filters.q)
   const mode=filters.onlyMissing
   const results=(mode?missing:review).filter(({l,a,c,original})=>
     (!filters.law||l.seq==filters.law)&&
-    (mode||filters.reason===''||c.reasons.includes(Number(filters.reason)))&&
+    (mode||filters.reason===''||c.reasons.includes(filters.reason))&&
     (!q || plain(l.name+a.title+(original||a.lines.join(''))).includes(q)))
   const pages=Math.max(1,Math.ceil(results.length/15))
   const page=filters.page=Math.min(filters.page,pages-1)
   const pagination='<div class="pagination"><button data-page="-1" aria-label="이전 목록" '+(page?'':'disabled')+'>'+icon('back')+'</button><span>'+(page+1)+' / '+pages+'</span><button data-page="1" aria-label="다음 목록" '+(page+1===pages?'disabled':'')+'>'+icon('arrow')+'</button></div>'
   $('resultList').innerHTML='<div class="resultTitle"><strong>'+fmt(results.length)+(mode?'개 조문':'건')+'</strong>'+pagination+'</div>'+
     (results.length?'<div class="results">'+results.slice(page*15,page*15+15).map(({l,a,href,c,original})=>{
-      const reason=mode?null:filters.reason===''?c.reasons[0]:+filters.reason
+      const reason=mode?null:(filters.reason||c.reasons[0])
       return '<a class="result" href="'+href+'"><div class="resultRef"><strong>'+escapeHTML(l.name)+'</strong><span>'+escapeHTML(a.title)+' '+(c?.n?numberLabel(c):'')+'</span></div>'+
-        '<div class="resultText">'+(mode?escapeHTML(a.lines[0]):markText(original,reason))+'</div>'+
-        (!mode?'<div class="tags">'+c.reasons.map(chip).join('')+'<span>'+rationale[reason]+'</span></div>':'')+icon('arrowRight')+'</a>'
+        '<div class="resultText">'+(mode?escapeHTML(a.lines[0]):markText(original,c.unsplit[reason]))+'</div>'+
+        (!mode?'<div class="tags">'+c.reasons.map(chip).join('')+'<span>'+criteria[reason].why+'</span></div>':'')+icon('arrowRight')+'</a>'
     }).join('')+'</div>'+pagination:'<div class="empty">선택한 조건에 맞는 결과가 없습니다.</div>')
 }
 function openSearch(isJump){
@@ -231,8 +215,9 @@ function showMore(type){
   $('moreBody').innerHTML=type==='method'?
     '<p><strong>개별 정의</strong>는 조문에 명시된 내용 중 일부를 직접 옮긴 Lean 코드입니다. 파일의 공통 자료형과 보조 정의는 GitHub에서 볼 수 있습니다.</p>'+
     '<p><strong>문장별 구조</strong>는 번호 없는 본문이나 한 항을 단위로 표시합니다. 조건·단서 및 문장 끝 표현을 자동으로 분리합니다. 호와 목은 원문에서 함께 확인하세요.</p>'+
-    '<p><strong>검토 후보</strong>에는 다음에 해당하는 본문과 항이 한 번씩 들어갑니다. 사유는 겹칠 수 있고, 이미 개별 정의가 있는 조문도 포함됩니다.</p>'+
-    reasons.map((r,i)=>'<p>'+chip(i)+' '+rationale[i]+'</p>').join('')+
+    '<p><strong>검토 후보</strong>는 Lean이 문장 구조를 분리한 뒤 효과에 남긴 부분을 기준으로 선정합니다. 여러 사유가 겹쳐도 한 항은 한 번만 셉니다.</p>'+
+    reasons.map(k=>'<p>'+chip(k)+' '+criteria[k].why+'</p>').join('')+
+    '<p>‘정당한 사유’ 같은 표현, 준용·위임 문구, 개별 정의의 유무는 선정 기준에서 제외합니다.</p>'+
     '<p>개별 정의 없는 조문은 삭제 표시를 제외한 별도 목록에서 볼 수 있습니다. 전문과 부칙은 검토 후보 집계에 포함되지 않습니다.</p>':
     (type==='preamble'?[l.preamble]:l.addenda).map(t=>'<p class="extra">'+escapeHTML(t)+'</p>').join('')
   $('more').showModal()
