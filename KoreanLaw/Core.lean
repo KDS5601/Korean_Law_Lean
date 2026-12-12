@@ -16,6 +16,23 @@ inductive Code where
   | governmentOrganization | localAutonomy | nationalOfficials
   | localOfficials | petition | informationDisclosure
   | personalInformation
+  | promulgation | genderEquality | administrativeRegulation
+  | civilPetitions | electronicGovernment | publicRecords
+  | publicData | governmentEvaluation | statistics
+  | stateCompensation | legalAid | civilConciliation
+  | arbitration | familyLitigation | privateInternational
+  | familyRegistration | realEstateRegistration | commercialRegistration
+  | courtDeposit | residentRegistration | nationalFinance
+  | localFinance | nationalAccounting | localAccounting
+  | nationalContracts | localContracts | laborStandards
+  | employmentPolicy | laborRelations | minimumWage
+  | socialSecurity | socialWelfare | healthcare
+  | healthInsurance | education | healthyFamily
+  | higherEducation | lifelongEducation | culture
+  | koreanLanguage | consumers | smallEnterprises
+  | cooperatives | scienceTechnology | intelligentInformatization
+  | electronicDocuments | nationalTerritory | waterManagement
+  | internationalDevelopment | architecture
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -29,7 +46,24 @@ def Code.all : List Code :=
     .nationality, .constitutionalCourt, .nationalAssembly,
     .governmentOrganization, .localAutonomy, .nationalOfficials,
     .localOfficials, .petition, .informationDisclosure,
-    .personalInformation]
+    .personalInformation,
+    .promulgation, .genderEquality, .administrativeRegulation,
+    .civilPetitions, .electronicGovernment, .publicRecords,
+    .publicData, .governmentEvaluation, .statistics,
+    .stateCompensation, .legalAid, .civilConciliation,
+    .arbitration, .familyLitigation, .privateInternational,
+    .familyRegistration, .realEstateRegistration, .commercialRegistration,
+    .courtDeposit, .residentRegistration, .nationalFinance,
+    .localFinance, .nationalAccounting, .localAccounting,
+    .nationalContracts, .localContracts, .laborStandards,
+    .employmentPolicy, .laborRelations, .minimumWage,
+    .socialSecurity, .socialWelfare, .healthcare,
+    .healthInsurance, .education, .healthyFamily,
+    .higherEducation, .lifelongEducation, .culture,
+    .koreanLanguage, .consumers, .smallEnterprises,
+    .cooperatives, .scienceTechnology, .intelligentInformatization,
+    .electronicDocuments, .nationalTerritory, .waterManagement,
+    .internationalDevelopment, .architecture]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -69,6 +103,56 @@ def Code.title : Code → String
   | .petition => "청원법"
   | .informationDisclosure => "공공기관의 정보공개에 관한 법률"
   | .personalInformation => "개인정보 보호법"
+  | .promulgation => "법령 등 공포에 관한 법률"
+  | .genderEquality => "양성평등기본법"
+  | .administrativeRegulation => "행정규제기본법"
+  | .civilPetitions => "민원 처리에 관한 법률"
+  | .electronicGovernment => "전자정부법"
+  | .publicRecords => "공공기록물 관리에 관한 법률"
+  | .publicData => "공공데이터의 제공 및 이용 활성화에 관한 법률"
+  | .governmentEvaluation => "정부업무평가 기본법"
+  | .statistics => "통계법"
+  | .stateCompensation => "국가배상법"
+  | .legalAid => "법률구조법"
+  | .civilConciliation => "민사조정법"
+  | .arbitration => "중재법"
+  | .familyLitigation => "가사소송법"
+  | .privateInternational => "국제사법"
+  | .familyRegistration => "가족관계의 등록 등에 관한 법률"
+  | .realEstateRegistration => "부동산등기법"
+  | .commercialRegistration => "상업등기법"
+  | .courtDeposit => "공탁법"
+  | .residentRegistration => "주민등록법"
+  | .nationalFinance => "국가재정법"
+  | .localFinance => "지방재정법"
+  | .nationalAccounting => "국가회계법"
+  | .localAccounting => "지방회계법"
+  | .nationalContracts => "국가를 당사자로 하는 계약에 관한 법률"
+  | .localContracts => "지방자치단체를 당사자로 하는 계약에 관한 법률"
+  | .laborStandards => "근로기준법"
+  | .employmentPolicy => "고용정책 기본법"
+  | .laborRelations => "노동조합 및 노동관계조정법"
+  | .minimumWage => "최저임금법"
+  | .socialSecurity => "사회보장기본법"
+  | .socialWelfare => "사회복지사업법"
+  | .healthcare => "보건의료기본법"
+  | .healthInsurance => "국민건강보험법"
+  | .education => "교육기본법"
+  | .healthyFamily => "건강가정기본법"
+  | .higherEducation => "고등교육법"
+  | .lifelongEducation => "평생교육법"
+  | .culture => "문화기본법"
+  | .koreanLanguage => "국어기본법"
+  | .consumers => "소비자기본법"
+  | .smallEnterprises => "중소기업기본법"
+  | .cooperatives => "협동조합 기본법"
+  | .scienceTechnology => "과학기술기본법"
+  | .intelligentInformatization => "지능정보화 기본법"
+  | .electronicDocuments => "전자문서 및 전자거래 기본법"
+  | .nationalTerritory => "국토기본법"
+  | .waterManagement => "물관리기본법"
+  | .internationalDevelopment => "국제개발협력기본법"
+  | .architecture => "건축기본법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

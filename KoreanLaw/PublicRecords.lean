@@ -1,0 +1,127 @@
+import KoreanLaw.Core
+
+/-! 공공기록물 관리에 관한 법률 -/
+
+namespace KoreanLaw.PublicRecords
+
+/-- 제5조. 기록물 관리의 원칙. -/
+abbrev management (authenticity integrity reliability usability : Prop) : Prop :=
+  authenticity ∧ integrity ∧ reliability ∧ usability
+
+/-- 제6조. 전자적 기록물 생산·관리. -/
+abbrev electronicRecords (electronicMeasures effortsForPaperRecords : Prop) : Prop :=
+  electronicMeasures ∧ effortsForPaperRecords
+
+/-- 제7조. 기록물 표준화 정책. -/
+abbrev standardization (established implemented : Prop) : Prop := established ∧ implemented
+
+/-- 제15조제2항. 국가기록관리위원회의 구성. -/
+abbrev committee (members chairs deputies : Nat) : Prop :=
+  chairs = 1 ∧ deputies = 1 ∧ 2 ≤ members ∧ members ≤ 20
+
+/-- 제15조제4항. 국가기록관리위원회의 임기 연수. -/
+def termYears15p4 : Nat := 3
+
+/-- 제15조제5항. 국가기록관리위원회 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem15p5
+    (item1 : Prop) -- 심신장애로 인하여 직무를 수행할 수 없게 된 경우
+    (item2 : Prop) -- 직무와 관련한 형사사건으로 기소된 경우
+    (item3 : Prop) -- 위원 스스로 직무를 수행하는 것이 곤란하다고 의사를 밝히는 경우
+    (item4 : Prop) -- 직무태만, 품위손상이나 그 밖의 사유로 인하여 위원으로 적합하지 아니하다고 인정되는 경우
+    : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제19조제3항. 기록물의 관리 등의 수치 요건 ‘30년 이상’. -/
+abbrev bound19p3 (years : Nat) : Prop := years ≥ 30
+
+/-- 제25조제1항. 폐지기관의 기록물관리 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem25p1
+    (item1 : Prop) -- 국가 또는 지방자치단체의 기관이 제3조제1호에 따른 대통령령으로 정하는 기관 또는 민간기관으로 전환되는 경우
+    (item2 : Prop) -- 제3조제1호에 따른 대통령령으로 정하는 기관이 민간기관으로 전환되는 경우
+    : Prop :=
+  item1 ∨ item2
+
+/-- 제30조의3. 기록물의 부기 또는 정정 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem30a3
+    (item1 : Prop) -- 「가족관계의 등록 등에 관한 법률」 제18조, 제99조, 제100조, 제104조, 제105조 또는 제107조에 따라 가족관계등록부가 정정되는 경우
+    (item2 : Prop) -- 「사면법」 제25조에 따라 판결원본에 그 사유를 덧붙여야 할 경우
+    (item3 : Prop) -- 「주민등록법」 제7조의3 또는 제7조의4에 따라 주민등록번호가 정정 또는 변경되는 경우
+    (item4 : Prop) -- 그 밖에 제1호부터 제3호까지의 규정과 유사한 경우로서 대통령령으로 정하는 경우
+    : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제35조제2항. 기록물의 공개 여부 분류의 주기 중 ‘5년마다’. -/
+def intervalYears35p2 : Nat := 5
+
+/-- 제35조제3항. 기록물의 공개 여부 분류의 수치 요건 ‘30년 이상’. -/
+abbrev bound35p3 (years : Nat) : Prop := years ≥ 30
+
+/-- 제35조제4항. 기록물의 공개 여부 분류의 주기 중 ‘5년마다’. -/
+def intervalYears35p4 : Nat := 5
+
+/-- 제37조제1항. 비공개 기록물의 열람 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem37p1
+    (item1 : Prop) -- 개인에 관한 정보로서 본인(상속인을 포함한다) 또는 본인의 위임을 받은 대리인이 열람을 청구한 경우
+    (item2 : Prop) -- 개인이나 단체가 권리구제 등을 위하여 열람을 청구한 경우로서 해당 기록물이 아니면 관련 정보의 확인이 불가능하다고 인정되는 경우
+    (item3 : Prop) -- 공공기관에서 직무수행상 필요에 따라 열람을 청구한 경우로서 해당 기록물이 아니면 관련 정보의 확인이 불가능하다고 인정되는 경우
+    (item4 : Prop) -- 개인이나 단체가 학술연구 등 비영리 목적으로 열람을 청구한 경우로서 해당 기록물이 아니면 관련 정보의 확인이 불가능하다고 인정되는 경우
+    : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제38조제2항. 기록물공개심의회의 구성과 임기. -/
+abbrev disclosurePanel (members chairs termYears : Nat) : Prop :=
+  members = 7 ∧ chairs = 1 ∧ termYears = 2
+
+/-- 제44조. 국가지정기록물의 변동사항 관리 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem44
+    (item1 : Prop) -- 국가지정기록물의 처분ㆍ증여 또는 양도 등으로 소유자가 변경된 경우
+    (item2 : Prop) -- 소유자가 관리자를 선임하거나 해임한 경우
+    (item3 : Prop) -- 소유자나 관리자의 성명ㆍ주소(단체의 경우에는 그 명칭 및 주된 사무소의 소재지를 말한다) 및 보관 장소가 변경된 경우
+    (item4 : Prop) -- 국가지정기록물이 멸실ㆍ도난 또는 훼손된 경우
+    : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제46조의4제1항. 기록의 날 지정의 월과 일. -/
+def calendarDate46a4p1 : Nat × Nat := (6, 9)
+
+/-- 제50조. 벌칙 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem50
+    (item1 : Prop) -- 제19조의2를 위반하여 기록물을 국외로 반출한 사람
+    (item2 : Prop) -- 제27조제1항 또는 제2항을 위반하여 심사와 심의를 거치지 아니하거나 기준과 절차를 준수하지 아니하고 기록물을 폐기한 사람
+    (item3 : Prop) -- 제27조의3제1항에 따라 폐기 금지의 통보를 받은 기록물을 폐기한 사람
+    : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제50조. 벌칙의 수치 요건 ‘7년 이하’. -/
+abbrev bound50 (years : Nat) : Prop := years ≤ 7
+
+/-- 제51조. 벌칙 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem51
+    (item1 : Prop) -- 제19조의2를 위반하여 기록물을 은닉하거나 유출한 사람
+    (item2 : Prop) -- 기록물을 중과실로 멸실시킨 자
+    (item3 : Prop) -- 기록물을 고의 또는 중과실로 그 일부 내용이 파악되지 못하도록 손상시킨 자
+    (item4 : Prop) -- 제37조제2항을 위반하여 비공개 기록물에 관한 정보를 목적 외의 용도로 사용한 자
+    : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제51조. 벌칙의 수치 요건 ‘3년 이하’. -/
+abbrev bound51 (years : Nat) : Prop := years ≤ 3
+
+/-- 제52조. 벌칙 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem52
+    (item1 : Prop) -- 정당한 사유 없이 제26조제2항에 따른 조사를 거부ㆍ방해 또는 기피한 자
+    (item2 : Prop) -- 제47조를 위반하여 업무처리 중 알게 된 비밀을 누설한 자
+    : Prop :=
+  item1 ∨ item2
+
+/-- 제52조. 벌칙의 수치 요건 ‘2년 이하’. -/
+abbrev bound52 (years : Nat) : Prop := years ≤ 2
+
+/-- 제53조제1항. 과태료 중 열거된 호 중 하나 이상에 해당하는 조건. -/
+abbrev anyItem53p1
+    (item1 : Prop) -- 제43조제3항에 따른 조사를 거부ㆍ방해 또는 기피한 자
+    (item2 : Prop) -- 제44조에 따른 신고를 하지 아니한 자
+    : Prop :=
+  item1 ∨ item2
+
+end KoreanLaw.PublicRecords

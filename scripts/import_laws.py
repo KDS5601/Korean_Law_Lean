@@ -1,19 +1,20 @@
 """Convert pinned National Law Information Center editions to Lean data.
 
 Run from any directory with Python 3.10+, beautifulsoup4 and lxml.
-The optional directory holds unmodified lsInfoR HTML responses by lsiSeq.
+The offline directory holds lsInfoR HTML or archived Markdown files by lsiSeq.
 """
 import argparse
 import json
 from pathlib import Path
 import re
+from urllib.parse import quote
 import urllib.request
 
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1] / "KoreanLaw" / "Source"
 # module, title, lsiSeq, efYd, final main number, entries, deleted entries, addenda
-EDITIONS = [
+HTML_EDITIONS = [
     ("Constitution", "대한민국헌법", 61603, "19880225", 130, 130, 0, 1),
     ("Civil", "민법", 284415, "20260317", 1118, 1193, 77, 37),
     ("Criminal", "형법", 290185, "20261002", 372, 402, 7, 30),
@@ -52,6 +53,72 @@ EDITIONS = [
     ("InformationDisclosure", "공공기관의 정보공개에 관한 법률", 251019, "20231117", 29, 33, 0, 14),
     ("PersonalInformation", "개인정보 보호법", 283839, "20260911", 76, 131, 2, 13),
 ]
+
+# 국가법령정보센터 시행본 번호와 일치하는 법령 원문 보관본. 시행 예정 개정 이전의 판은 별도로 고정한다.
+ARCHIVE_REVISION = "325ccb98a77793892148cff3916654fc328e0219"
+ARCHIVE_PREVIOUS = {
+    "PublicRecords": "8f86302800954021ca886badfde7a6f8aa659879",
+    "Arbitration": "2fa9135082de959a21b1a3b001fd41f199fccce7",
+    "SocialSecurity": "0c54c26cd2d3afd9d9d44747667b2648cf3ede3b",
+    "Healthcare": "c6cdd1fbe26ba723acbb20a791a5680198eca0ac",
+    "HealthInsurance": "c0143770b7bd89df5c9c38e35ea41c14d4a8ad47",
+    "SmallEnterprises": "0cbc86dbddab2d059d2b6db7a509a48dab4b8429",
+    "ScienceTechnology": "89ed5bbc0b5d0498c726559d47a108152d2fbec7",
+}
+ARCHIVE_EDITIONS = [
+    ("Promulgation", "법령 등 공포에 관한 법률", 204777, "20181016", 14, 15, 1, 7),
+    ("GenderEquality", "양성평등기본법", 283895, "20260911", 54, 58, 0, 18),
+    ("AdministrativeRegulation", "행정규제기본법", 285947, "20261113", 37, 50, 0, 19),
+    ("CivilPetitions", "민원 처리에 관한 법률", 286421, "20261203", 46, 51, 1, 6),
+    ("ElectronicGovernment", "전자정부법", 286423, "20261203", 78, 100, 4, 28),
+    ("PublicRecords", "공공기록물 관리에 관한 법률", 277313, "20251001", 53, 63, 2, 15),
+    ("PublicData", "공공데이터의 제공 및 이용 활성화에 관한 법률", 283737, "20260828", 40, 42, 0, 7),
+    ("GovernmentEvaluation", "정부업무평가 기본법", 277285, "20260102", 34, 34, 0, 11),
+    ("Statistics", "통계법", 285539, "20260722", 42, 58, 1, 17),
+    ("StateCompensation", "국가배상법", 268079, "20250107", 17, 19, 2, 12),
+    ("LegalAid", "법률구조법", 239375, "20230112", 39, 45, 4, 14),
+    ("CivilConciliation", "민사조정법", 213779, "20200305", 43, 48, 0, 12),
+    ("Arbitration", "중재법", 276293, "20251001", 41, 50, 0, 8),
+    ("FamilyLitigation", "가사소송법", 265309, "20260101", 73, 90, 2, 21),
+    ("PrivateInternational", "국제사법", 238791, "20220705", 96, 96, 0, 1),
+    ("FamilyRegistration", "가족관계의 등록 등에 관한 법률", 290741, "20261002", 124, 139, 1, 21),
+    ("RealEstateRegistration", "부동산등기법", 265377, "20250131", 113, 121, 1, 15),
+    ("CommercialRegistration", "상업등기법", 265393, "20250131", 91, 91, 4, 5),
+    ("CourtDeposit", "공탁법", 290669, "20261002", 41, 44, 6, 14),
+    ("ResidentRegistration", "주민등록법", 268555, "20250722", 40, 57, 2, 23),
+    ("NationalFinance", "국가재정법", 288569, "20260811", 102, 128, 3, 78),
+    ("LocalFinance", "지방재정법", 291245, "20261020", 98, 148, 54, 49),
+    ("NationalAccounting", "국가회계법", 276077, "20260102", 28, 29, 10, 16),
+    ("LocalAccounting", "지방회계법", 291205, "20261020", 55, 55, 0, 6),
+    ("NationalContracts", "국가를 당사자로 하는 계약에 관한 법률", 283877, "20260611", 35, 44, 1, 25),
+    ("LocalContracts", "지방자치단체를 당사자로 하는 계약에 관한 법률", 291241, "20261020", 43, 54, 1, 26),
+    ("LaborStandards", "근로기준법", 290781, "20261002", 116, 133, 5, 32),
+    ("EmploymentPolicy", "고용정책 기본법", 276847, "20260102", 42, 51, 0, 21),
+    ("LaborRelations", "노동조합 및 노동관계조정법", 273667, "20260310", 96, 108, 3, 13),
+    ("MinimumWage", "최저임금법", 285389, "20261208", 31, 34, 2, 16),
+    ("SocialSecurity", "사회보장기본법", 289735, "20260915", 44, 48, 0, 13),
+    ("SocialWelfare", "사회복지사업법", 270405, "20250401", 58, 98, 22, 53),
+    ("Healthcare", "보건의료기본법", 279701, "20260512", 57, 65, 0, 21),
+    ("HealthInsurance", "국민건강보험법", 285273, "20261008", 119, 150, 2, 37),
+    ("Education", "교육기본법", 285783, "20260506", 29, 44, 0, 26),
+    ("HealthyFamily", "건강가정기본법", 276869, "20251001", 37, 44, 2, 15),
+    ("HigherEducation", "고등교육법", 286083, "20261120", 64, 108, 1, 60),
+    ("LifelongEducation", "평생교육법", 286439, "20261203", 46, 72, 4, 25),
+    ("Culture", "문화기본법", 270161, "20250325", 13, 21, 0, 9),
+    ("KoreanLanguage", "국어기본법", 286629, "20260903", 27, 29, 0, 15),
+    ("Consumers", "소비자기본법", 283837, "20260911", 86, 99, 0, 18),
+    ("SmallEnterprises", "중소기업기본법", 283405, "20260219", 28, 37, 0, 27),
+    ("Cooperatives", "협동조합 기본법", 280423, "20260624", 119, 152, 0, 11),
+    ("ScienceTechnology", "과학기술기본법", 285191, "20260701", 36, 71, 17, 42),
+    ("IntelligentInformatization", "지능정보화 기본법", 276249, "20260102", 70, 71, 5, 6),
+    ("ElectronicDocuments", "전자문서 및 전자거래 기본법", 236053, "20221020", 46, 81, 7, 34),
+    ("NationalTerritory", "국토기본법", 286527, "20260602", 33, 40, 3, 24),
+    ("WaterManagement", "물관리기본법", 276731, "20251001", 45, 46, 0, 4),
+    ("InternationalDevelopment", "국제개발협력기본법", 283905, "20260911", 25, 26, 0, 5),
+    ("Architecture", "건축기본법", 276923, "20251001", 26, 26, 0, 8),
+]
+
+EDITIONS = HTML_EDITIONS + ARCHIVE_EDITIONS
 
 # Rows 245 and 246 in two images, retained in their historical wording.
 TABLES = {
@@ -321,6 +388,12 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
         content = split_article(body, text)
         articles.append(f"  ⟨⟨{n}, {sub}⟩, {str(removed).lower()}, {quoted(path)}, {content}⟩")
     addenda = [lines(group) for group in soup.select("#arDivArea > div.pgroup")]
+    return render_edition(module, title, seq, effective, last, count, deleted_count, supplements,
+                          description, preamble, articles, numbers, deleted, addenda)
+
+
+def render_edition(module, title, seq, effective, last, count, deleted_count, supplements,
+                   description, preamble, articles, numbers, deleted, addenda, *, archived=False):
     if numbers != sorted(set(numbers)) or [n for n, sub in numbers if not sub] != list(range(1, last + 1)):
         raise ValueError(f"{title}: missing, duplicate or unsorted article")
     if (len(articles), deleted, len(addenda)) != (count, deleted_count, supplements):
@@ -330,7 +403,8 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
 
     code = module[0].lower() + module[1:]
     out = ["import KoreanLaw.Source.Types", "",
-           "-- 국가법령정보센터 시행본에서 scripts/import_laws.py로 생성한 자료입니다.",
+           ("-- 국가법령정보센터 원문 보관본(legalize-kr)에서 scripts/import_laws.py로 생성한 자료입니다."
+            if archived else "-- 국가법령정보센터 시행본에서 scripts/import_laws.py로 생성한 자료입니다."),
            f"namespace KoreanLaw.Source.{module}", ""]
     # Bounded literals also keep Lean's generated functions small.
     chunks = []
@@ -348,21 +422,114 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
     return "\n".join(out)
 
 
+def archive_url(module, title):
+    revision = ARCHIVE_PREVIOUS.get(module, ARCHIVE_REVISION)
+    # 폐지된 동명 법률과 별도로 수록된 현행본의 파일명.
+    filename = "법률(법률).md" if module in {"LaborStandards", "LaborRelations"} else "법률.md"
+    path = quote(title.replace(" ", "") + "/" + filename)
+    return f"https://raw.githubusercontent.com/legalize-kr/legalize-kr/{revision}/kr/{path}"
+
+
+def archive_lines(body, heading):
+    # 국민건강보험법의 산식은 원문 보관본이 제공하는 텍스트를 보존한다.
+    body = re.sub(r'\s*<img [^>]*>\s*┌─+┐\s*│([^│]+)│\s*└─+┘\s*</img>', r' \1', body)
+    if "<img" in body:
+        raise ValueError(f"{heading}: unsupported image")
+    result = []
+    for raw in body.splitlines():
+        line = " ".join(raw.split()).replace(r"\.", ".")
+        if not line:
+            continue
+        if m := re.fullmatch(r"\*\*([①-⑳㉑-㉟])\*\*(.*)", line):
+            ch, content = m.groups()
+            n = ord(ch) - ord("①") + 1 if ch <= "⑳" else ord(ch) - ord("㉑") + 21
+            line = ch + content
+            kind = f".paragraph {n}"
+        elif m := re.match(r"^(\d+)(?:의(\d+))?\.", line):
+            kind = f".item ⟨{m[1]}, {m[2] or 0}⟩"
+        elif m := re.match(r"^([가-힣])\.", line):
+            kind = ".subitem " + quoted(m[1])
+        elif m := re.match(r"^(\d+)\)", line):
+            kind = ".detail " + m[1]
+        elif not result:
+            kind = ".body"
+        else:
+            raise ValueError(f"{heading}: unsupported line structure")
+        result.append(f"    ⟨{kind}, {quoted(line)}⟩")
+    if not result:
+        raise ValueError(f"{heading}: empty article")
+    return quoted(heading) + ", #[\n" + ",\n".join(result) + "]"
+
+
+def convert_archive(text, module, title, seq, effective, last, count, deleted_count, supplements):
+    _, metadata, text = text.split("---\n", 2)
+
+    def field(name):
+        match = re.search(rf"^{name}: (.+)$", metadata, re.M)
+        if not match:
+            raise ValueError(f"{title}: missing {name}")
+        return match[1].strip("'\"")
+
+    if (field("제목") != title or field("법령구분") != "법률" or field("상태") != "시행"
+            or int(field("법령MST")) != seq or field("시행일자").replace("-", "") != effective):
+        raise ValueError(f"{title}: check edition")
+    description = (f"[시행 {field('시행일자')}] [법률 제{int(field('공포번호'))}호, "
+                   f"{field('공포일자')}, 공포]")
+    body, annex = text.split("\n## 부칙\n")
+    parts = re.split(r"(?m)^(?=부칙(?:[ \t]*\([^\n<]*\))?[ \t]*<)", annex)
+    if parts[0].strip():
+        raise ValueError(f"{title}: unexpected addendum heading")
+    addenda = ["\n".join(line.strip() for line in part.splitlines() if line.strip())
+               for part in parts[1:]]
+    levels, headings = "편장절관", {}
+    articles, numbers, deleted = [], [], 0
+    sections = re.split(r"(?m)^#{1,5} ", body)
+    if sections[0].strip() or sections[1].strip() != title:
+        raise ValueError(f"{title}: unexpected preamble")
+    for section in sections[2:]:
+        label, _, content = section.partition("\n")
+        if m := re.match(r"제\d+([편장절관])", label):
+            if content.strip():
+                raise ValueError(f"{title}: unexpected section text")
+            level = levels.index(m[1])
+            headings = {k: v for k, v in headings.items() if k < level}
+            headings[level] = label.strip()
+            continue
+        m = re.fullmatch(r"(제(\d+)조(?:의(\d+))?)\s*(.*)", label)
+        if not m:
+            raise ValueError(f"{title}: unexpected article heading")
+        n, sub = int(m[2]), int(m[3] or 0)
+        heading = m[1] + m[4]
+        removed = content.lstrip().startswith("삭제")
+        numbers.append((n, sub))
+        deleted += removed
+        path = " / ".join(headings.values())
+        article = archive_lines(content, heading)
+        articles.append(f"  ⟨⟨{n}, {sub}⟩, {str(removed).lower()}, {quoted(path)}, {article}⟩")
+    return render_edition(module, title, seq, effective, last, count, deleted_count, supplements,
+                          description, [], articles, numbers, deleted, addenda, archived=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html-dir", type=Path, help="read <lsiSeq>.html files offline")
+    parser.add_argument("--html-dir", type=Path, help="read <lsiSeq>.html and <lsiSeq>.md files offline")
     parser.add_argument("--check", action="store_true", help="fail on any difference without writing")
     args = parser.parse_args()
     for spec in EDITIONS:
         module, title, seq, effective, *_ = spec
+        archived = spec in ARCHIVE_EDITIONS
         if args.html_dir:
-            html = (args.html_dir / f"{seq}.html").read_text(encoding="utf-8")
+            suffix = ".md" if archived else ".html"
+            raw = (args.html_dir / f"{seq}{suffix}").read_text(encoding="utf-8")
         else:
-            url = (f"https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq={seq}&efYd={effective}"
-                   "&chrClsCd=010202&urlMode=lsInfoP")
+            if archived:
+                url = archive_url(module, title)
+            else:
+                url = (f"https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq={seq}&efYd={effective}"
+                       "&chrClsCd=010202&urlMode=lsInfoP")
             with urllib.request.urlopen(url, timeout=60) as response:
-                html = response.read().decode("utf-8")
-        source = convert(html, *spec)
+                raw = response.read().decode("utf-8")
+        source = (convert_archive if archived else convert)(raw, *spec)
         path = ROOT / f"{module}.lean"
         if args.check:
             if path.read_text(encoding="utf-8") != source:

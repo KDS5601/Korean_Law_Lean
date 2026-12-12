@@ -35,6 +35,56 @@ import KoreanLaw.Source.LocalOfficials
 import KoreanLaw.Source.Petition
 import KoreanLaw.Source.InformationDisclosure
 import KoreanLaw.Source.PersonalInformation
+import KoreanLaw.Source.Promulgation
+import KoreanLaw.Source.GenderEquality
+import KoreanLaw.Source.AdministrativeRegulation
+import KoreanLaw.Source.CivilPetitions
+import KoreanLaw.Source.ElectronicGovernment
+import KoreanLaw.Source.PublicRecords
+import KoreanLaw.Source.PublicData
+import KoreanLaw.Source.GovernmentEvaluation
+import KoreanLaw.Source.Statistics
+import KoreanLaw.Source.StateCompensation
+import KoreanLaw.Source.LegalAid
+import KoreanLaw.Source.CivilConciliation
+import KoreanLaw.Source.Arbitration
+import KoreanLaw.Source.FamilyLitigation
+import KoreanLaw.Source.PrivateInternational
+import KoreanLaw.Source.FamilyRegistration
+import KoreanLaw.Source.RealEstateRegistration
+import KoreanLaw.Source.CommercialRegistration
+import KoreanLaw.Source.CourtDeposit
+import KoreanLaw.Source.ResidentRegistration
+import KoreanLaw.Source.NationalFinance
+import KoreanLaw.Source.LocalFinance
+import KoreanLaw.Source.NationalAccounting
+import KoreanLaw.Source.LocalAccounting
+import KoreanLaw.Source.NationalContracts
+import KoreanLaw.Source.LocalContracts
+import KoreanLaw.Source.LaborStandards
+import KoreanLaw.Source.EmploymentPolicy
+import KoreanLaw.Source.LaborRelations
+import KoreanLaw.Source.MinimumWage
+import KoreanLaw.Source.SocialSecurity
+import KoreanLaw.Source.SocialWelfare
+import KoreanLaw.Source.Healthcare
+import KoreanLaw.Source.HealthInsurance
+import KoreanLaw.Source.Education
+import KoreanLaw.Source.HealthyFamily
+import KoreanLaw.Source.HigherEducation
+import KoreanLaw.Source.LifelongEducation
+import KoreanLaw.Source.Culture
+import KoreanLaw.Source.KoreanLanguage
+import KoreanLaw.Source.Consumers
+import KoreanLaw.Source.SmallEnterprises
+import KoreanLaw.Source.Cooperatives
+import KoreanLaw.Source.ScienceTechnology
+import KoreanLaw.Source.IntelligentInformatization
+import KoreanLaw.Source.ElectronicDocuments
+import KoreanLaw.Source.NationalTerritory
+import KoreanLaw.Source.WaterManagement
+import KoreanLaw.Source.InternationalDevelopment
+import KoreanLaw.Source.Architecture
 
 namespace KoreanLaw
 
@@ -76,6 +126,56 @@ def edition : Code → Edition
   | .petition => Source.Petition.edition
   | .informationDisclosure => Source.InformationDisclosure.edition
   | .personalInformation => Source.PersonalInformation.edition
+  | .promulgation => Source.Promulgation.edition
+  | .genderEquality => Source.GenderEquality.edition
+  | .administrativeRegulation => Source.AdministrativeRegulation.edition
+  | .civilPetitions => Source.CivilPetitions.edition
+  | .electronicGovernment => Source.ElectronicGovernment.edition
+  | .publicRecords => Source.PublicRecords.edition
+  | .publicData => Source.PublicData.edition
+  | .governmentEvaluation => Source.GovernmentEvaluation.edition
+  | .statistics => Source.Statistics.edition
+  | .stateCompensation => Source.StateCompensation.edition
+  | .legalAid => Source.LegalAid.edition
+  | .civilConciliation => Source.CivilConciliation.edition
+  | .arbitration => Source.Arbitration.edition
+  | .familyLitigation => Source.FamilyLitigation.edition
+  | .privateInternational => Source.PrivateInternational.edition
+  | .familyRegistration => Source.FamilyRegistration.edition
+  | .realEstateRegistration => Source.RealEstateRegistration.edition
+  | .commercialRegistration => Source.CommercialRegistration.edition
+  | .courtDeposit => Source.CourtDeposit.edition
+  | .residentRegistration => Source.ResidentRegistration.edition
+  | .nationalFinance => Source.NationalFinance.edition
+  | .localFinance => Source.LocalFinance.edition
+  | .nationalAccounting => Source.NationalAccounting.edition
+  | .localAccounting => Source.LocalAccounting.edition
+  | .nationalContracts => Source.NationalContracts.edition
+  | .localContracts => Source.LocalContracts.edition
+  | .laborStandards => Source.LaborStandards.edition
+  | .employmentPolicy => Source.EmploymentPolicy.edition
+  | .laborRelations => Source.LaborRelations.edition
+  | .minimumWage => Source.MinimumWage.edition
+  | .socialSecurity => Source.SocialSecurity.edition
+  | .socialWelfare => Source.SocialWelfare.edition
+  | .healthcare => Source.Healthcare.edition
+  | .healthInsurance => Source.HealthInsurance.edition
+  | .education => Source.Education.edition
+  | .healthyFamily => Source.HealthyFamily.edition
+  | .higherEducation => Source.HigherEducation.edition
+  | .lifelongEducation => Source.LifelongEducation.edition
+  | .culture => Source.Culture.edition
+  | .koreanLanguage => Source.KoreanLanguage.edition
+  | .consumers => Source.Consumers.edition
+  | .smallEnterprises => Source.SmallEnterprises.edition
+  | .cooperatives => Source.Cooperatives.edition
+  | .scienceTechnology => Source.ScienceTechnology.edition
+  | .intelligentInformatization => Source.IntelligentInformatization.edition
+  | .electronicDocuments => Source.ElectronicDocuments.edition
+  | .nationalTerritory => Source.NationalTerritory.edition
+  | .waterManagement => Source.WaterManagement.edition
+  | .internationalDevelopment => Source.InternationalDevelopment.edition
+  | .architecture => Source.Architecture.edition
 
 def article? (code : Code) (main : Nat) (sub : Nat := 0) : Option Article :=
   (edition code).find? main sub

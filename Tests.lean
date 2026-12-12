@@ -40,7 +40,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 37) "수록 법령 수"
+  check (Code.all.length == 87) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check (!(edition .constitution).preamble.isEmpty) "헌법 전문"
