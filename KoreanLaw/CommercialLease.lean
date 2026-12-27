@@ -43,6 +43,9 @@ def termMonths (agreed : Option Nat) (tenantInvokesShortTerm : Bool) : Nat :=
 abbrev continuation (ended depositReturned continues : Prop) : Prop :=
   ended ∧ ¬depositReturned → continues
 
+/-- 제15조. 이 법이 적용되는 경우 임차인에게 불리한 위반 약정의 효력 배제. -/
+abbrev ineffectiveTerm (violatesAct adverseToTenant : Prop) := violatesAct ∧ adverseToTenant
+
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
 /-- 제5조제6항. 보증금의 회수 중 ‘7일 이내’. -/

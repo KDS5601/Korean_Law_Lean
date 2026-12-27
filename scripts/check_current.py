@@ -35,13 +35,23 @@ def read(url, directory, filename):
             time.sleep(2 ** (attempt + 1))
 
 
-def current_editions(directory=None):
+# 센터의 분류에 따라 현행 법률과 각 명령을 따로 대조한다.
+REGULATIONS = {"대통령령": "AB1", "총리령·부령": "AC1"}
+
+
+def current_list(directory=None, group="AA1"):
+    base = LIST_URL.replace("lsCls=AA1", "lsCls=" + group)
     # The AA1 list contains statutes only. efCheck=N excludes scheduled editions.
     result = {}
     page = 1
     while True:
         name = "lsCurrent.html" if page == 1 else f"lsCurrent-{page}.html"
-        soup = BeautifulSoup(read(LIST_URL + str(page), directory, name), "lxml")
+        if group != "AA1":
+            name = group + ("" if page == 1 else f"-{page}") + ".html"
+        soup = BeautifulSoup(read(base + str(page), directory, name), "lxml")
+        cls = soup.select_one("#frm_lsCls")
+        if cls and cls["value"] != group:
+            raise ValueError(f"{group} 법령 구분 확인 필요")
         if soup.select_one("#frm_efCheck")["value"] != "N":
             raise ValueError("시행 예정 법령 포함 여부를 확인하세요.")
         total = int(soup.select_one("#totCnt span").get_text(strip=True).replace(",", ""))
@@ -59,6 +69,11 @@ def current_editions(directory=None):
         page += 1
     if len(result) != total:
         raise ValueError("현행 법률 수와 목록이 일치하지 않습니다.")
+    return result
+
+
+def current_editions(directory=None):
+    result = current_list(directory)
     url = "https://www.law.go.kr/" + quote("법령/" + CONSTITUTION)
     constitution = BeautifulSoup(read(url, directory, "constitution.html"), "lxml")
     if constitution.select_one("#lsNm")["value"] != CONSTITUTION:
@@ -75,7 +90,10 @@ def replacement(module, title, seq, date, directory):
     soup = BeautifulSoup(raw, "lxml")
     bodies = soup.select("#conScroll > div.pgroup div.lawcon input[name=joNoList]")
     entries = [b["value"] for b in bodies if not b["value"].startswith("0:")]
-    spec = [module, title, seq, date, int(entries[-1].split(":")[0]), len(entries),
+    # 조 번호가 없는 단일 본문은 마지막 조 번호 0, 본문 1건으로 기록한다.
+    if not entries and len(soup.select("#conScroll > div.pgroup div.lawcon")) != 1:
+        raise ValueError(f"{title} 본문 확인 필요")
+    spec = [module, title, seq, date, int(entries[-1].split(":")[0]) if entries else 0, len(entries) or 1,
             sum(laws.marked_deleted(body) for body in soup.select("#conScroll > div.pgroup div.lawcon")),
             len(soup.select("#arDivArea > div.pgroup"))]
     # convert also checks title, ID, date, article sequence and unsupported images.
@@ -96,15 +114,21 @@ def main():
     parser.add_argument("--update", action="store_true", help="refresh local pins, sources and marked rules")
     args = parser.parse_args()
     current = current_editions(args.html_dir)
-    print(f"현행 법률 {len(current)-1:,}개 및 헌법, 수록 법령 {len(laws.EDITIONS)}개 대조")
     groups = json.loads(laws.CATALOG.read_text(encoding="utf-8"))
     changes = []
-    for rows in groups.values():
+    registered = {row[1] for group, rows in groups.items() if group not in REGULATIONS for row in rows}
+    missing = current.keys() - registered - {CONSTITUTION}
+    print(f"현행 법률 {len(current)-1:,}개, 미수록 {len(missing):,}개")
+    for group, rows in groups.items():
+        listing = current
+        if group in REGULATIONS:
+            listing = current_list(args.html_dir, REGULATIONS[group])
+            print(f"현행 {group} {len(listing):,}개 중 수록 {len(rows):,}개")
         for row in rows:
             module, title, seq, date, *_ = row
-            if title not in current:
+            if title not in listing:
                 raise ValueError(f"{title} 현행 목록에 없음. 제명 변경 또는 폐지 여부 확인 필요")
-            new_seq, new_date = current[title]
+            new_seq, new_date = listing[title]
             if (seq, date) != (new_seq, new_date):
                 print(f"{title} {seq}/{date} → {new_seq}/{new_date}")
                 if new_date < date:
@@ -114,7 +138,7 @@ def main():
         print("시행본 번호 및 시행일 일치")
         return
     if not args.update:
-        raise SystemExit(f"{len(changes)}개 법률의 시행본 변경. --update로 원문을 갱신할 수 있습니다.")
+        raise SystemExit(f"{len(changes)}개 법령의 시행본 변경. --update로 원문을 갱신할 수 있습니다.")
 
     # Validate every replacement before writing any of them.
     files = {}

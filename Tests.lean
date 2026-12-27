@@ -208,10 +208,39 @@ private def checkCommitteeTargets : IO Unit := do
     sources := source :: sources
     let other := fixture .civil #[article 1 s!"{name} 위원의 임기는 7년으로 한다."]
     let result := scan [source, other]
-    check (result.findings.any fun f => f.kind == .quantity && f.first.code == code &&
-      f.first.number.main == n && f.first.paragraph == p && f.second.any (·.code == .civil) &&
+    let ref : Ref := ⟨code, ⟨n, 0⟩, p⟩
+    let alt : Ref := ⟨.civil, ⟨1, 0⟩, 0⟩
+    let (first, second) := if code == .constitution then (alt, ref) else (ref, alt)
+    check (result.findings.any fun f => f.kind == .quantity && f.first == first &&
+      f.second == some second && f.vertical == (code == .constitution) &&
       f.reason.contains name) s!"{name}의 명시된 위원과 문맥상 위원의 임기 충돌"
   check (scan sources).findings.isEmpty "서로 다른 네 위원회의 위원 임기"
+  let councils := ((edition .localAutonomy).translate? 166).getD #[]
+  check (councils[0]!.declarations.size == 2 &&
+    councils[4]!.context.committee.any (·.name == "지방자치단체중앙분쟁조정위원회") &&
+    councils[5]!.context.committee.any (·.name == "지방자치단체지방분쟁조정위원회") &&
+    councils[6]!.context.committee.any (fun g => g.source.paragraph == 4 &&
+      g.name == "중앙분쟁조정위원회와 지방분쟁조정위원회"))
+    "지방자치법 제166조의 두 위원회 설치·임명과 공통 임기"
+  for (code, n, name) in [(Code.constructionIndustry, 70, "건설분쟁 조정위원회"),
+      (Code.policeOrganization, 20, "시ㆍ도자치경찰위원회")] do
+    check (((edition code).translate? n).any fun cs => cs.any fun c =>
+      c.effect.startsWith "공무원이 아닌 위원" && c.context.committee.any (·.name == name))
+      s!"띄어쓰기나 가운뎃점을 포함하는 {name} 이름 보존"
+  let nonOfficials := [(Code.presidentialRecords, 5, "대통령기록관리전문위원회"),
+    (Code.retail, 36, "유통분쟁조정위원회")]
+  let mut selected := []
+  for (code, n, name) in nonOfficials do
+    let e := fixture code ((edition code).articles.filter (·.number.main == n))
+    let clauses := (e.translate? n).getD #[]
+    check (clauses.any fun c => c.original.part == .paragraph 5 &&
+      c.context.committee.any (·.name == name)) s!"공무원이 아닌 위원의 소속 {name}"
+    selected := e :: selected
+    let same := fixture .civil #[article 1 s!"{name} 공무원이 아닌 위원의 임기는 7년으로 한다."]
+    let different := fixture .civil #[article 1 s!"{name} 공무원인 위원의 임기는 7년으로 한다."]
+    check ((scan [e, same]).findings.size == 1 && (scan [e, different]).findings.isEmpty)
+      "같은 위원회에서도 공무원 여부 구분"
+  check (scan selected).findings.isEmpty "공무원이 아닌 위원도 서로 다른 위원회면 대조하지 않음"
   let term := "위원의 임기는 3년으로 한다."
   let longer := "위원의 임기는 6년으로 한다."
   let forCommittee (n : Nat) (name text : String) : Article :=
@@ -239,7 +268,110 @@ private def checkCommitteeTargets : IO Unit := do
     (scan [fixture .civil #[publish, forCommittee 2 "가위원회" forbid]]).findings.size == 1)
     "위원의 행위 규칙에도 소속을 적용"
 
+private def checkPriority : IO Unit := do
+  check (resolve .statute .presidentialDecree false true == .reviewSecond &&
+    resolve .presidentialDecree .statute true false == .reviewFirst &&
+    resolve .ministerialRule .presidentialDecree false false == .reviewFirst &&
+    resolve .primeMinisterRule .ministerialRule false false == .unresolved)
+    "하위 규정만 심사한다. 총리령과 부령은 같은 단계다."
+  check (resolve .statute .statute true true == .unresolved &&
+    resolve .statute .statute true false == .preferFirst &&
+    resolve .statute .statute false true == .preferSecond)
+    "같은 단계의 특례는 방향과 근거가 분명한 경우만 우선"
+  let permit := "기관은 자료를 열람할 수 있다."
+  let ban := "기관은 자료를 열람할 수 없다."
+  let constitution := fixture .constitution #[article 1 permit]
+  let law := fixture .civil #[article 1 ban]
+  for es in [[constitution, law], [law, constitution]] do
+    let r := scan es
+    check (r.findings.size == 1 && r.findings[0]!.vertical &&
+      r.findings[0]!.first.code == .civil && r.findings[0]!.second.any (·.code == .constitution))
+      "입력 순서와 관계없이 하위 규정만 위반 검토"
+  let exception := fixture .commercial #[article 2 ("「민법」 제1조에도 불구하고 " ++ permit)]
+  for es in [[law, exception], [exception, law]] do
+    let r := scan es
+    check (r.findings.isEmpty && r.preferred.size == 1 &&
+      r.preferred[0]!.1.code == .commercial && r.preferred[0]!.2.code == .civil)
+      "동일 대상·조건의 명시적 특례는 일반 조문 위반이 아님"
+  let above := fixture .constitution #[article 1 ban]
+  let lower := fixture .commercial #[article 2 ("「대한민국헌법」 제1조에도 불구하고 " ++ permit)]
+  for es in [[lower, above], [above, lower]] do
+    let r := scan es
+    check (r.preferred.isEmpty && r.findings.size == 1 && r.findings[0]!.vertical &&
+      r.findings[0]!.first.code == .commercial) "상위법에 대한 예외 주장만으로 특례를 인정하지 않음"
+  let combined := scan [law, exception, above]
+  check (combined.preferred.size == 1 && combined.findings.size == 1 &&
+    combined.findings[0]!.vertical) "일반법 특례가 상위법 심사를 면제하지 않음"
+  let unlisted := scan [law, fixture .commercial #[article 2 permit]]
+  check (unlisted.preferred.isEmpty && unlisted.findings.size == 1 &&
+    !unlisted.findings[0]!.vertical) "법률명과 등재 순서로 특례를 추정하지 않음"
+  let conflict := scan [exception, fixture .civil #[article 1 ("「상법」 제2조에도 불구하고 " ++ ban)]]
+  check (conflict.preferred.isEmpty && conflict.findings.size == 1) "서로 지목한 특례의 우선 판단 보류"
+  let third := fixture .criminal #[article 1 ban]
+  check ((scan [law, exception, third]).preferred.size == 1) "특례를 제3의 법률로 전파하지 않음"
+  let missing := scan [exception, fixture .civil #[article 1 ban true]]
+  check (missing.priorities.isEmpty && missing.preferred.isEmpty) "삭제 조문 인용 제외"
+  let numeric := scan [fixture .civil #[article 3 "심사위원회의 위원 수는 10명 이하로 한다."],
+    fixture .commercial #[article 4 "「민법」 제3조에도 불구하고 심사위원회 위원 수는 11명 이상으로 한다."]]
+  check (numeric.preferred.size == 1 && numeric.findings.isEmpty) "명시한 수치 특례"
+  let ix := Priority.index [edition .civil, edition .commercial, edition .publicProperty]
+  let special := Priority.read ix ⟨.publicProperty, ⟨6, 0⟩, 2⟩
+    ((edition .publicProperty).find? 6).get!.lines[1]!.text
+  check (special.size == 1 && special[0]!.target == some ⟨.civil, ⟨245, 0⟩, 0⟩)
+    "공유재산법 제6조제2항의 행정재산 특례와 민법 취득시효 연결"
+  let src : Ref := ⟨.commercial, ⟨1, 0⟩, 0⟩
+  for citation in ["제162조제7항", "제162조제1항제1호", "제162조제1항 단서", "제162조부터 제165조까지"] do
+    check ((Priority.read ix src ("「민법」 " ++ citation ++ "에도 불구하고 " ++ permit)).isEmpty)
+      "없는 항·부분 인용·범위를 조 전체로 확대 금지"
+  check ((Priority.read ix src "「민법」 제162조제1항에도 불구하고 적용한다.")[0]!.target ==
+    some ⟨.civil, ⟨162, 0⟩, 1⟩) "항 번호 보존"
+  check (decide (¬ PublicProperty.acquisitivePrescription True True False ∧
+    PublicProperty.acquisitivePrescription False True False)) "행정재산일 때만 취득시효 특례"
+  check (Commercial.limitationYears false none == 10 && Commercial.limitationYears true none == 5 &&
+    Commercial.limitationYears true (some 3) == 3) "일반 채권·상사 채권·단기 시효 구별"
+
+private def checkDrafts : IO Unit := do
+  check (decide (LocalAutonomy.localOrdinance True True False False False False ∧
+    ¬ LocalAutonomy.localOrdinance True True True False False False ∧
+    ¬ LocalAutonomy.localOrdinance True True False True False False ∧
+    ¬ LocalAutonomy.localOrdinance True True False False True False ∧
+    LocalAutonomy.localOrdinance True True True False True True)) "조례의 사무와 법률 위임"
+  check (decide (¬ LocalAutonomy.reservedToOrdinance True False True ∧
+    ¬ LocalAutonomy.reservedToOrdinance True True False ∧
+    ¬ LocalAutonomy.executiveRule False True ∧ ¬ LocalAutonomy.localLimit True True))
+    "조례 위임 사항과 규칙 제정권의 한계"
+  check (Review.forceAt ⟨.civil, ⟨379, 0⟩, 0⟩ == .defaultRule &&
+    Review.forceAt ⟨.civil, ⟨103, 0⟩, 0⟩ == .mandatory &&
+    Review.forceAt ⟨.housingLease, ⟨10, 0⟩, 0⟩ == .protective &&
+    Review.forceAt ⟨.housingLease, ⟨4, 0⟩, 1⟩ == .unclassified)
+    "임의·강행의 판단은 검토한 조항만 등록"
+  check (decide (HousingLease.ineffectiveTerm True True ∧ ¬ HousingLease.ineffectiveTerm True False ∧
+    ¬ HousingLease.ineffectiveTerm False True ∧ ¬ Civil.partyAutonomy True True False))
+    "임차인에게 불리한 위반 약정 및 임의규정"
+  let q := Review.ordinance.answer (some true) |>.answer (some true)
+  let .ask _ _ _ _ := q.answer none | throw (IO.userError "미확인 사실은 보류")
+  let .result heading _ _ := q.answer (some false) | throw (IO.userError "위임 부재")
+  check (heading == "법률 위임 근거 필요") "조례안 검토의 위임 누락 안내"
+  check (decide (AdministrativeAppeals.meetingComposition True false 6 5 ∧
+    AdministrativeAppeals.meetingComposition True true 6 4 ∧
+    ¬ AdministrativeAppeals.meetingComposition True false 6 4 ∧
+    ¬ AdministrativeAppeals.meetingSize False 6 ∧ ¬ AdministrativeAppeals.meetingSize True 7 ∧
+    AdministrativeAppeals.meetingSize False 8)) "위임 근거가 있는 소규모 회의와 일반 구성"
+
+private def checkBrackets : IO Unit := do
+  let boundary := fun (tax : Nat → Nat) (n won left right : Nat) =>
+    tax (n - 1) + left == won * 100 && tax n == won * 100 && tax (n + 1) == won * 100 + right
+  check (boundary CorporateTax.ordinaryTax100 200000000 20000000 10 20 &&
+    boundary CorporateTax.ordinaryTax100 20000000000 3980000000 20 22 &&
+    boundary CorporateTax.ordinaryTax100 300000000000 65580000000 22 25 &&
+    boundary CorporateTax.specialTax100 20000000000 4000000000 20 22 &&
+    boundary CorporateTax.specialTax100 300000000000 65600000000 22 25)
+    "법인세법 제55조제1항 두 세율표의 각 경계 1원 전·경계값·1원 후"
+
 def checks : IO Unit := do
+  checkPriority
+  checkDrafts
+  checkBrackets
   checkTranslationContext
   checkOfficerTargets
   checkCommitteeTargets
@@ -299,6 +431,9 @@ private def checkSentenceMaps : IO Unit := do
     check (found.size == 1)
       s!"{m.law.title} {m.citation} 원문·시행본·정의 대응 재검토"
     check found[0]!.unsplitSentence?.isNone "명제와 대응하는 원문은 한 문장씩 등록"
+  check (((edition .administrativeAppeals).translate? 59).any fun rows =>
+    (rows[0]!.sentenceParts.map (·.ending)) == [.can, .must])
+    "행정심판법 제59조제1항 괄호 안의 정의를 유지하고 시정 요청 권한과 통보 의무 구분"
   let e := edition .constitution
   let some cs := e.translate? 12 | throw (IO.userError "헌법 제12조")
   let c := cs[0]!
@@ -333,8 +468,11 @@ private def checkEdition (code : Code) : IO Unit := do
   for a in e.articles do
     let n := a.number
     let key := s!"{code.title} {n.label}"
-    check (prev.lt n) key
-    check (if n.sub == 0 then n.main == prev.main + 1 else n.main == prev.main) key
+    if n.main == 0 then
+      check (e.articles.size == 1 && n.sub == 0 && n.label == "본문" && a.heading == n.label) key
+    else
+      check (prev.lt n) key
+      check (if n.sub == 0 then n.main == prev.main + 1 else n.main == prev.main) key
     check (Number.parse? n.label == some n) key
     check (a.heading.startsWith n.label && !a.lines.isEmpty) key
     check (a.lines.all (fun l => !l.text.isEmpty)) key
@@ -747,10 +885,14 @@ def main : IO Unit := do
   checkUnsplit "정당한 사유가 있는 경우에는 기한을 연장할 수 있다." none none
   checkUnsplit "신청한다. 다만, 부득이한 사유가 있는 때에는 그러하지 아니하다." none none
   checkUnsplit "2026. 1. 1.부터 시행한다." none none
+  checkUnsplit "명령 등(조례 등을 말한다. 이하 같다)을 검토한다." none none
+  checkUnsplit "명령 등(조례 등을 말한다. 이하 같다)을 검토한다. 결과를 알린다." none (some "결과를 알린다.")
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 1047) "수록 법령 수"
+  check (Code.all.length == 1737 && (Code.all.filter (·.instrument == .statute)).length == 1736 &&
+    Code.constitution.instrument == .constitution) "헌법과 법률 수록 수"
+  check ((article? .calendarEra 0).any (·.text.contains "서력기원")) "조 번호 없는 단일 본문"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"

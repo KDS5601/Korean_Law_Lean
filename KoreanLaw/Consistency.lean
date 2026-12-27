@@ -1,4 +1,5 @@
 import KoreanLaw.Translation
+import KoreanLaw.Priority
 import Std.Data.HashMap.Basic
 
 /-! 동일한 적용 문맥에서 두 제약이 공통값을 가질 수 있는지 검사한다.
@@ -46,15 +47,6 @@ def permitted (yes : Bool) : Range := .exact (if yes then 1 else 0)
 theorem permission_conflict : ¬ ∃ n, (permitted true).holds n ∧ (permitted false).holds n :=
   (Range.conflict_iff _ _).mp (by decide)
 
-structure Ref where
-  code : Code
-  number : Number
-  paragraph : Nat := 0
-  deriving Repr, Inhabited
-
-def Ref.label (r : Ref) : String :=
-  r.code.title ++ " " ++ r.number.label ++ (if r.paragraph = 0 then "" else s!"제{r.paragraph}항")
-
 inductive Kind where
   | action | quantity | unreachable | definition
   deriving Repr, BEq, Inhabited
@@ -75,10 +67,17 @@ structure Finding where
 def Finding.internal (f : Finding) : Bool :=
   f.second.all fun r => r.code == f.first.code && r.number == f.first.number
 
-def Finding.label (f : Finding) : String :=
+/-- 서로 다른 단계의 충돌에서는 first가 검토할 하위 조문, second가 상위 기준이다. -/
+def Finding.vertical (f : Finding) : Bool :=
+  f.second.any (fun r => f.first.code.subordinateTo r.code)
+
+def Finding.label (f : Finding) : String := Id.run do
+  if f.vertical then
+    if let some r := f.second then
+      return s!"[상위법 위반 후보 · {f.kind.label}] 검토 대상 {f.first.label} ({f.first.code.instrument.label}) · 상위 기준 {r.label} ({r.code.instrument.label})\n  {f.reason}"
   let side := if f.internal then "조문 내부" else "조문 간"
   let other := f.second.map (fun r => " ↔ " ++ r.label) |>.getD ""
-  s!"[{side} · {f.kind.label}] {f.first.label}{other}\n  {f.reason}"
+  return s!"[{side} · {f.kind.label}] {f.first.label}{other}\n  {f.reason}"
 
 structure Report where
   articles : Nat := 0
@@ -87,11 +86,13 @@ structure Report where
   pairs : Nat := 0
   definitions : Nat := 0
   findings : Array Finding := #[]
+  priorities : Array Priority := #[]
+  preferred : Array (Ref × Ref) := #[]
   deriving Inhabited
 
 def Report.summary (r : Report) : String :=
   s!"본문 {r.articles}개 조문 · 본문 및 항 {r.clauses}개 · 비교 규칙 {r.rules}개 · 비교 {r.pairs}쌍 · 개별 명제 {r.definitions}개\n" ++
-  s!"모순 후보 {r.findings.size}건. 검사 가능한 범위의 결과이며 법률의 유효성이나 적용 순위를 판단하지 않습니다."
+  s!"모순 후보 {r.findings.size}건 (상위법 위반 후보 {r.findings.countP (·.vertical)}건 포함). 동일 사안의 명시적 특례 우선 {r.preferred.size}쌍 · 적용 근거 {r.priorities.size}건. 위임 범위와 실제 적용 요건은 별도로 확인하세요."
 
 /-- 직위의 소속을 알 수 없으면 그 조 안에서만 같은 직위로 취급한다. -/
 private inductive Scope where
@@ -132,6 +133,7 @@ private structure Rule where
   origin : Ref
   range : Range
   evidence : String
+  overrides : Option Ref := none
   deriving Inhabited
 
 private def words (s : String) : List String := (s.splitOn " ").filter (!·.isEmpty)
@@ -202,9 +204,9 @@ private def readRule? (c : Clause) (origin : Ref) : Option Rule := do
       return (t.source.code.title, t.source.seq, t.source.label, t.word)
     Key.mk c.condition c.exceptWhen terms scope role unit
   if let some (subject, unit, r) := numeric? c.effect false then
-    return ⟨key subject unit, origin, r, c.effect⟩
+    return ⟨key subject unit, origin, r, c.effect, none⟩
   let (subject, positive, label) ← action? c.effect
-  return ⟨key subject "", origin, permitted positive, label⟩
+  return ⟨key subject "", origin, permitted positive, label, none⟩
 
 private def sameContext (a b : Rule) : Finding :=
   let (kind, reason) := if a.key.unit.isEmpty then
@@ -216,10 +218,26 @@ private def sameContext (a b : Rule) : Finding :=
     | _ => reason
   { kind, first := a.origin, second := some b.origin, reason }
 
+/-- 특례로 분리해 읽은 효과는 명시된 상대 조항에만 대조한다.
+같은 단계의 제3의 법률로 특례를 넓히지 않는다. 상위법과의 대조는 유지한다. -/
+private def compareRules (r : Report) (a b : Rule) : Report := Id.run do
+  let specialA := a.overrides == some b.origin
+  let specialB := b.overrides == some a.origin
+  if a.origin.code.instrument.rank == b.origin.code.instrument.rank &&
+      ((a.overrides.isSome && !specialA) || (b.overrides.isSome && !specialB)) then return r
+  let r := { r with pairs := r.pairs + 1 }
+  if !(a.range.meet b.range).empty then return r
+  match resolve a.origin.code.instrument b.origin.code.instrument specialA specialB with
+  | .preferFirst => return { r with preferred := r.preferred.push (a.origin, b.origin) }
+  | .preferSecond => return { r with preferred := r.preferred.push (b.origin, a.origin) }
+  | .reviewSecond => return { r with findings := r.findings.push (sameContext b a) }
+  | .reviewFirst | .unresolved => return { r with findings := r.findings.push (sameContext a b) }
+
 /-- 조건과 예외, 행위 또는 수치 대상이 같은 규칙만 묶는다.
 이미 불가능한 단일 구간은 그 자체만 보고하고 다른 조문과 중복 집계하지 않는다. -/
 def scan (editions : List Edition) : Report := Id.run do
   let mut report : Report := {}
+  let titles := Priority.index editions
   let mut index : Std.HashMap Key (Array Rule) := {}
   for e in editions do
     for a in e.articles, clauses in e.translate do
@@ -227,13 +245,16 @@ def scan (editions : List Edition) : Report := Id.run do
       report := { report with articles := report.articles + 1 }
       for c in clauses do
         report := { report with clauses := report.clauses + 1 }
-        -- 용어의 뜻을 정한 선언은 별개의 행위 의무나 금지로 해석하지 않는다.
-        if c.declarations.any (·.installation.isNone) then continue
-        -- 개별 명제와 연결한 복수 문장도 하나의 행위·수치 규칙으로 읽지 않는다.
-        if c.sentenceMap.isSome || !c.items.isEmpty || c.unsplitConnective?.isSome ||
-            c.unsplitSentence?.isSome then continue
         let paragraph := match c.original.part with | .paragraph n => n | _ => 0
         let ref := Ref.mk e.code a.number paragraph
+        let links := Priority.read titles ref c.original.text
+        if !links.isEmpty then report := { report with priorities := report.priorities ++ links }
+        -- 정의·열거·복수 문장의 인용을 보여 주더라도 단일 효과로 해석하지 않는다.
+        if c.declarations.any (·.installation.isNone) || c.sentenceMap.isSome ||
+            !c.items.isEmpty || c.unsplitSentence?.isSome then continue
+        let special := Priority.separate links c.effect
+        let c := { c with effect := (special.map Prod.snd).getD c.effect }
+        if c.unsplitConnective?.isSome then continue
         if let some cond := c.condition then
           if c.exceptWhen == some cond then
             let f : Finding :=
@@ -248,7 +269,8 @@ def scan (editions : List Edition) : Report := Id.run do
                   reason := s!"‘{cond}’의 수치 조건을 모두 만족하는 자연수가 없습니다." }
               report := { report with findings := report.findings.push f }
               continue
-        let some r := readRule? c ref | continue
+        let some raw := readRule? c ref | continue
+        let r := { raw with overrides := special.map Prod.fst }
         report := { report with rules := report.rules + 1 }
         if r.range.empty then
           let f : Finding :=
@@ -257,10 +279,8 @@ def scan (editions : List Edition) : Report := Id.run do
           report := { report with findings := report.findings.push f }
           continue
         let previous := index.getD r.key #[]
-        report := { report with pairs := report.pairs + previous.size }
         for p in previous do
-          if (p.range.meet r.range).empty then
-            report := { report with findings := report.findings.push (sameContext p r) }
+          report := compareRules report p r
         index := index.insert r.key (previous.push r)
   return report
 

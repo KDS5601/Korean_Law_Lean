@@ -139,6 +139,10 @@ def cancellationEffects (cancelled voidFromStart limitedCapacity : Prop)
 /-- 제143조제1항. 추인 후의 취소 금지. -/
 abbrev ratificationBar (ratified cancellationPermitted : Prop) := ratified → ¬ cancellationPermitted
 
+/-- 제105조. 선량한 풍속 기타 사회질서에 관계없는 규정과 다른 의사를 표시한 때. -/
+abbrev partyAutonomy (unrelatedToPublicOrder differentIntention followsIntention : Prop) :=
+  unrelatedToPublicOrder ∧ differentIntention → followsIntention
+
 /-- 제146조. 추인 가능일부터 3년과 행위일부터 10년의 기한을 모두 적용한다.
 두 말일은 각각의 기산점에서 달력 계산을 마친 절대 일자이다. -/
 abbrev cancellationWindow (today threeYearEnd tenYearEnd : Nat) :=

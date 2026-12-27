@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 DIST = ROOT / "dist"
-DOC = re.compile(r"^/-- (제\d+조(?:의\d+)?)[\s\S]*?-/(?P<body>[\s\S]*?)(?=^/-- |^-- 법정 용어와 설치기관 선언 끝|^end |\Z)", re.M)
+DOC = re.compile(r"^/-- (제\d+조(?:의\d+)?|본문)[\s\S]*?-/(?P<body>[\s\S]*?)(?=^/-- |^-- 법정 용어와 설치기관 선언 끝|^end |\Z)", re.M)
 
 
 def attach_definitions(law):
@@ -46,7 +47,7 @@ def attach_definitions(law):
                         or not ref["label"].startswith(ref["num"])):
                     raise ValueError((module, a["num"], ref))
             original = a["lines"][c["i"]]
-            if (c["n"] and ord(original[0]) - ord("①") + 1 != c["n"]) or not c["effect"]:
+            if (c["n"] and unicodedata.numeric(original[0], 0) != c["n"]) or not c["effect"]:
                 raise ValueError((module, a["num"], c))
             if mapping := c.get("mapping"):
                 ref = a["num"] + (f'제{c["n"]}항' if c["n"] else "")
@@ -78,6 +79,11 @@ for law in laws:
     attach_definitions(law)
     group, row = catalog[law["module"]]
     law["group"] = group
+    forms = {"대통령령": {"대통령령"}, "총리령·부령": {"총리령", "부령"}}
+    expected = {"헌법"} if law["module"] == "Constitution" else forms.get(group, {"법률"})
+    if (law["instrument"] not in expected or
+            (group in forms) != (law["governingAct"] is not None)):
+        raise ValueError((law["name"], "법령 형식·모법 확인 필요"))
     actual = [law["name"], law["seq"], law["date"], len(law["articles"]),
               sum(a["deleted"] for a in law["articles"]), len(law["addenda"])]
     if actual != row[1:4] + row[5:8]:
@@ -87,11 +93,40 @@ if len(laws) != len(TITLES) or len({law["module"] for law in laws}) != len(laws)
 articles = [a for law in laws for a in law["articles"]]
 if report["articles"] != sum(not a["deleted"] for a in articles) or not report["definitions"]:
     raise ValueError("Incomplete Lean consistency scan")
-refs = {(law["seq"], a["num"]) for law in laws for a in law["articles"] if not a["deleted"]}
+by_seq = {law["seq"]: law for law in laws}
+for law in laws:
+    if law["governingAct"] is not None and by_seq[law["governingAct"]]["instrument"] != "법률":
+        raise ValueError((law["name"], "모법 연결 확인 필요"))
+locations = {(law["seq"], a["num"]): a for law in laws for a in law["articles"] if not a["deleted"]}
+
+
+def check_ref(ref):
+    if not ref:
+        return
+    loc = (ref["seq"], ref["num"])
+    if loc not in locations or (ref["paragraph"] and
+            not any(c["n"] == ref["paragraph"] for c in locations[loc]["clauses"])):
+        raise ValueError(("Unresolved Lean location", ref))
+
+
+def check_step(step):
+    for ref in step["refs"]:
+        check_ref(ref)
+    if "yes" in step:
+        check_step(step["yes"])
+        check_step(step["no"])
+
+
+for guide in report["guides"]:
+    check_step(guide["start"])
+for effect in report["effects"]:
+    check_ref(effect["basis"])
+for entry in report["priorities"]:
+    check_ref(entry["source"])
+    check_ref(entry["target"])
 for finding in report["findings"]:
-    for ref in [finding["first"], finding["second"]]:
-        if ref and (ref["seq"], ref["num"]) not in refs:
-            raise ValueError("Unresolved Lean consistency report location")
+    check_ref(finding["first"])
+    check_ref(finding["second"])
 # Use the catalog's display order without relying on fixed index ranges in Code.all.
 by_module = {law["module"]: law for law in laws}
 

@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 import urllib.request
+import unicodedata
 
 from bs4 import BeautifulSoup
 
@@ -256,6 +257,13 @@ TABLES = {
 }
 
 
+# 부칙의 개정표, 기표 기호, 세율표 등은 센터의 flSeq를 키로 보존한다.
+# 같은 표가 여러 법의 부칙에 실려 있어도 번호가 다르면 별도로 대조한다.
+_tables = json.loads(Path(__file__).with_name("table_text.json").read_text(encoding="utf-8"))
+ACCESSIBLE_TABLES.update(_tables["accessible"])
+TABLES.update(_tables["transcriptions"])
+
+
 def quoted(text):
     return json.dumps(text, ensure_ascii=False)
 
@@ -275,7 +283,7 @@ def split_article(body, text):
     # Preserve the number without making the transfer into a new legal rule.
     if re.fullmatch(r'제\d+조(?:의\d+)?', heading) and text.startswith(heading + "\n"):
         note = text[len(heading) + 1:]
-        if re.fullmatch(r'\[(?:종전(?:의)? 제\d+조(?:의\d+)?는 )?제\d+조(?:의\d+)?로 이동 <[\d. ]+>\]', note):
+        if re.fullmatch(r'\[(?:(?:종전(?:의)? )?제\d+조(?:의\d+)?[은는] )?제\d+조(?:의\d+)?으?로 이동 <[\d. ]+>\]', note):
             return quoted(heading) + ", #[\n    ⟨.note, " + quoted(note) + "⟩]"
     result, rendered = [], []
     kind = ""
@@ -284,6 +292,13 @@ def split_article(body, text):
         if not part:
             continue
         style, = tag["class"]
+        if style == "pty1_de4_1" and re.match(r"^[가-힣]\)", part):
+            # 조세특례제한법 제10조 등의 2)가)·나)는 2)의 하위 내용이다.
+            if not kind.startswith(".detail "):
+                raise ValueError(f"Unattached lettered detail in {heading}")
+            rendered[-1] += "\n" + part
+            result[-1] = f"    ⟨{kind}, {quoted(rendered[-1])}⟩"
+            continue
         if style == "pty1_de3" and not re.match(r"^[가-힣]\.", part):
             # Unnumbered text and rate tables continue the preceding 목 or detail.
             if not result or not kind.startswith((".subitem ", ".detail ")):
@@ -295,9 +310,9 @@ def split_article(body, text):
             part = part.removeprefix(heading).strip()
             kind = ".paragraph 1" if part.startswith("①") else ".body"
         elif style == "pty1_de2_1":
-            if not "②" <= part[0] <= "⑳":
+            if not ("②" <= part[0] <= "⑳" or "㉑" <= part[0] <= "㉟" or "㊱" <= part[0] <= "㊿"):
                 raise ValueError(f"Check paragraph: {part}")
-            kind = f".paragraph {ord(part[0]) - ord('①') + 1}"
+            kind = f".paragraph {int(unicodedata.numeric(part[0]))}"
         elif style == "pty1_de2h":
             number, sub = re.match(r"^(\d+)(?:의(\d+))?\.", part).groups()
             kind = f".item ⟨{number}, {sub or 0}⟩"
@@ -389,6 +404,15 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
         box = body.select_one("input[name=joNoList]")
         text = lines(body)
         if not box or box["value"].startswith("0:"):
+            if last == 0 and count == 1 and not articles and text and not box:
+                # 원문에는 제1조도 제1항도 없다. 본문은 표시용 이름이다.
+                if len([p for p in body.select("p") if p.get_text(strip=True)]) != 1 or body.select_one("label"):
+                    raise ValueError(f"{title} 단일 본문 확인 필요")
+                # 개정 주석이 p의 형제로 놓인 경우도 포함한다.
+                text = " ".join(body.get_text(" ", strip=True).split())
+                numbers.append((0, 0))
+                articles.append('  ⟨⟨0, 0⟩, false, "", "본문", #[\n    ⟨.body, ' + quoted(text) + '⟩]⟩')
+                continue
             if module != "Constitution" or articles:
                 raise ValueError(f"Unnumbered provision: {text[:50]}")
             preamble.append(text)
@@ -412,7 +436,8 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
 
 def render_edition(module, title, seq, effective, last, count, deleted_count, supplements,
                    description, preamble, articles, numbers, deleted, addenda, *, archived=False):
-    if numbers != sorted(set(numbers)) or [n for n, sub in numbers if not sub] != list(range(1, last + 1)):
+    expected = list(range(1, last + 1)) if last else [0]
+    if numbers != sorted(set(numbers)) or [n for n, sub in numbers if not sub] != expected:
         raise ValueError(f"{title}: missing, duplicate or unsorted article")
     if (len(articles), deleted, len(addenda)) != (count, deleted_count, supplements):
         raise ValueError(f"{title}: got {len(articles)}, {deleted}, {len(addenda)}")

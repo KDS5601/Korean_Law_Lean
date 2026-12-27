@@ -60,6 +60,7 @@ def reason? (p : Expr) : MetaM (Option String) := do
 /-- 조 번호와 가지번호를 문서 주석에서 읽는다. 주석의 나머지 부분은 판정에 쓰지 않는다. -/
 def location? (doc : String) : Option (Nat × Nat × Nat) := do
   let text := doc.trimAscii.toString
+  if text.startsWith "본문." then return (0, 0, 0)
   guard (text.startsWith "제")
   let main := (text.drop 1).takeWhile Char.isDigit
   let n ← main.toNat?

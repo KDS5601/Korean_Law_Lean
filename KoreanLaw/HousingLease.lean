@@ -43,6 +43,12 @@ abbrev continuation (expired returned stillInForce : Prop) : Prop :=
 abbrev termination (implicitlyRenewed noticeReceived : Prop) (elapsedMonths : Nat) : Prop :=
   implicitlyRenewed ∧ noticeReceived ∧ 3 ≤ elapsedMonths
 
+/-- 제10조. 이 법을 위반한 약정 중 임차인에게 불리한 약정의 효력 배제. -/
+abbrev ineffectiveTerm (violatesAct adverseToTenant : Prop) := violatesAct ∧ adverseToTenant
+
+/-- 제11조. 일시사용 목적이 명백하면 이 법을 적용하지 않는다. -/
+abbrev temporaryUse (clearlyTemporary actApplies : Prop) := clearlyTemporary → ¬actApplies
+
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
 /-- 제3조의2제6항. 보증금의 회수 중 ‘7일 이내’. -/

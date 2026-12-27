@@ -16,7 +16,7 @@ MARK = "-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 �
 ARTICLE = re.compile(r'^  ⟨⟨(\d+), (\d+)⟩, (true|false), (".*?"), (".*"), #\[$')
 LINE = re.compile(r'^    ⟨\.(.+?), (".*")⟩(?:\]⟩)?,?$')
 # Preserve the defined term on the extracted condition, including numbered items.
-DEFINITION = re.compile(r'^(?:[①-⑳]|[0-9]+(?:의[0-9]+)?\.)?\s*(?:이 법에서 )?'
+DEFINITION = re.compile(r'^(?:[①-⑳㉑-㉟㊱-㊿]|[0-9]+(?:의[0-9]+)?\.)?\s*(?:이 법에서 )?'
                         r'("[^"]+"(?: 또는 "[^"]+")?)(?:이?란|이?라 함은|은|는) ')
 UNIT = {
     "세": "age", "명": "people", "인": "people", "일": "days", "주": "weeks",
@@ -50,6 +50,8 @@ def articles(source):
         if a := ARTICLE.fullmatch(line):
             main, sub, deleted, _, heading = a.groups()
             number = "제" + main + "조" + ("의" + sub if sub != "0" else "")
+            if main == "0" and sub == "0":
+                number = "본문"
             stem = main + ("s" + sub if sub != "0" else "")
             label = json.loads(heading).removeprefix(number).strip().strip("()") or number
             parts = []

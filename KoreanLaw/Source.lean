@@ -1045,6 +1045,696 @@ import KoreanLaw.Source.FireInstallation
 import KoreanLaw.Source.FireEquipment
 import KoreanLaw.Source.OilPipelines
 import KoreanLaw.Source.DisasterIndustry
+import KoreanLaw.Source.UlsanExpo
+import KoreanLaw.Source.SharedDictionary
+import KoreanLaw.Source.CycleRacing
+import KoreanLaw.Source.ForeignSchools
+import KoreanLaw.Source.AncientCapitals
+import KoreanLaw.Source.HigherEducationAccount
+import KoreanLaw.Source.ScienceMuseums
+import KoreanLaw.Source.Gist
+import KoreanLaw.Source.EducationZones
+import KoreanLaw.Source.HeritageFund
+import KoreanLaw.Source.HeritageRepair
+import KoreanLaw.Source.HeritageImpact
+import KoreanLaw.Source.SeoulUniversity
+import KoreanLaw.Source.AviationMuseum
+import KoreanLaw.Source.MarineScienceCenter
+import KoreanLaw.Source.MaritimeMuseums
+import KoreanLaw.Source.TraditionalMusic
+import KoreanLaw.Source.InternationalSports
+import KoreanLaw.Source.InternationalCulture
+import KoreanLaw.Source.ModernHeritage
+import KoreanLaw.Source.Dgist
+import KoreanLaw.Source.FacultyRemedy
+import KoreanLaw.Source.IndependentDegrees
+import KoreanLaw.Source.Lighthouses
+import KoreanLaw.Source.ArtsPatronage
+import KoreanLaw.Source.NationalTrust
+import KoreanLaw.Source.CulturalHeritage
+import KoreanLaw.Source.BroadcastFoundation
+import KoreanLaw.Source.KoreanHistory
+import KoreanLaw.Source.Calligraphy
+import KoreanLaw.Source.ConfucianHeritage
+import KoreanLaw.Source.WorldHeritage
+import KoreanLaw.Source.Scouts
+import KoreanLaw.Source.SillaCapital
+import KoreanLaw.Source.Ssireum
+import KoreanLaw.Source.CultureHub
+import KoreanLaw.Source.YeosuExpo
+import KoreanLaw.Source.HistoricRegions
+import KoreanLaw.Source.Films
+import KoreanLaw.Source.Unist
+import KoreanLaw.Source.Unesco
+import KoreanLaw.Source.Elearning
+import KoreanLaw.Source.Humanities
+import KoreanLaw.Source.Printing
+import KoreanLaw.Source.NaturalHeritage
+import KoreanLaw.Source.Exhibitions
+import KoreanLaw.Source.MartialArts
+import KoreanLaw.Source.TraditionalCulture
+import KoreanLaw.Source.Temples
+import KoreanLaw.Source.LocalUniversities
+import KoreanLaw.Source.LocalCulturalCenters
+import KoreanLaw.Source.LocalNewspapers
+import KoreanLaw.Source.WellnessTourism
+import KoreanLaw.Source.ClosedSchools
+import KoreanLaw.Source.Pungnap
+import KoreanLaw.Source.SchoolFacilities
+import KoreanLaw.Source.SchoolSites
+import KoreanLaw.Source.ClassicsInstitute
+import KoreanLaw.Source.SpaceYouth
+import KoreanLaw.Source.TourismOrganization
+import KoreanLaw.Source.EducationInformation
+import KoreanLaw.Source.UniversityCouncil
+import KoreanLaw.Source.EnergyUniversity
+import KoreanLaw.Source.CollegeCouncil
+import KoreanLaw.Source.HeritageUniversity
+import KoreanLaw.Source.YouthFederation
+import KoreanLaw.Source.KoreanStudies
+import KoreanLaw.Source.SeaScouts
+import KoreanLaw.Source.MuseumComplex
+import KoreanLaw.Source.ConfucianProperty
+import KoreanLaw.Source.CorporalPromotion
+import KoreanLaw.Source.WarRemains
+import KoreanLaw.Source.WarDecorations
+import KoreanLaw.Source.AirForceSchool
+import KoreanLaw.Source.VeteransGroups
+import KoreanLaw.Source.NationalCemeteries
+import KoreanLaw.Source.DefenseReform
+import KoreanLaw.Source.DefenseScience
+import KoreanLaw.Source.DefenseUniversity
+import KoreanLaw.Source.DefenseInformation
+import KoreanLaw.Source.DefenseScienceAcademy
+import KoreanLaw.Source.AirbaseRelocation
+import KoreanLaw.Source.MilitaryMedicine
+import KoreanLaw.Source.MilitaryBases
+import KoreanLaw.Source.MilitaryCourts
+import KoreanLaw.Source.MilitarySupplies
+import KoreanLaw.Source.MilitaryCorrections
+import KoreanLaw.Source.MilitaryGoodsCrimes
+import KoreanLaw.Source.MilitaryNoise
+import KoreanLaw.Source.MilitaryTelecom
+import KoreanLaw.Source.AircraftCertification
+import KoreanLaw.Source.MilitaryAircraft
+import KoreanLaw.Source.ServiceCompensation
+import KoreanLaw.Source.MilitaryPersonnel
+import KoreanLaw.Source.MilitaryPension
+import KoreanLaw.Source.SofaCivil
+import KoreanLaw.Source.SofaCriminal
+import KoreanLaw.Source.SofaProperty
+import KoreanLaw.Source.SofaCustoms
+import KoreanLaw.Source.VeteransAssociation
+import KoreanLaw.Source.CivilMilitaryTechnology
+import KoreanLaw.Source.DefenseWaters
+import KoreanLaw.Source.DefenseIndustry
+import KoreanLaw.Source.DefenseTechnologyProtection
+import KoreanLaw.Source.VeteransFund
+import KoreanLaw.Source.EmergencyPreparedness
+import KoreanLaw.Source.MilitaryAcademies
+import KoreanLaw.Source.Reserves
+import KoreanLaw.Source.ThirdArmyAcademy
+import KoreanLaw.Source.Repatriation
+import KoreanLaw.Source.PosthumousPromotion
+import KoreanLaw.Source.WarMemorial
+import KoreanLaw.Source.SecondYeonpyeong
+import KoreanLaw.Source.UsFacilities
+import KoreanLaw.Source.ConventionalWeapons
+import KoreanLaw.Source.Demining
+import KoreanLaw.Source.Requisition
+import KoreanLaw.Source.RequisitionProperty
+import KoreanLaw.Source.Cheonan
+import KoreanLaw.Source.IntegratedDefense
+import KoreanLaw.Source.SpecialMissionCompensation
+import KoreanLaw.Source.SpecialMissionMerit
+import KoreanLaw.Source.DefenseInstitute
+import KoreanLaw.Source.LivestockTraceability
+import KoreanLaw.Source.AnimalInfections
+import KoreanLaw.Source.ReclaimedFarms
+import KoreanLaw.Source.InsectIndustry
+import KoreanLaw.Source.FarmSupplies
+import KoreanLaw.Source.OrnamentalFish
+import KoreanLaw.Source.AgricultureMuseum
+import KoreanLaw.Source.NationalForests
+import KoreanLaw.Source.RuralReturn
+import KoreanLaw.Source.Sericulture
+import KoreanLaw.Source.Laver
+import KoreanLaw.Source.Kimchi
+import KoreanLaw.Source.Dairy
+import KoreanLaw.Source.Angling
+import KoreanLaw.Source.CageAquaculture
+import KoreanLaw.Source.InlandFishery
+import KoreanLaw.Source.AgriFoodFunds
+import KoreanLaw.Source.AgriFoodScience
+import KoreanLaw.Source.FarmDistribution
+import KoreanLaw.Source.FarmQuality
+import KoreanLaw.Source.FarmCheckoff
+import KoreanLaw.Source.Pesticides
+import KoreanLaw.Source.FarmBusinesses
+import KoreanLaw.Source.FarmerDebt
+import KoreanLaw.Source.RuralLife
+import KoreanLaw.Source.FarmDisasters
+import KoreanLaw.Source.FarmInsurance
+import KoreanLaw.Source.RuralElectricity
+import KoreanLaw.Source.RuralHousing
+import KoreanLaw.Source.RuralDevelopment
+import KoreanLaw.Source.DirectPayments
+import KoreanLaw.Source.FarmMachinery
+import KoreanLaw.Source.AgriculturalBioresources
+import KoreanLaw.Source.FarmInfrastructure
+import KoreanLaw.Source.OffFarmIncome
+import KoreanLaw.Source.FarmCooperatives
+import KoreanLaw.Source.FarmRestructuring
+import KoreanLaw.Source.RuralServices
+import KoreanLaw.Source.RuralSpace
+import KoreanLaw.Source.RuralConvergence
+import KoreanLaw.Source.RuralExtension
+import KoreanLaw.Source.UrbanFarming
+import KoreanLaw.Source.RuralExchange
+import KoreanLaw.Source.Horses
+import KoreanLaw.Source.BorderForests
+import KoreanLaw.Source.Wheat
+import KoreanLaw.Source.SeaDikes
+import KoreanLaw.Source.Fertilizers
+import KoreanLaw.Source.Feed
+import KoreanLaw.Source.ForestEducation
+import KoreanLaw.Source.ForestTechnology
+import KoreanLaw.Source.ForestRecreation
+import KoreanLaw.Source.ForestCooperatives
+import KoreanLaw.Source.ForestRestructuring
+import KoreanLaw.Source.MountainLand
+import KoreanLaw.Source.Salt
+import KoreanLaw.Source.PineWilt
+import KoreanLaw.Source.Arboreta
+import KoreanLaw.Source.FisheriesResearch
+import KoreanLaw.Source.SeafoodDistribution
+import KoreanLaw.Source.FishByproducts
+import KoreanLaw.Source.FishFood
+import KoreanLaw.Source.FisheriesPayments
+import KoreanLaw.Source.FisheriesAct
+import KoreanLaw.Source.FishCooperatives
+import KoreanLaw.Source.FishRestructuring
+import KoreanLaw.Source.FishResources
+import KoreanLaw.Source.FishSeeds
+import KoreanLaw.Source.SmartFarming
+import KoreanLaw.Source.PlantQuarantine
+import KoreanLaw.Source.PlantVarieties
+import KoreanLaw.Source.FoodIndustry
+import KoreanLaw.Source.RiceProcessing
+import KoreanLaw.Source.Grain
+import KoreanLaw.Source.Apiculture
+import KoreanLaw.Source.Aquaculture
+import KoreanLaw.Source.FishingSafety
+import KoreanLaw.Source.FishingProtection
+import KoreanLaw.Source.FishingGrounds
+import KoreanLaw.Source.FishingVillages
+import KoreanLaw.Source.VillageSpecialization
+import KoreanLaw.Source.CoastalFishery
+import KoreanLaw.Source.SaltCooperative
+import KoreanLaw.Source.TobaccoCooperatives
+import KoreanLaw.Source.Agrivoltaics
+import KoreanLaw.Source.Restaurants
+import KoreanLaw.Source.DistantWater
+import KoreanLaw.Source.Ginseng
+import KoreanLaw.Source.ForestryPromotion
+import KoreanLaw.Source.ForestPayments
+import KoreanLaw.Source.TradeAdjustment
+import KoreanLaw.Source.VoluntaryFisheries
+import KoreanLaw.Source.Bullfighting
+import KoreanLaw.Source.TraditionalLiquor
+import KoreanLaw.Source.Seeds
+import KoreanLaw.Source.RegionalFarmProjects
+import KoreanLaw.Source.LocalFood
+import KoreanLaw.Source.SpecialtyCrops
+import KoreanLaw.Source.Tea
+import KoreanLaw.Source.ForestGuards
+import KoreanLaw.Source.Grassland
+import KoreanLaw.Source.LivestockIntegration
+import KoreanLaw.Source.Livestock
+import KoreanLaw.Source.LivestockCheckoff
+import KoreanLaw.Source.HealingFarms
+import KoreanLaw.Source.OrganicFarming
+import KoreanLaw.Source.BeefTransition
+import KoreanLaw.Source.FoodTech
+import KoreanLaw.Source.FourH
+import KoreanLaw.Source.AgricultureCollege
+import KoreanLaw.Source.AgriTrade
+import KoreanLaw.Source.RuralCorporation
+import KoreanLaw.Source.RacingAuthority
+import KoreanLaw.Source.JindoDogs
+import KoreanLaw.Source.KoreanFood
+import KoreanLaw.Source.OverseasFarming
+import KoreanLaw.Source.Floriculture
+import KoreanLaw.Source.NextFarmers
+import KoreanLaw.Source.JudicialQuota
+import KoreanLaw.Source.CourtDistricts
+import KoreanLaw.Source.ProsecutorPay
+import KoreanLaw.Source.ProsecutorQuota
+import KoreanLaw.Source.AirForceInquiry
+import KoreanLaw.Source.TerrorFinancing
+import KoreanLaw.Source.KimInquiry
+import KoreanLaw.Source.InsurrectionProcedure
+import KoreanLaw.Source.CommentInquiry
+import KoreanLaw.Source.ConfiscatedGoods
+import KoreanLaw.Source.ChoiInquiry
+import KoreanLaw.Source.TemporaryFines
+import KoreanLaw.Source.VictimFund
+import KoreanLaw.Source.JudgeDiscipline
+import KoreanLaw.Source.CourtDisasters
+import KoreanLaw.Source.NonprofitOfficers
+import KoreanLaw.Source.JudicialPolice
+import KoreanLaw.Source.CommercialEnactment
+import KoreanLaw.Source.MaritimeCrimes
+import KoreanLaw.Source.MarineInquiry
+import KoreanLaw.Source.AccidentalFire
+import KoreanLaw.Source.ForeignCounsel
+import KoreanLaw.Source.ForeignSignatures
+import KoreanLaw.Source.SpaceDamages
+import KoreanLaw.Source.InsurrectionInquiry
+import KoreanLaw.Source.InvestigationInquiry
+import KoreanLaw.Source.CombinedInquiry
+import KoreanLaw.Source.CourtStampExceptions
+import KoreanLaw.Source.GovernmentCounsel
+import KoreanLaw.Source.BallotInquiry
+import KoreanLaw.Source.ArbitrationIndustry
+import KoreanLaw.Source.Insolvency
+import KoreanLaw.Source.LawInstitute
+import KoreanLaw.Source.ConstitutionalCrimes
+import KoreanLaw.Source.Corrections
+import KoreanLaw.Source.Gangwon
+import KoreanLaw.Source.Gunwi
+import KoreanLaw.Source.FreeEconomicZones
+import KoreanLaw.Source.GwangjuAirbase
+import KoreanLaw.Source.RegulationZones
+import KoreanLaw.Source.EnterpriseCities
+import KoreanLaw.Source.IndustrialRevival
+import KoreanLaw.Source.ConvergenceZones
+import KoreanLaw.Source.ProvincialRelocation
+import KoreanLaw.Source.Dokdo
+import KoreanLaw.Source.CoastalDevelopment
+import KoreanLaw.Source.BusanMaritime
+import KoreanLaw.Source.Saemangeum
+import KoreanLaw.Source.CoalTransition
+import KoreanLaw.Source.Sejong
+import KoreanLaw.Source.RemoteIslands
+import KoreanLaw.Source.Ulsan
+import KoreanLaw.Source.Michuhol
+import KoreanLaw.Source.SeoguName
+import KoreanLaw.Source.IncheonDistricts
+import KoreanLaw.Source.JeonnamGwangju
+import KoreanLaw.Source.Jeonbuk
+import KoreanLaw.Source.BorderRegions
+import KoreanLaw.Source.Jeju
+import KoreanLaw.Source.Pyeongtaek
+import KoreanLaw.Source.CentralInland
+import KoreanLaw.Source.Decentralization
+import KoreanLaw.Source.RegionalDevelopment
+import KoreanLaw.Source.RegionalIndustryCrisis
+import KoreanLaw.Source.Cheongju
+import KoreanLaw.Source.PeaceZones
+import KoreanLaw.Source.ForestCarbonAid
+import KoreanLaw.Source.WildfireRelief
+import KoreanLaw.Source.HighPressureGas
+import KoreanLaw.Source.PublicWasteFacilities
+import KoreanLaw.Source.MineRemediation
+import KoreanLaw.Source.ParkService
+import KoreanLaw.Source.EcologyInstitute
+import KoreanLaw.Source.GeumRiver
+import KoreanLaw.Source.SteepSlopes
+import KoreanLaw.Source.Meteorology
+import KoreanLaw.Source.ClimateObservation
+import KoreanLaw.Source.NakdongRiver
+import KoreanLaw.Source.ClimateFund
+import KoreanLaw.Source.GreenClusters
+import KoreanLaw.Source.DamConservation
+import KoreanLaw.Source.Dams
+import KoreanLaw.Source.IslandEcosystems
+import KoreanLaw.Source.WaterIndustry
+import KoreanLaw.Source.WaterCycle
+import KoreanLaw.Source.ShootingSafety
+import KoreanLaw.Source.BiologicalInstitutes
+import KoreanLaw.Source.NaturalRadiation
+import KoreanLaw.Source.Biocides
+import KoreanLaw.Source.AsbestosSafety
+import KoreanLaw.Source.FireIndustry
+import KoreanLaw.Source.LandfillCorporation
+import KoreanLaw.Source.WaterResources
+import KoreanLaw.Source.LiquefiedGas
+import KoreanLaw.Source.Wildlife
+import KoreanLaw.Source.YeongsanRiver
+import KoreanLaw.Source.EmissionsTrading
+import KoreanLaw.Source.HotSprings
+import KoreanLaw.Source.NuclearProtection
+import KoreanLaw.Source.NuclearDisclosure
+import KoreanLaw.Source.Biogas
+import KoreanLaw.Source.ModifiedOrganisms
+import KoreanLaw.Source.GeneticResources
+import KoreanLaw.Source.CarbonCapture
+import KoreanLaw.Source.Recycling
+import KoreanLaw.Source.DisasterResources
+import KoreanLaw.Source.DisasterCommunications
+import KoreanLaw.Source.BusinessContinuity
+import KoreanLaw.Source.DisasterZones
+import KoreanLaw.Source.ReservoirSafety
+import KoreanLaw.Source.ElectronicRecycling
+import KoreanLaw.Source.WasteHostRegion
+import KoreanLaw.Source.SeismicMonitoring
+import KoreanLaw.Source.HighRise
+import KoreanLaw.Source.CarbonSinks
+import KoreanLaw.Source.Soil
+import KoreanLaw.Source.WasteShipments
+import KoreanLaw.Source.WasteFacilities
+import KoreanLaw.Source.Pohang
+import KoreanLaw.Source.HanRiver
+import KoreanLaw.Source.WaterCorporation
+import KoreanLaw.Source.NuclearInstitute
+import KoreanLaw.Source.EnvironmentalTechnologyAgency
+import KoreanLaw.Source.WeaponsControl
+import KoreanLaw.Source.EnvironmentCosts
+import KoreanLaw.Source.EnvironmentalEducation
+import KoreanLaw.Source.EnvironmentalIndustry
+import KoreanLaw.Source.EnvironmentalCrimes
+import KoreanLaw.Source.EnvironmentalTesting
+import KoreanLaw.Source.PollutionFacilities
+import KoreanLaw.Source.GreenIndustry
+import KoreanLaw.Source.Greenbelts
+import KoreanLaw.Source.Aggregates
+import KoreanLaw.Source.SpatialSurvey
+import KoreanLaw.Source.PublicHousing
+import KoreanLaw.Source.LandBank
+import KoreanLaw.Source.AbandonedBuildings
+import KoreanLaw.Source.PublicRegistration
+import KoreanLaw.Source.MobilizedLand
+import KoreanLaw.Source.Escheat
+import KoreanLaw.Source.LandPlanning
+import KoreanLaw.Source.VestedProperty
+import KoreanLaw.Source.MechanicalSystems
+import KoreanLaw.Source.PlannedCityRenewal
+import KoreanLaw.Source.UrbanIndustry
+import KoreanLaw.Source.UrbanRegeneration
+import KoreanLaw.Source.UrbanComplexes
+import KoreanLaw.Source.VacantHomes
+import KoreanLaw.Source.RecoveredLand
+import KoreanLaw.Source.SmartCities
+import KoreanLaw.Source.YongsanPark
+import KoreanLaw.Source.ReliefAssets
+import KoreanLaw.Source.Landscaping
+import KoreanLaw.Source.LivestockRegistration
+import KoreanLaw.Source.Waterfronts
+import KoreanLaw.Source.CollaborationAssets
+import KoreanLaw.Source.LandRegulation
+import KoreanLaw.Source.CertainBuildings
+import KoreanLaw.Source.Hanok
+import KoreanLaw.Source.OverseasConstruction
+import KoreanLaw.Source.ExciseTax
+import KoreanLaw.Source.PublicFundManagement
+import KoreanLaw.Source.PublicLoans
+import KoreanLaw.Source.Customs
+import KoreanLaw.Source.EducationTax
+import KoreanLaw.Source.TransportTax
+import KoreanLaw.Source.TransportAccount
+import KoreanLaw.Source.Treasury
+import KoreanLaw.Source.StatePropertyExceptions
+import KoreanLaw.Source.InternationalTax
+import KoreanLaw.Source.RuralAccount
+import KoreanLaw.Source.RuralTax
+import KoreanLaw.Source.RegistryAccount
+import KoreanLaw.Source.FutureFund
+import KoreanLaw.Source.CorporateTax
+import KoreanLaw.Source.Lottery
+import KoreanLaw.Source.FireAccount
+import KoreanLaw.Source.EnergyAccount
+import KoreanLaw.Source.BudgetExceptions
+import KoreanLaw.Source.PostalInsuranceAccount
+import KoreanLaw.Source.StampTax
+import KoreanLaw.Source.ImportSurcharge
+import KoreanLaw.Source.TradeTariffs
+import KoreanLaw.Source.GovernmentDeposits
+import KoreanLaw.Source.TaxOffenseProcedure
+import KoreanLaw.Source.TaxIncentives
+import KoreanLaw.Source.RealEstateTax
+import KoreanLaw.Source.LiquorLicenses
+import KoreanLaw.Source.TaipeiTax
+import KoreanLaw.Source.SecuritiesTaxPayment
+import KoreanLaw.Source.LocalTaxAct
+import KoreanLaw.Source.LocalTaxIncentives
+import KoreanLaw.Source.LocalFunds
+import KoreanLaw.Source.LocalAdministrativeCharges
+import KoreanLaw.Source.FiscalInformation
+import KoreanLaw.Source.LocalFinanceMutual
+import KoreanLaw.Source.Kaesong
+import KoreanLaw.Source.PublicElections
+import KoreanLaw.Source.IntelligenceStaff
+import KoreanLaw.Source.Referendum
+import KoreanLaw.Source.InterKoreanFund
+import KoreanLaw.Source.NationalFlag
+import KoreanLaw.Source.RetiredPolice
+import KoreanLaw.Source.RetiredCorrections
+import KoreanLaw.Source.RetiredFirefighters
+import KoreanLaw.Source.FormerLawmakers
+import KoreanLaw.Source.PeaceCouncil
+import KoreanLaw.Source.RightLiving
+import KoreanLaw.Source.SpecialPostOffices
+import KoreanLaw.Source.Saemaul
+import KoreanLaw.Source.ElectionBodies
+import KoreanLaw.Source.CalendarEra
+import KoreanLaw.Source.Diplomats
+import KoreanLaw.Source.PostalManagement
+import KoreanLaw.Source.PostalAgencies
+import KoreanLaw.Source.NuclearCommission
+import KoreanLaw.Source.AuxiliaryPolice
+import KoreanLaw.Source.AuxiliaryFirefighters
+import KoreanLaw.Source.VolunteerFirefighters
+import KoreanLaw.Source.NorthernProvinces
+import KoreanLaw.Source.MissionRevenue
+import KoreanLaw.Source.MissionProperty
+import KoreanLaw.Source.LocalInvestedBodies
+import KoreanLaw.Source.LocalStaffQuota
+import KoreanLaw.Source.LocalOfficers
+import KoreanLaw.Source.StandardTime
+import KoreanLaw.Source.AfricaFoundation
+import KoreanLaw.Source.KoreaFoundation
+import KoreanLaw.Source.Koica
+import KoreanLaw.Source.FreedomFederation
+import KoreanLaw.Source.LocalAdministrationInstitute
+import KoreanLaw.Source.OverseasRelief
+import KoreanLaw.Source.RailCrossings
+import KoreanLaw.Source.ConstructionMachinery
+import KoreanLaw.Source.PublicWaters
+import KoreanLaw.Source.AirportFacilities
+import KoreanLaw.Source.RailAuthority
+import KoreanLaw.Source.IntegratedTransport
+import KoreanLaw.Source.MarineBioresources
+import KoreanLaw.Source.InternationalShips
+import KoreanLaw.Source.AviationCarbon
+import KoreanLaw.Source.Piracy
+import KoreanLaw.Source.MaritimeSecurity
+import KoreanLaw.Source.TransportResearch
+import KoreanLaw.Source.Tramways
+import KoreanLaw.Source.DaeguAirport
+import KoreanLaw.Source.MetroTransport
+import KoreanLaw.Source.Pilotage
+import KoreanLaw.Source.UrbanAirMobility
+import KoreanLaw.Source.Marinas
+import KoreanLaw.Source.Mobility
+import KoreanLaw.Source.Logistics
+import KoreanLaw.Source.ForeignFishing
+import KoreanLaw.Source.ArcticRoute
+import KoreanLaw.Source.EmergencyShipping
+import KoreanLaw.Source.PrivateRoads
+import KoreanLaw.Source.ShipManagement
+import KoreanLaw.Source.ShipRegistration
+import KoreanLaw.Source.Ships
+import KoreanLaw.Source.ShipownerLimitation
+import KoreanLaw.Source.PortEntry
+import KoreanLaw.Source.ShipInvestment
+import KoreanLaw.Source.BallastWater
+import KoreanLaw.Source.LeisureCraft
+import KoreanLaw.Source.UnderwaterRecreation
+import KoreanLaw.Source.FishingVessels
+import KoreanLaw.Source.Coastline
+import KoreanLaw.Source.ExcursionBoats
+import KoreanLaw.Source.IncheonAirport
+import KoreanLaw.Source.AutonomousShips
+import KoreanLaw.Source.SmartNavigation
+import KoreanLaw.Source.RailLogistics
+import KoreanLaw.Source.UndergroundRail
+import KoreanLaw.Source.Cruise
+import KoreanLaw.Source.AirportsCorporation
+import KoreanLaw.Source.TransportAuthority
+import KoreanLaw.Source.ExpresswayCorporation
+import KoreanLaw.Source.RoadAuthority
+import KoreanLaw.Source.RailCorporation
+import KoreanLaw.Source.OceanInstitute
+import KoreanLaw.Source.MaritimeAuthority
+import KoreanLaw.Source.MaritimeTraining
+import KoreanLaw.Source.OceanBusiness
+import KoreanLaw.Source.ShippingAssociation
+import KoreanLaw.Source.AviationBusiness
+import KoreanLaw.Source.AviationInstitute
+import KoreanLaw.Source.AviationSafety
+import KoreanLaw.Source.NavigationAids
+import KoreanLaw.Source.PortAuthorities
+import KoreanLaw.Source.PortTechnology
+import KoreanLaw.Source.Ports
+import KoreanLaw.Source.PortSafety
+import KoreanLaw.Source.PortTransport
+import KoreanLaw.Source.PortLabor
+import KoreanLaw.Source.PortAir
+import KoreanLaw.Source.MaritimeTraffic
+import KoreanLaw.Source.OffshoreWind
+import KoreanLaw.Source.Beaches
+import KoreanLaw.Source.CoastGuardEquipment
+import KoreanLaw.Source.MarineSpace
+import KoreanLaw.Source.MarineResearch
+import KoreanLaw.Source.OceanEducation
+import KoreanLaw.Source.MarineTourism
+import KoreanLaw.Source.MarineAccidents
+import KoreanLaw.Source.MarineClusters
+import KoreanLaw.Source.MarineEcosystems
+import KoreanLaw.Source.MarineTechnology
+import KoreanLaw.Source.MarineLifeResources
+import KoreanLaw.Source.DeepWater
+import KoreanLaw.Source.MarineImpact
+import KoreanLaw.Source.MarineRescue
+import KoreanLaw.Source.Hydrography
+import KoreanLaw.Source.MarineHealing
+import KoreanLaw.Source.MarineConservation
+import KoreanLaw.Source.MarineEnvironment
+import KoreanLaw.Source.Shipping
+import KoreanLaw.Source.SeabedMining
+import KoreanLaw.Source.HebeiSpirit
+import KoreanLaw.Source.Trucking
+import KoreanLaw.Source.GreenShips
+import KoreanLaw.Source.GreenCars
+import KoreanLaw.Source.PrisonGuardCompensation
+import KoreanLaw.Source.InsuranceNotification
+import KoreanLaw.Source.OfficialCompensation
+import KoreanLaw.Source.OfficialPension
+import KoreanLaw.Source.CooperationPersonnel
+import KoreanLaw.Source.LaborDay
+import KoreanLaw.Source.RetirementPlanning
+import KoreanLaw.Source.PrivateSchoolPension
+import KoreanLaw.Source.SocialBenefits
+import KoreanLaw.Source.AssistiveDevices
+import KoreanLaw.Source.Accessibility
+import KoreanLaw.Source.DisabilityPurchasing
+import KoreanLaw.Source.GermanWorkers
+import KoreanLaw.Source.SafetyAgency
+import KoreanLaw.Source.Privatization
+import KoreanLaw.Source.ScienceInstitutes
+import KoreanLaw.Source.DistinguishedScientists
+import KoreanLaw.Source.Mining
+import KoreanLaw.Source.PowerGrid
+import KoreanLaw.Source.ResearchInnovation
+import KoreanLaw.Source.ResourceSecurity
+import KoreanLaw.Source.ScienceBelt
+import KoreanLaw.Source.Conventions
+import KoreanLaw.Source.PolarActivities
+import KoreanLaw.Source.BusinessRevitalization
+import KoreanLaw.Source.BusinessDeregulation
+import KoreanLaw.Source.Nanotechnology
+import KoreanLaw.Source.BusinessCooperation
+import KoreanLaw.Source.CoalCorporation
+import KoreanLaw.Source.Accelerators
+import KoreanLaw.Source.UrbanGas
+import KoreanLaw.Source.AutoComponents
+import KoreanLaw.Source.Semiconductors
+import KoreanLaw.Source.PlantNeighbors
+import KoreanLaw.Source.RadiationUse
+import KoreanLaw.Source.BroadcastAds
+import KoreanLaw.Source.NondestructiveTesting
+import KoreanLaw.Source.TechnologyParks
+import KoreanLaw.Source.ResearchAssociations
+import KoreanLaw.Source.IndustrialConvergence
+import KoreanLaw.Source.IndustrialPropertyData
+import KoreanLaw.Source.IndustrialClusters
+import KoreanLaw.Source.Chambers
+import KoreanLaw.Source.Biotechnology
+import KoreanLaw.Source.ResearchBioresources
+import KoreanLaw.Source.Petroleum
+import KoreanLaw.Source.Petrochemicals
+import KoreanLaw.Source.StoneIndustry
+import KoreanLaw.Source.CoalIndustry
+import KoreanLaw.Source.WorldTrade
+import KoreanLaw.Source.IndustrialMaterials
+import KoreanLaw.Source.ModularReactors
+import KoreanLaw.Source.TransmissionNeighbors
+import KoreanLaw.Source.Hydrogen
+import KoreanLaw.Source.ElevatorIndustry
+import KoreanLaw.Source.Quantum
+import KoreanLaw.Source.EnergyClusters
+import KoreanLaw.Source.EnergyEfficiency
+import KoreanLaw.Source.EngineeringIndustry
+import KoreanLaw.Source.WomenScientists
+import KoreanLaw.Source.ResearchZones
+import KoreanLaw.Source.OutdoorAds
+import KoreanLaw.Source.SpaceDevelopment
+import KoreanLaw.Source.NuclearPromotion
+import KoreanLaw.Source.NuclearOperators
+import KoreanLaw.Source.Retail
+import KoreanLaw.Source.FreeTradeZones
+import KoreanLaw.Source.RenewableEnergy
+import KoreanLaw.Source.Conformity
+import KoreanLaw.Source.ElectricalMutual
+import KoreanLaw.Source.ElectricalWork
+import KoreanLaw.Source.PowerTechnology
+import KoreanLaw.Source.PowerDevelopment
+import KoreanLaw.Source.TraditionalMarkets
+import KoreanLaw.Source.SmeConversion
+import KoreanLaw.Source.SmePurchasing
+import KoreanLaw.Source.SmeCooperatives
+import KoreanLaw.Source.SmartGrid
+import KoreanLaw.Source.RegionalSmes
+import KoreanLaw.Source.DistrictEnergy
+import KoreanLaw.Source.Astronomy
+import KoreanLaw.Source.Steel
+import KoreanLaw.Source.AdvancedTalent
+import KoreanLaw.Source.CarbonMaterials
+import KoreanLaw.Source.TradeTreaties
+import KoreanLaw.Source.TradeResponse
+import KoreanLaw.Source.ResearchInstitutions
+import KoreanLaw.Source.GasCorporation
+import KoreanLaw.Source.MiningAgency
+import KoreanLaw.Source.OilCorporation
+import KoreanLaw.Source.ResearchFoundation
+import KoreanLaw.Source.PowerCorporation
+import KoreanLaw.Source.SyntheticBiology
+import KoreanLaw.Source.AerospaceIndustry
+import KoreanLaw.Source.OverseasResources
+import KoreanLaw.Source.ReturningCompanies
+import KoreanLaw.Source.Fusion
+import KoreanLaw.Source.JointResearch
+import KoreanLaw.Source.PublicFunds
+import KoreanLaw.Source.CapitalFlight
+import KoreanLaw.Source.FinancialHubs
+import KoreanLaw.Source.RestructuringFunds
+import KoreanLaw.Source.StrategicInvestment
+import KoreanLaw.Source.PrivateInfrastructure
+import KoreanLaw.Source.PostalGiro
+import KoreanLaw.Source.PostalMoneyOrders
+import KoreanLaw.Source.NuclearIndemnity
+import KoreanLaw.Source.CapitalMarkets
+import KoreanLaw.Source.AssetRevaluation
+import KoreanLaw.Source.ElectronicNotes
+import KoreanLaw.Source.ElectronicSecurities
+import KoreanLaw.Source.Mint
+import KoreanLaw.Source.NationalMedicalCenter
+import KoreanLaw.Source.RuralMedicine
+import KoreanLaw.Source.PathogenResources
+import KoreanLaw.Source.SeoulUniversityHospital
+import KoreanLaw.Source.ImportedFood
+import KoreanLaw.Source.FoodTesting
+import KoreanLaw.Source.Cardiovascular
+import KoreanLaw.Source.HygieneProducts
+import KoreanLaw.Source.ForeignPatients
+import KoreanLaw.Source.SuicidePrevention
+import KoreanLaw.Source.DisabilityHealth
+import KoreanLaw.Source.MedicalResidents
+import KoreanLaw.Source.CovidVaccination
+import KoreanLaw.Source.FoodCertification
+import KoreanLaw.Source.AtomicBombSurvivors
+import KoreanLaw.Source.HansenVictims
 
 namespace KoreanLaw
 
@@ -2096,6 +2786,696 @@ def edition : Code → Edition
   | .fireEquipment => Source.FireEquipment.edition
   | .oilPipelines => Source.OilPipelines.edition
   | .disasterIndustry => Source.DisasterIndustry.edition
+  | .ulsanExpo => Source.UlsanExpo.edition
+  | .sharedDictionary => Source.SharedDictionary.edition
+  | .cycleRacing => Source.CycleRacing.edition
+  | .foreignSchools => Source.ForeignSchools.edition
+  | .ancientCapitals => Source.AncientCapitals.edition
+  | .higherEducationAccount => Source.HigherEducationAccount.edition
+  | .scienceMuseums => Source.ScienceMuseums.edition
+  | .gist => Source.Gist.edition
+  | .educationZones => Source.EducationZones.edition
+  | .heritageFund => Source.HeritageFund.edition
+  | .heritageRepair => Source.HeritageRepair.edition
+  | .heritageImpact => Source.HeritageImpact.edition
+  | .seoulUniversity => Source.SeoulUniversity.edition
+  | .aviationMuseum => Source.AviationMuseum.edition
+  | .marineScienceCenter => Source.MarineScienceCenter.edition
+  | .maritimeMuseums => Source.MaritimeMuseums.edition
+  | .traditionalMusic => Source.TraditionalMusic.edition
+  | .internationalSports => Source.InternationalSports.edition
+  | .internationalCulture => Source.InternationalCulture.edition
+  | .modernHeritage => Source.ModernHeritage.edition
+  | .dgist => Source.Dgist.edition
+  | .facultyRemedy => Source.FacultyRemedy.edition
+  | .independentDegrees => Source.IndependentDegrees.edition
+  | .lighthouses => Source.Lighthouses.edition
+  | .artsPatronage => Source.ArtsPatronage.edition
+  | .nationalTrust => Source.NationalTrust.edition
+  | .culturalHeritage => Source.CulturalHeritage.edition
+  | .broadcastFoundation => Source.BroadcastFoundation.edition
+  | .koreanHistory => Source.KoreanHistory.edition
+  | .calligraphy => Source.Calligraphy.edition
+  | .confucianHeritage => Source.ConfucianHeritage.edition
+  | .worldHeritage => Source.WorldHeritage.edition
+  | .scouts => Source.Scouts.edition
+  | .sillaCapital => Source.SillaCapital.edition
+  | .ssireum => Source.Ssireum.edition
+  | .cultureHub => Source.CultureHub.edition
+  | .yeosuExpo => Source.YeosuExpo.edition
+  | .historicRegions => Source.HistoricRegions.edition
+  | .films => Source.Films.edition
+  | .unist => Source.Unist.edition
+  | .unesco => Source.Unesco.edition
+  | .elearning => Source.Elearning.edition
+  | .humanities => Source.Humanities.edition
+  | .printing => Source.Printing.edition
+  | .naturalHeritage => Source.NaturalHeritage.edition
+  | .exhibitions => Source.Exhibitions.edition
+  | .martialArts => Source.MartialArts.edition
+  | .traditionalCulture => Source.TraditionalCulture.edition
+  | .temples => Source.Temples.edition
+  | .localUniversities => Source.LocalUniversities.edition
+  | .localCulturalCenters => Source.LocalCulturalCenters.edition
+  | .localNewspapers => Source.LocalNewspapers.edition
+  | .wellnessTourism => Source.WellnessTourism.edition
+  | .closedSchools => Source.ClosedSchools.edition
+  | .pungnap => Source.Pungnap.edition
+  | .schoolFacilities => Source.SchoolFacilities.edition
+  | .schoolSites => Source.SchoolSites.edition
+  | .classicsInstitute => Source.ClassicsInstitute.edition
+  | .spaceYouth => Source.SpaceYouth.edition
+  | .tourismOrganization => Source.TourismOrganization.edition
+  | .educationInformation => Source.EducationInformation.edition
+  | .universityCouncil => Source.UniversityCouncil.edition
+  | .energyUniversity => Source.EnergyUniversity.edition
+  | .collegeCouncil => Source.CollegeCouncil.edition
+  | .heritageUniversity => Source.HeritageUniversity.edition
+  | .youthFederation => Source.YouthFederation.edition
+  | .koreanStudies => Source.KoreanStudies.edition
+  | .seaScouts => Source.SeaScouts.edition
+  | .museumComplex => Source.MuseumComplex.edition
+  | .confucianProperty => Source.ConfucianProperty.edition
+  | .corporalPromotion => Source.CorporalPromotion.edition
+  | .warRemains => Source.WarRemains.edition
+  | .warDecorations => Source.WarDecorations.edition
+  | .airForceSchool => Source.AirForceSchool.edition
+  | .veteransGroups => Source.VeteransGroups.edition
+  | .nationalCemeteries => Source.NationalCemeteries.edition
+  | .defenseReform => Source.DefenseReform.edition
+  | .defenseScience => Source.DefenseScience.edition
+  | .defenseUniversity => Source.DefenseUniversity.edition
+  | .defenseInformation => Source.DefenseInformation.edition
+  | .defenseScienceAcademy => Source.DefenseScienceAcademy.edition
+  | .airbaseRelocation => Source.AirbaseRelocation.edition
+  | .militaryMedicine => Source.MilitaryMedicine.edition
+  | .militaryBases => Source.MilitaryBases.edition
+  | .militaryCourts => Source.MilitaryCourts.edition
+  | .militarySupplies => Source.MilitarySupplies.edition
+  | .militaryCorrections => Source.MilitaryCorrections.edition
+  | .militaryGoodsCrimes => Source.MilitaryGoodsCrimes.edition
+  | .militaryNoise => Source.MilitaryNoise.edition
+  | .militaryTelecom => Source.MilitaryTelecom.edition
+  | .aircraftCertification => Source.AircraftCertification.edition
+  | .militaryAircraft => Source.MilitaryAircraft.edition
+  | .serviceCompensation => Source.ServiceCompensation.edition
+  | .militaryPersonnel => Source.MilitaryPersonnel.edition
+  | .militaryPension => Source.MilitaryPension.edition
+  | .sofaCivil => Source.SofaCivil.edition
+  | .sofaCriminal => Source.SofaCriminal.edition
+  | .sofaProperty => Source.SofaProperty.edition
+  | .sofaCustoms => Source.SofaCustoms.edition
+  | .veteransAssociation => Source.VeteransAssociation.edition
+  | .civilMilitaryTechnology => Source.CivilMilitaryTechnology.edition
+  | .defenseWaters => Source.DefenseWaters.edition
+  | .defenseIndustry => Source.DefenseIndustry.edition
+  | .defenseTechnologyProtection => Source.DefenseTechnologyProtection.edition
+  | .veteransFund => Source.VeteransFund.edition
+  | .emergencyPreparedness => Source.EmergencyPreparedness.edition
+  | .militaryAcademies => Source.MilitaryAcademies.edition
+  | .reserves => Source.Reserves.edition
+  | .thirdArmyAcademy => Source.ThirdArmyAcademy.edition
+  | .repatriation => Source.Repatriation.edition
+  | .posthumousPromotion => Source.PosthumousPromotion.edition
+  | .warMemorial => Source.WarMemorial.edition
+  | .secondYeonpyeong => Source.SecondYeonpyeong.edition
+  | .usFacilities => Source.UsFacilities.edition
+  | .conventionalWeapons => Source.ConventionalWeapons.edition
+  | .demining => Source.Demining.edition
+  | .requisition => Source.Requisition.edition
+  | .requisitionProperty => Source.RequisitionProperty.edition
+  | .cheonan => Source.Cheonan.edition
+  | .integratedDefense => Source.IntegratedDefense.edition
+  | .specialMissionCompensation => Source.SpecialMissionCompensation.edition
+  | .specialMissionMerit => Source.SpecialMissionMerit.edition
+  | .defenseInstitute => Source.DefenseInstitute.edition
+  | .livestockTraceability => Source.LivestockTraceability.edition
+  | .animalInfections => Source.AnimalInfections.edition
+  | .reclaimedFarms => Source.ReclaimedFarms.edition
+  | .insectIndustry => Source.InsectIndustry.edition
+  | .farmSupplies => Source.FarmSupplies.edition
+  | .ornamentalFish => Source.OrnamentalFish.edition
+  | .agricultureMuseum => Source.AgricultureMuseum.edition
+  | .nationalForests => Source.NationalForests.edition
+  | .ruralReturn => Source.RuralReturn.edition
+  | .sericulture => Source.Sericulture.edition
+  | .laver => Source.Laver.edition
+  | .kimchi => Source.Kimchi.edition
+  | .dairy => Source.Dairy.edition
+  | .angling => Source.Angling.edition
+  | .cageAquaculture => Source.CageAquaculture.edition
+  | .inlandFishery => Source.InlandFishery.edition
+  | .agriFoodFunds => Source.AgriFoodFunds.edition
+  | .agriFoodScience => Source.AgriFoodScience.edition
+  | .farmDistribution => Source.FarmDistribution.edition
+  | .farmQuality => Source.FarmQuality.edition
+  | .farmCheckoff => Source.FarmCheckoff.edition
+  | .pesticides => Source.Pesticides.edition
+  | .farmBusinesses => Source.FarmBusinesses.edition
+  | .farmerDebt => Source.FarmerDebt.edition
+  | .ruralLife => Source.RuralLife.edition
+  | .farmDisasters => Source.FarmDisasters.edition
+  | .farmInsurance => Source.FarmInsurance.edition
+  | .ruralElectricity => Source.RuralElectricity.edition
+  | .ruralHousing => Source.RuralHousing.edition
+  | .ruralDevelopment => Source.RuralDevelopment.edition
+  | .directPayments => Source.DirectPayments.edition
+  | .farmMachinery => Source.FarmMachinery.edition
+  | .agriculturalBioresources => Source.AgriculturalBioresources.edition
+  | .farmInfrastructure => Source.FarmInfrastructure.edition
+  | .offFarmIncome => Source.OffFarmIncome.edition
+  | .farmCooperatives => Source.FarmCooperatives.edition
+  | .farmRestructuring => Source.FarmRestructuring.edition
+  | .ruralServices => Source.RuralServices.edition
+  | .ruralSpace => Source.RuralSpace.edition
+  | .ruralConvergence => Source.RuralConvergence.edition
+  | .ruralExtension => Source.RuralExtension.edition
+  | .urbanFarming => Source.UrbanFarming.edition
+  | .ruralExchange => Source.RuralExchange.edition
+  | .horses => Source.Horses.edition
+  | .borderForests => Source.BorderForests.edition
+  | .wheat => Source.Wheat.edition
+  | .seaDikes => Source.SeaDikes.edition
+  | .fertilizers => Source.Fertilizers.edition
+  | .feed => Source.Feed.edition
+  | .forestEducation => Source.ForestEducation.edition
+  | .forestTechnology => Source.ForestTechnology.edition
+  | .forestRecreation => Source.ForestRecreation.edition
+  | .forestCooperatives => Source.ForestCooperatives.edition
+  | .forestRestructuring => Source.ForestRestructuring.edition
+  | .mountainLand => Source.MountainLand.edition
+  | .salt => Source.Salt.edition
+  | .pineWilt => Source.PineWilt.edition
+  | .arboreta => Source.Arboreta.edition
+  | .fisheriesResearch => Source.FisheriesResearch.edition
+  | .seafoodDistribution => Source.SeafoodDistribution.edition
+  | .fishByproducts => Source.FishByproducts.edition
+  | .fishFood => Source.FishFood.edition
+  | .fisheriesPayments => Source.FisheriesPayments.edition
+  | .fisheriesAct => Source.FisheriesAct.edition
+  | .fishCooperatives => Source.FishCooperatives.edition
+  | .fishRestructuring => Source.FishRestructuring.edition
+  | .fishResources => Source.FishResources.edition
+  | .fishSeeds => Source.FishSeeds.edition
+  | .smartFarming => Source.SmartFarming.edition
+  | .plantQuarantine => Source.PlantQuarantine.edition
+  | .plantVarieties => Source.PlantVarieties.edition
+  | .foodIndustry => Source.FoodIndustry.edition
+  | .riceProcessing => Source.RiceProcessing.edition
+  | .grain => Source.Grain.edition
+  | .apiculture => Source.Apiculture.edition
+  | .aquaculture => Source.Aquaculture.edition
+  | .fishingSafety => Source.FishingSafety.edition
+  | .fishingProtection => Source.FishingProtection.edition
+  | .fishingGrounds => Source.FishingGrounds.edition
+  | .fishingVillages => Source.FishingVillages.edition
+  | .villageSpecialization => Source.VillageSpecialization.edition
+  | .coastalFishery => Source.CoastalFishery.edition
+  | .saltCooperative => Source.SaltCooperative.edition
+  | .tobaccoCooperatives => Source.TobaccoCooperatives.edition
+  | .agrivoltaics => Source.Agrivoltaics.edition
+  | .restaurants => Source.Restaurants.edition
+  | .distantWater => Source.DistantWater.edition
+  | .ginseng => Source.Ginseng.edition
+  | .forestryPromotion => Source.ForestryPromotion.edition
+  | .forestPayments => Source.ForestPayments.edition
+  | .tradeAdjustment => Source.TradeAdjustment.edition
+  | .voluntaryFisheries => Source.VoluntaryFisheries.edition
+  | .bullfighting => Source.Bullfighting.edition
+  | .traditionalLiquor => Source.TraditionalLiquor.edition
+  | .seeds => Source.Seeds.edition
+  | .regionalFarmProjects => Source.RegionalFarmProjects.edition
+  | .localFood => Source.LocalFood.edition
+  | .specialtyCrops => Source.SpecialtyCrops.edition
+  | .tea => Source.Tea.edition
+  | .forestGuards => Source.ForestGuards.edition
+  | .grassland => Source.Grassland.edition
+  | .livestockIntegration => Source.LivestockIntegration.edition
+  | .livestock => Source.Livestock.edition
+  | .livestockCheckoff => Source.LivestockCheckoff.edition
+  | .healingFarms => Source.HealingFarms.edition
+  | .organicFarming => Source.OrganicFarming.edition
+  | .beefTransition => Source.BeefTransition.edition
+  | .foodTech => Source.FoodTech.edition
+  | .fourH => Source.FourH.edition
+  | .agricultureCollege => Source.AgricultureCollege.edition
+  | .agriTrade => Source.AgriTrade.edition
+  | .ruralCorporation => Source.RuralCorporation.edition
+  | .racingAuthority => Source.RacingAuthority.edition
+  | .jindoDogs => Source.JindoDogs.edition
+  | .koreanFood => Source.KoreanFood.edition
+  | .overseasFarming => Source.OverseasFarming.edition
+  | .floriculture => Source.Floriculture.edition
+  | .nextFarmers => Source.NextFarmers.edition
+  | .judicialQuota => Source.JudicialQuota.edition
+  | .courtDistricts => Source.CourtDistricts.edition
+  | .prosecutorPay => Source.ProsecutorPay.edition
+  | .prosecutorQuota => Source.ProsecutorQuota.edition
+  | .airForceInquiry => Source.AirForceInquiry.edition
+  | .terrorFinancing => Source.TerrorFinancing.edition
+  | .kimInquiry => Source.KimInquiry.edition
+  | .insurrectionProcedure => Source.InsurrectionProcedure.edition
+  | .commentInquiry => Source.CommentInquiry.edition
+  | .confiscatedGoods => Source.ConfiscatedGoods.edition
+  | .choiInquiry => Source.ChoiInquiry.edition
+  | .temporaryFines => Source.TemporaryFines.edition
+  | .victimFund => Source.VictimFund.edition
+  | .judgeDiscipline => Source.JudgeDiscipline.edition
+  | .courtDisasters => Source.CourtDisasters.edition
+  | .nonprofitOfficers => Source.NonprofitOfficers.edition
+  | .judicialPolice => Source.JudicialPolice.edition
+  | .commercialEnactment => Source.CommercialEnactment.edition
+  | .maritimeCrimes => Source.MaritimeCrimes.edition
+  | .marineInquiry => Source.MarineInquiry.edition
+  | .accidentalFire => Source.AccidentalFire.edition
+  | .foreignCounsel => Source.ForeignCounsel.edition
+  | .foreignSignatures => Source.ForeignSignatures.edition
+  | .spaceDamages => Source.SpaceDamages.edition
+  | .insurrectionInquiry => Source.InsurrectionInquiry.edition
+  | .investigationInquiry => Source.InvestigationInquiry.edition
+  | .combinedInquiry => Source.CombinedInquiry.edition
+  | .courtStampExceptions => Source.CourtStampExceptions.edition
+  | .governmentCounsel => Source.GovernmentCounsel.edition
+  | .ballotInquiry => Source.BallotInquiry.edition
+  | .arbitrationIndustry => Source.ArbitrationIndustry.edition
+  | .insolvency => Source.Insolvency.edition
+  | .lawInstitute => Source.LawInstitute.edition
+  | .constitutionalCrimes => Source.ConstitutionalCrimes.edition
+  | .corrections => Source.Corrections.edition
+  | .gangwon => Source.Gangwon.edition
+  | .gunwi => Source.Gunwi.edition
+  | .freeEconomicZones => Source.FreeEconomicZones.edition
+  | .gwangjuAirbase => Source.GwangjuAirbase.edition
+  | .regulationZones => Source.RegulationZones.edition
+  | .enterpriseCities => Source.EnterpriseCities.edition
+  | .industrialRevival => Source.IndustrialRevival.edition
+  | .convergenceZones => Source.ConvergenceZones.edition
+  | .provincialRelocation => Source.ProvincialRelocation.edition
+  | .dokdo => Source.Dokdo.edition
+  | .coastalDevelopment => Source.CoastalDevelopment.edition
+  | .busanMaritime => Source.BusanMaritime.edition
+  | .saemangeum => Source.Saemangeum.edition
+  | .coalTransition => Source.CoalTransition.edition
+  | .sejong => Source.Sejong.edition
+  | .remoteIslands => Source.RemoteIslands.edition
+  | .ulsan => Source.Ulsan.edition
+  | .michuhol => Source.Michuhol.edition
+  | .seoguName => Source.SeoguName.edition
+  | .incheonDistricts => Source.IncheonDistricts.edition
+  | .jeonnamGwangju => Source.JeonnamGwangju.edition
+  | .jeonbuk => Source.Jeonbuk.edition
+  | .borderRegions => Source.BorderRegions.edition
+  | .jeju => Source.Jeju.edition
+  | .pyeongtaek => Source.Pyeongtaek.edition
+  | .centralInland => Source.CentralInland.edition
+  | .decentralization => Source.Decentralization.edition
+  | .regionalDevelopment => Source.RegionalDevelopment.edition
+  | .regionalIndustryCrisis => Source.RegionalIndustryCrisis.edition
+  | .cheongju => Source.Cheongju.edition
+  | .peaceZones => Source.PeaceZones.edition
+  | .forestCarbonAid => Source.ForestCarbonAid.edition
+  | .wildfireRelief => Source.WildfireRelief.edition
+  | .highPressureGas => Source.HighPressureGas.edition
+  | .publicWasteFacilities => Source.PublicWasteFacilities.edition
+  | .mineRemediation => Source.MineRemediation.edition
+  | .parkService => Source.ParkService.edition
+  | .ecologyInstitute => Source.EcologyInstitute.edition
+  | .geumRiver => Source.GeumRiver.edition
+  | .steepSlopes => Source.SteepSlopes.edition
+  | .meteorology => Source.Meteorology.edition
+  | .climateObservation => Source.ClimateObservation.edition
+  | .nakdongRiver => Source.NakdongRiver.edition
+  | .climateFund => Source.ClimateFund.edition
+  | .greenClusters => Source.GreenClusters.edition
+  | .damConservation => Source.DamConservation.edition
+  | .dams => Source.Dams.edition
+  | .islandEcosystems => Source.IslandEcosystems.edition
+  | .waterIndustry => Source.WaterIndustry.edition
+  | .waterCycle => Source.WaterCycle.edition
+  | .shootingSafety => Source.ShootingSafety.edition
+  | .biologicalInstitutes => Source.BiologicalInstitutes.edition
+  | .naturalRadiation => Source.NaturalRadiation.edition
+  | .biocides => Source.Biocides.edition
+  | .asbestosSafety => Source.AsbestosSafety.edition
+  | .fireIndustry => Source.FireIndustry.edition
+  | .landfillCorporation => Source.LandfillCorporation.edition
+  | .waterResources => Source.WaterResources.edition
+  | .liquefiedGas => Source.LiquefiedGas.edition
+  | .wildlife => Source.Wildlife.edition
+  | .yeongsanRiver => Source.YeongsanRiver.edition
+  | .emissionsTrading => Source.EmissionsTrading.edition
+  | .hotSprings => Source.HotSprings.edition
+  | .nuclearProtection => Source.NuclearProtection.edition
+  | .nuclearDisclosure => Source.NuclearDisclosure.edition
+  | .biogas => Source.Biogas.edition
+  | .modifiedOrganisms => Source.ModifiedOrganisms.edition
+  | .geneticResources => Source.GeneticResources.edition
+  | .carbonCapture => Source.CarbonCapture.edition
+  | .recycling => Source.Recycling.edition
+  | .disasterResources => Source.DisasterResources.edition
+  | .disasterCommunications => Source.DisasterCommunications.edition
+  | .businessContinuity => Source.BusinessContinuity.edition
+  | .disasterZones => Source.DisasterZones.edition
+  | .reservoirSafety => Source.ReservoirSafety.edition
+  | .electronicRecycling => Source.ElectronicRecycling.edition
+  | .wasteHostRegion => Source.WasteHostRegion.edition
+  | .seismicMonitoring => Source.SeismicMonitoring.edition
+  | .highRise => Source.HighRise.edition
+  | .carbonSinks => Source.CarbonSinks.edition
+  | .soil => Source.Soil.edition
+  | .wasteShipments => Source.WasteShipments.edition
+  | .wasteFacilities => Source.WasteFacilities.edition
+  | .pohang => Source.Pohang.edition
+  | .hanRiver => Source.HanRiver.edition
+  | .waterCorporation => Source.WaterCorporation.edition
+  | .nuclearInstitute => Source.NuclearInstitute.edition
+  | .environmentalTechnologyAgency => Source.EnvironmentalTechnologyAgency.edition
+  | .weaponsControl => Source.WeaponsControl.edition
+  | .environmentCosts => Source.EnvironmentCosts.edition
+  | .environmentalEducation => Source.EnvironmentalEducation.edition
+  | .environmentalIndustry => Source.EnvironmentalIndustry.edition
+  | .environmentalCrimes => Source.EnvironmentalCrimes.edition
+  | .environmentalTesting => Source.EnvironmentalTesting.edition
+  | .pollutionFacilities => Source.PollutionFacilities.edition
+  | .greenIndustry => Source.GreenIndustry.edition
+  | .greenbelts => Source.Greenbelts.edition
+  | .aggregates => Source.Aggregates.edition
+  | .spatialSurvey => Source.SpatialSurvey.edition
+  | .publicHousing => Source.PublicHousing.edition
+  | .landBank => Source.LandBank.edition
+  | .abandonedBuildings => Source.AbandonedBuildings.edition
+  | .publicRegistration => Source.PublicRegistration.edition
+  | .mobilizedLand => Source.MobilizedLand.edition
+  | .escheat => Source.Escheat.edition
+  | .landPlanning => Source.LandPlanning.edition
+  | .vestedProperty => Source.VestedProperty.edition
+  | .mechanicalSystems => Source.MechanicalSystems.edition
+  | .plannedCityRenewal => Source.PlannedCityRenewal.edition
+  | .urbanIndustry => Source.UrbanIndustry.edition
+  | .urbanRegeneration => Source.UrbanRegeneration.edition
+  | .urbanComplexes => Source.UrbanComplexes.edition
+  | .vacantHomes => Source.VacantHomes.edition
+  | .recoveredLand => Source.RecoveredLand.edition
+  | .smartCities => Source.SmartCities.edition
+  | .yongsanPark => Source.YongsanPark.edition
+  | .reliefAssets => Source.ReliefAssets.edition
+  | .landscaping => Source.Landscaping.edition
+  | .livestockRegistration => Source.LivestockRegistration.edition
+  | .waterfronts => Source.Waterfronts.edition
+  | .collaborationAssets => Source.CollaborationAssets.edition
+  | .landRegulation => Source.LandRegulation.edition
+  | .certainBuildings => Source.CertainBuildings.edition
+  | .hanok => Source.Hanok.edition
+  | .overseasConstruction => Source.OverseasConstruction.edition
+  | .exciseTax => Source.ExciseTax.edition
+  | .publicFundManagement => Source.PublicFundManagement.edition
+  | .publicLoans => Source.PublicLoans.edition
+  | .customs => Source.Customs.edition
+  | .educationTax => Source.EducationTax.edition
+  | .transportTax => Source.TransportTax.edition
+  | .transportAccount => Source.TransportAccount.edition
+  | .treasury => Source.Treasury.edition
+  | .statePropertyExceptions => Source.StatePropertyExceptions.edition
+  | .internationalTax => Source.InternationalTax.edition
+  | .ruralAccount => Source.RuralAccount.edition
+  | .ruralTax => Source.RuralTax.edition
+  | .registryAccount => Source.RegistryAccount.edition
+  | .futureFund => Source.FutureFund.edition
+  | .corporateTax => Source.CorporateTax.edition
+  | .lottery => Source.Lottery.edition
+  | .fireAccount => Source.FireAccount.edition
+  | .energyAccount => Source.EnergyAccount.edition
+  | .budgetExceptions => Source.BudgetExceptions.edition
+  | .postalInsuranceAccount => Source.PostalInsuranceAccount.edition
+  | .stampTax => Source.StampTax.edition
+  | .importSurcharge => Source.ImportSurcharge.edition
+  | .tradeTariffs => Source.TradeTariffs.edition
+  | .governmentDeposits => Source.GovernmentDeposits.edition
+  | .taxOffenseProcedure => Source.TaxOffenseProcedure.edition
+  | .taxIncentives => Source.TaxIncentives.edition
+  | .realEstateTax => Source.RealEstateTax.edition
+  | .liquorLicenses => Source.LiquorLicenses.edition
+  | .taipeiTax => Source.TaipeiTax.edition
+  | .securitiesTaxPayment => Source.SecuritiesTaxPayment.edition
+  | .localTaxAct => Source.LocalTaxAct.edition
+  | .localTaxIncentives => Source.LocalTaxIncentives.edition
+  | .localFunds => Source.LocalFunds.edition
+  | .localAdministrativeCharges => Source.LocalAdministrativeCharges.edition
+  | .fiscalInformation => Source.FiscalInformation.edition
+  | .localFinanceMutual => Source.LocalFinanceMutual.edition
+  | .kaesong => Source.Kaesong.edition
+  | .publicElections => Source.PublicElections.edition
+  | .intelligenceStaff => Source.IntelligenceStaff.edition
+  | .referendum => Source.Referendum.edition
+  | .interKoreanFund => Source.InterKoreanFund.edition
+  | .nationalFlag => Source.NationalFlag.edition
+  | .retiredPolice => Source.RetiredPolice.edition
+  | .retiredCorrections => Source.RetiredCorrections.edition
+  | .retiredFirefighters => Source.RetiredFirefighters.edition
+  | .formerLawmakers => Source.FormerLawmakers.edition
+  | .peaceCouncil => Source.PeaceCouncil.edition
+  | .rightLiving => Source.RightLiving.edition
+  | .specialPostOffices => Source.SpecialPostOffices.edition
+  | .saemaul => Source.Saemaul.edition
+  | .electionBodies => Source.ElectionBodies.edition
+  | .calendarEra => Source.CalendarEra.edition
+  | .diplomats => Source.Diplomats.edition
+  | .postalManagement => Source.PostalManagement.edition
+  | .postalAgencies => Source.PostalAgencies.edition
+  | .nuclearCommission => Source.NuclearCommission.edition
+  | .auxiliaryPolice => Source.AuxiliaryPolice.edition
+  | .auxiliaryFirefighters => Source.AuxiliaryFirefighters.edition
+  | .volunteerFirefighters => Source.VolunteerFirefighters.edition
+  | .northernProvinces => Source.NorthernProvinces.edition
+  | .missionRevenue => Source.MissionRevenue.edition
+  | .missionProperty => Source.MissionProperty.edition
+  | .localInvestedBodies => Source.LocalInvestedBodies.edition
+  | .localStaffQuota => Source.LocalStaffQuota.edition
+  | .localOfficers => Source.LocalOfficers.edition
+  | .standardTime => Source.StandardTime.edition
+  | .africaFoundation => Source.AfricaFoundation.edition
+  | .koreaFoundation => Source.KoreaFoundation.edition
+  | .koica => Source.Koica.edition
+  | .freedomFederation => Source.FreedomFederation.edition
+  | .localAdministrationInstitute => Source.LocalAdministrationInstitute.edition
+  | .overseasRelief => Source.OverseasRelief.edition
+  | .railCrossings => Source.RailCrossings.edition
+  | .constructionMachinery => Source.ConstructionMachinery.edition
+  | .publicWaters => Source.PublicWaters.edition
+  | .airportFacilities => Source.AirportFacilities.edition
+  | .railAuthority => Source.RailAuthority.edition
+  | .integratedTransport => Source.IntegratedTransport.edition
+  | .marineBioresources => Source.MarineBioresources.edition
+  | .internationalShips => Source.InternationalShips.edition
+  | .aviationCarbon => Source.AviationCarbon.edition
+  | .piracy => Source.Piracy.edition
+  | .maritimeSecurity => Source.MaritimeSecurity.edition
+  | .transportResearch => Source.TransportResearch.edition
+  | .tramways => Source.Tramways.edition
+  | .daeguAirport => Source.DaeguAirport.edition
+  | .metroTransport => Source.MetroTransport.edition
+  | .pilotage => Source.Pilotage.edition
+  | .urbanAirMobility => Source.UrbanAirMobility.edition
+  | .marinas => Source.Marinas.edition
+  | .mobility => Source.Mobility.edition
+  | .logistics => Source.Logistics.edition
+  | .foreignFishing => Source.ForeignFishing.edition
+  | .arcticRoute => Source.ArcticRoute.edition
+  | .emergencyShipping => Source.EmergencyShipping.edition
+  | .privateRoads => Source.PrivateRoads.edition
+  | .shipManagement => Source.ShipManagement.edition
+  | .shipRegistration => Source.ShipRegistration.edition
+  | .ships => Source.Ships.edition
+  | .shipownerLimitation => Source.ShipownerLimitation.edition
+  | .portEntry => Source.PortEntry.edition
+  | .shipInvestment => Source.ShipInvestment.edition
+  | .ballastWater => Source.BallastWater.edition
+  | .leisureCraft => Source.LeisureCraft.edition
+  | .underwaterRecreation => Source.UnderwaterRecreation.edition
+  | .fishingVessels => Source.FishingVessels.edition
+  | .coastline => Source.Coastline.edition
+  | .excursionBoats => Source.ExcursionBoats.edition
+  | .incheonAirport => Source.IncheonAirport.edition
+  | .autonomousShips => Source.AutonomousShips.edition
+  | .smartNavigation => Source.SmartNavigation.edition
+  | .railLogistics => Source.RailLogistics.edition
+  | .undergroundRail => Source.UndergroundRail.edition
+  | .cruise => Source.Cruise.edition
+  | .airportsCorporation => Source.AirportsCorporation.edition
+  | .transportAuthority => Source.TransportAuthority.edition
+  | .expresswayCorporation => Source.ExpresswayCorporation.edition
+  | .roadAuthority => Source.RoadAuthority.edition
+  | .railCorporation => Source.RailCorporation.edition
+  | .oceanInstitute => Source.OceanInstitute.edition
+  | .maritimeAuthority => Source.MaritimeAuthority.edition
+  | .maritimeTraining => Source.MaritimeTraining.edition
+  | .oceanBusiness => Source.OceanBusiness.edition
+  | .shippingAssociation => Source.ShippingAssociation.edition
+  | .aviationBusiness => Source.AviationBusiness.edition
+  | .aviationInstitute => Source.AviationInstitute.edition
+  | .aviationSafety => Source.AviationSafety.edition
+  | .navigationAids => Source.NavigationAids.edition
+  | .portAuthorities => Source.PortAuthorities.edition
+  | .portTechnology => Source.PortTechnology.edition
+  | .ports => Source.Ports.edition
+  | .portSafety => Source.PortSafety.edition
+  | .portTransport => Source.PortTransport.edition
+  | .portLabor => Source.PortLabor.edition
+  | .portAir => Source.PortAir.edition
+  | .maritimeTraffic => Source.MaritimeTraffic.edition
+  | .offshoreWind => Source.OffshoreWind.edition
+  | .beaches => Source.Beaches.edition
+  | .coastGuardEquipment => Source.CoastGuardEquipment.edition
+  | .marineSpace => Source.MarineSpace.edition
+  | .marineResearch => Source.MarineResearch.edition
+  | .oceanEducation => Source.OceanEducation.edition
+  | .marineTourism => Source.MarineTourism.edition
+  | .marineAccidents => Source.MarineAccidents.edition
+  | .marineClusters => Source.MarineClusters.edition
+  | .marineEcosystems => Source.MarineEcosystems.edition
+  | .marineTechnology => Source.MarineTechnology.edition
+  | .marineLifeResources => Source.MarineLifeResources.edition
+  | .deepWater => Source.DeepWater.edition
+  | .marineImpact => Source.MarineImpact.edition
+  | .marineRescue => Source.MarineRescue.edition
+  | .hydrography => Source.Hydrography.edition
+  | .marineHealing => Source.MarineHealing.edition
+  | .marineConservation => Source.MarineConservation.edition
+  | .marineEnvironment => Source.MarineEnvironment.edition
+  | .shipping => Source.Shipping.edition
+  | .seabedMining => Source.SeabedMining.edition
+  | .hebeiSpirit => Source.HebeiSpirit.edition
+  | .trucking => Source.Trucking.edition
+  | .greenShips => Source.GreenShips.edition
+  | .greenCars => Source.GreenCars.edition
+  | .prisonGuardCompensation => Source.PrisonGuardCompensation.edition
+  | .insuranceNotification => Source.InsuranceNotification.edition
+  | .officialCompensation => Source.OfficialCompensation.edition
+  | .officialPension => Source.OfficialPension.edition
+  | .cooperationPersonnel => Source.CooperationPersonnel.edition
+  | .laborDay => Source.LaborDay.edition
+  | .retirementPlanning => Source.RetirementPlanning.edition
+  | .privateSchoolPension => Source.PrivateSchoolPension.edition
+  | .socialBenefits => Source.SocialBenefits.edition
+  | .assistiveDevices => Source.AssistiveDevices.edition
+  | .accessibility => Source.Accessibility.edition
+  | .disabilityPurchasing => Source.DisabilityPurchasing.edition
+  | .germanWorkers => Source.GermanWorkers.edition
+  | .safetyAgency => Source.SafetyAgency.edition
+  | .privatization => Source.Privatization.edition
+  | .scienceInstitutes => Source.ScienceInstitutes.edition
+  | .distinguishedScientists => Source.DistinguishedScientists.edition
+  | .mining => Source.Mining.edition
+  | .powerGrid => Source.PowerGrid.edition
+  | .researchInnovation => Source.ResearchInnovation.edition
+  | .resourceSecurity => Source.ResourceSecurity.edition
+  | .scienceBelt => Source.ScienceBelt.edition
+  | .conventions => Source.Conventions.edition
+  | .polarActivities => Source.PolarActivities.edition
+  | .businessRevitalization => Source.BusinessRevitalization.edition
+  | .businessDeregulation => Source.BusinessDeregulation.edition
+  | .nanotechnology => Source.Nanotechnology.edition
+  | .businessCooperation => Source.BusinessCooperation.edition
+  | .coalCorporation => Source.CoalCorporation.edition
+  | .accelerators => Source.Accelerators.edition
+  | .urbanGas => Source.UrbanGas.edition
+  | .autoComponents => Source.AutoComponents.edition
+  | .semiconductors => Source.Semiconductors.edition
+  | .plantNeighbors => Source.PlantNeighbors.edition
+  | .radiationUse => Source.RadiationUse.edition
+  | .broadcastAds => Source.BroadcastAds.edition
+  | .nondestructiveTesting => Source.NondestructiveTesting.edition
+  | .technologyParks => Source.TechnologyParks.edition
+  | .researchAssociations => Source.ResearchAssociations.edition
+  | .industrialConvergence => Source.IndustrialConvergence.edition
+  | .industrialPropertyData => Source.IndustrialPropertyData.edition
+  | .industrialClusters => Source.IndustrialClusters.edition
+  | .chambers => Source.Chambers.edition
+  | .biotechnology => Source.Biotechnology.edition
+  | .researchBioresources => Source.ResearchBioresources.edition
+  | .petroleum => Source.Petroleum.edition
+  | .petrochemicals => Source.Petrochemicals.edition
+  | .stoneIndustry => Source.StoneIndustry.edition
+  | .coalIndustry => Source.CoalIndustry.edition
+  | .worldTrade => Source.WorldTrade.edition
+  | .industrialMaterials => Source.IndustrialMaterials.edition
+  | .modularReactors => Source.ModularReactors.edition
+  | .transmissionNeighbors => Source.TransmissionNeighbors.edition
+  | .hydrogen => Source.Hydrogen.edition
+  | .elevatorIndustry => Source.ElevatorIndustry.edition
+  | .quantum => Source.Quantum.edition
+  | .energyClusters => Source.EnergyClusters.edition
+  | .energyEfficiency => Source.EnergyEfficiency.edition
+  | .engineeringIndustry => Source.EngineeringIndustry.edition
+  | .womenScientists => Source.WomenScientists.edition
+  | .researchZones => Source.ResearchZones.edition
+  | .outdoorAds => Source.OutdoorAds.edition
+  | .spaceDevelopment => Source.SpaceDevelopment.edition
+  | .nuclearPromotion => Source.NuclearPromotion.edition
+  | .nuclearOperators => Source.NuclearOperators.edition
+  | .retail => Source.Retail.edition
+  | .freeTradeZones => Source.FreeTradeZones.edition
+  | .renewableEnergy => Source.RenewableEnergy.edition
+  | .conformity => Source.Conformity.edition
+  | .electricalMutual => Source.ElectricalMutual.edition
+  | .electricalWork => Source.ElectricalWork.edition
+  | .powerTechnology => Source.PowerTechnology.edition
+  | .powerDevelopment => Source.PowerDevelopment.edition
+  | .traditionalMarkets => Source.TraditionalMarkets.edition
+  | .smeConversion => Source.SmeConversion.edition
+  | .smePurchasing => Source.SmePurchasing.edition
+  | .smeCooperatives => Source.SmeCooperatives.edition
+  | .smartGrid => Source.SmartGrid.edition
+  | .regionalSmes => Source.RegionalSmes.edition
+  | .districtEnergy => Source.DistrictEnergy.edition
+  | .astronomy => Source.Astronomy.edition
+  | .steel => Source.Steel.edition
+  | .advancedTalent => Source.AdvancedTalent.edition
+  | .carbonMaterials => Source.CarbonMaterials.edition
+  | .tradeTreaties => Source.TradeTreaties.edition
+  | .tradeResponse => Source.TradeResponse.edition
+  | .researchInstitutions => Source.ResearchInstitutions.edition
+  | .gasCorporation => Source.GasCorporation.edition
+  | .miningAgency => Source.MiningAgency.edition
+  | .oilCorporation => Source.OilCorporation.edition
+  | .researchFoundation => Source.ResearchFoundation.edition
+  | .powerCorporation => Source.PowerCorporation.edition
+  | .syntheticBiology => Source.SyntheticBiology.edition
+  | .aerospaceIndustry => Source.AerospaceIndustry.edition
+  | .overseasResources => Source.OverseasResources.edition
+  | .returningCompanies => Source.ReturningCompanies.edition
+  | .fusion => Source.Fusion.edition
+  | .jointResearch => Source.JointResearch.edition
+  | .publicFunds => Source.PublicFunds.edition
+  | .capitalFlight => Source.CapitalFlight.edition
+  | .financialHubs => Source.FinancialHubs.edition
+  | .restructuringFunds => Source.RestructuringFunds.edition
+  | .strategicInvestment => Source.StrategicInvestment.edition
+  | .privateInfrastructure => Source.PrivateInfrastructure.edition
+  | .postalGiro => Source.PostalGiro.edition
+  | .postalMoneyOrders => Source.PostalMoneyOrders.edition
+  | .nuclearIndemnity => Source.NuclearIndemnity.edition
+  | .capitalMarkets => Source.CapitalMarkets.edition
+  | .assetRevaluation => Source.AssetRevaluation.edition
+  | .electronicNotes => Source.ElectronicNotes.edition
+  | .electronicSecurities => Source.ElectronicSecurities.edition
+  | .mint => Source.Mint.edition
+  | .nationalMedicalCenter => Source.NationalMedicalCenter.edition
+  | .ruralMedicine => Source.RuralMedicine.edition
+  | .pathogenResources => Source.PathogenResources.edition
+  | .seoulUniversityHospital => Source.SeoulUniversityHospital.edition
+  | .importedFood => Source.ImportedFood.edition
+  | .foodTesting => Source.FoodTesting.edition
+  | .cardiovascular => Source.Cardiovascular.edition
+  | .hygieneProducts => Source.HygieneProducts.edition
+  | .foreignPatients => Source.ForeignPatients.edition
+  | .suicidePrevention => Source.SuicidePrevention.edition
+  | .disabilityHealth => Source.DisabilityHealth.edition
+  | .medicalResidents => Source.MedicalResidents.edition
+  | .covidVaccination => Source.CovidVaccination.edition
+  | .foodCertification => Source.FoodCertification.edition
+  | .atomicBombSurvivors => Source.AtomicBombSurvivors.edition
+  | .hansenVictims => Source.HansenVictims.edition
 
 def article? (code : Code) (main : Nat) (sub : Nat := 0) : Option Article :=
   (edition code).find? main sub
@@ -2104,6 +3484,7 @@ def Code.ofString? (s : String) : Option Code :=
   if s == "헌법" then some .constitution else Code.all.find? (·.title == s)
 
 def Number.parse? (s : String) : Option Number := do
+  if s == "본문" then return ⟨0, 0⟩
   let parsePositive := fun (str : String) => do
     let n ← str.toNat?
     guard (n > 0)

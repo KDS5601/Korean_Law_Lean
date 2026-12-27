@@ -8,20 +8,21 @@ import re
 BEGIN = "-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)"
 END = "-- 법정 용어와 설치기관 선언 끝"
 LABEL = re.compile(r'^(?:정의(?: 등)?|定義|용어의 (?:정의|뜻)|.+의 정의(?: 등| 및 구분)?)$')
-PREFIX = re.compile(r'^(?:[①-⑳]|\d+(?:의\d+)?\.)\s*')
+PREFIX = re.compile(r'^(?:[①-⑳㉑-㉟㊱-㊿]|\d+(?:의\d+)?\.)\s*')
 CLEAN = str.maketrans({"“": '"', "”": '"'})
 # Hanja glosses and embedded abbreviations do not belong to the name.
 QUOTED = re.compile(
     r'(?P<words>"[^"]+"(?:\s*(?:또는|및|,|ㆍ)\s*"[^"]+")*)'
     r'(?:\([^()"]+\))?\s*(?:이?란|이?라 함은|은 |는 )')
-HEADER = re.compile(r'(?:이 (?:법|편|장|절|조|항)에서(?: 사용하는)?|본법에서|'
+HEADER = re.compile(r'(?:이 (?:법|영|규칙|편|장|절|조|항)에서(?: 사용하는)?|본법에서|'
                     r'제[^"()]{1,60}(?:에서|의))\s*(?=")')
 NAMED = r'(?P<name>[가-힣0-9ㆍ·]*위원회)(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
 COMMITTEE = re.compile(
     NAMED + r'(?:를\s*(?:각각 |각 |지정 또는 )?|는 (?:[^.,()]+ 경우에 )?[가-힣ㆍ ]+ 소속으로 )'
     r'(?P<verb>둔다|두어야 한다|둘 수 있다|설치(?:ㆍ운영)?'
     r'(?:한다|할 수 있다|하여야 한다|해야 한다|하고|하며)|두고|두며|두되)(?=[., ]|$)(?! 있)')
-PAIRED = re.compile(NAMED + r'(?:와 | 및 | 또는 )$')
+# 지방자치법 제166조처럼 두 소속에 각각 둔 위원회도 설치 서술어를 공유한다.
+PAIRED = re.compile(NAMED + r'(?:와 | 및 | 또는 |를, 시ㆍ도에 )$')
 COUNCIL = re.compile(
     r'(?P<name>[가-힣ㆍ·]+(?:심의회|협의회))(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
     r'(?:를 (?:각각 )?|는 [^.,()]{1,60} 단위로 )(?P<verb>둔다|둘 수 있다|구성하여야 한다|설치하여야 한다)\.')

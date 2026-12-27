@@ -1,0 +1,44 @@
+import KoreanLaw.Declaration
+import KoreanLaw.Core
+
+/-! 교통시설특별회계법 -/
+
+namespace KoreanLaw.TransportAccount
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«도로» : LegalTerm .transportAccount :=
+  ⟨"도로", "제2조제1호", "\"도로\"란 「도로법」 제2조제1호에 따른 도로를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«고속철도» : LegalTerm .transportAccount :=
+  ⟨"고속철도", "제2조제2호", "\"고속철도\"란 「철도의 건설 및 철도시설 유지관리에 관한 법률」 제2조제2호에 따른 고속철도를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«일반철도» : LegalTerm .transportAccount :=
+  ⟨"일반철도", "제2조제3호", "\"일반철도\"란 「철도의 건설 및 철도시설 유지관리에 관한 법률」 제2조제4호에 따른 일반철도를 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«도시철도» : LegalTerm .transportAccount :=
+  ⟨"도시철도", "제2조제4호", "\"도시철도\"란 「도시철도법」 제2조제2호에 따른 도시철도를 말한다."⟩
+
+/-- 제2조제5호. 정의 선언. -/
+def «정의».«공항» : LegalTerm .transportAccount :=
+  ⟨"공항", "제2조제5호", "\"공항\"이란 「공항시설법」 제2조제3호에 따른 공항을 말한다."⟩
+
+/-- 제2조제6호. 정의 선언. -/
+def «정의».«항만» : LegalTerm .transportAccount :=
+  ⟨"항만", "제2조제6호", "\"항만\"이란 「항만법」 제2조제5호에 따른 항만시설을 말한다."⟩
+
+/-- 제2조제8호. 정의 선언. -/
+def «정의».«대중교통» : LegalTerm .transportAccount :=
+  ⟨"대중교통", "제2조제8호", "\"대중교통\"이란 「대중교통의 육성 및 이용촉진에 관한 법률」 제2조제1호에 따른 대중교통(「대중교통의 육성 및 이용촉진에 관한 법률」 제2조제2호다목 및 제3호다목에 따라 이루어지는 교통체계는 제외한다)을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
+
+/-- 제9조제3항. 세전입액의 차액 정산 시한. -/
+abbrev reconciliation (difference budgeted settled : Prop) (closingYear budgetYear : Nat) : Prop :=
+  difference → budgeted ∧ settled ∧ budgetYear ≤ closingYear + 1
+
+end KoreanLaw.TransportAccount

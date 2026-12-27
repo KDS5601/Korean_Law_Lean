@@ -146,6 +146,17 @@ structure «재결» («기관» «판단» : Type) where
 /-- 제7조제1항. 위원장 한 명을 포함한 위원 수. -/
 abbrev committee (members chairs : Nat) := chairs = 1 ∧ chairs ≤ members ∧ members ≤ 50
 
+/-- 제7조제5항. 위원장을 제외한 지정위원 수. 단서에 따른 근거가 있을 때만 6명 구성이 가능하다. -/
+abbrev meetingSize (exceptionAuthorized : Prop) (designated : Nat) : Prop :=
+  designated = 8 ∨ (exceptionAuthorized ∧ designated = 6)
+
+/-- 제7조제5항. 지정위원 중 위촉위원의 하한. 위원장이 공무원이 아닌 경우를 구별한다. -/
+abbrev meetingComposition (exceptionAuthorized : Prop) (nonOfficialChair : Bool)
+    (designated appointed : Nat) : Prop :=
+  meetingSize exceptionAuthorized designated ∧ appointed ≤ designated ∧
+    (if designated = 8 then (if nonOfficialChair then 5 else 6)
+     else (if nonOfficialChair then 4 else 5)) ≤ appointed
+
 /-- 제8조제1항. 중앙행정심판위원회는 제7조의 50명 제한에서 제외한다. -/
 def «구성요건» {«기관» : Type} («위원회» : «행정심판위원회» «기관»)
     («위원수» «위원장수» «상임위원수» : Nat) : Prop :=
@@ -185,5 +196,12 @@ abbrev effect (servedOnClaimant takesEffect : Prop) := servedOnClaimant → take
 /-- 제51조. 이미 재결이 있는 경우의 재청구 제한. -/
 abbrev repeatBar (decided sameDecision sameActOrOmission : Prop) :=
   decided ∧ (sameDecision ∨ sameActOrOmission)
+
+/-- 제59조제1항. 근거 부재ㆍ상위 법령 위배ㆍ과도한 부담 등으로 크게 불합리한 명령 등에 대한
+중앙행정심판위원회의 시정 요청 권한과 요청 시 법제처장 통보 의무. -/
+abbrev correctionRequest (hearingOrDeciding basisOfActionOrOmission seriouslyUnreasonable
+    mayRequest requested notifiedMinisterOfLegislation : Prop) : Prop :=
+  (hearingOrDeciding ∧ basisOfActionOrOmission ∧ seriouslyUnreasonable → mayRequest) ∧
+    (requested → notifiedMinisterOfLegislation)
 
 end KoreanLaw.AdministrativeAppeals

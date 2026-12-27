@@ -42,6 +42,17 @@ class EditionTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 current.current_editions(self.root)
 
+    def test_separate_instrument_lists(self):
+        html = self.listing.read_text(encoding="utf-8")
+        other = self.root / "AB1.html"
+        other.write_text('<input id="frm_lsCls" value="AB1">' +
+                         html.replace("예시법", "예시법 시행령"), encoding="utf-8")
+        self.assertEqual(current.current_list(self.root, "AB1"), {"예시법 시행령": (123, "20250201")})
+        self.assertEqual(current.current_list(self.root), {"예시법": (123, "20250201")})
+        other.write_text('<input id="frm_lsCls" value="AA1">' + html, encoding="utf-8")
+        with self.assertRaises(ValueError):
+            current.current_list(self.root, "AB1")
+
     def test_new_effective_date_and_lower_sequence(self):
         source = '''  ⟨⟨2, 3⟩, false, "", "제2조의3(나이)", #[
     ⟨.paragraph 1, "① 신청자는 10세 이상 14세 미만이어야 한다."⟩]⟩'''
@@ -133,6 +144,32 @@ class ArticleTest(unittest.TestCase):
         self.assertIn(r'가. 토지\n개별공시지가', article)
         self.assertIn(r'.detail 1, "1) 세율\n3억원 이하 20퍼센트"', article)
         body.select_one(".pty1_de3").decompose()
+        with self.assertRaises(ValueError):
+            laws.split_article(body, laws.lines(body))
+
+    def test_extended_paragraph_numbers(self):
+        body = BeautifulSoup("""
+            <p class="pty1_p4"><label>제9조</label> ① 첫 항이다.</p>
+            <p class="pty1_de2_1">㉑ 3년 이상으로 한다.</p>
+            <p class="pty1_de2_1">㊱ 4명 이하로 한다.</p>""", "lxml")
+        article = laws.split_article(body, laws.lines(body))
+        self.assertIn('.paragraph 21, "㉑', article)
+        self.assertIn('.paragraph 36, "㊱', article)
+
+    def test_unnumbered_body(self):
+        source = '  ⟨⟨0, 0⟩, false, "", "본문", #[\n    ⟨.body, "서력기원으로 한다."⟩]⟩'
+        row, = rules.articles(source)
+        self.assertEqual(row[:2], ("본문", "0"))
+
+    def test_lettered_detail_needs_parent(self):
+        body = BeautifulSoup("""
+            <p class="pty1_p4"><label>제2조</label> 다음과 같다.</p>
+            <p class="pty1_de4_1">2) 세율</p>
+            <p class="pty1_de4_1">가) 해당하는 경우</p>
+            <p class="pty1_de4_1">나) 그 밖의 경우</p>""", "lxml")
+        article = laws.split_article(body, laws.lines(body))
+        self.assertIn(r'2) 세율\n가) 해당하는 경우\n나) 그 밖의 경우', article)
+        body.select_one(".pty1_de4_1").decompose()
         with self.assertRaises(ValueError):
             laws.split_article(body, laws.lines(body))
 

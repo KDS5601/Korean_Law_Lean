@@ -1,5 +1,6 @@
 import KoreanLaw.Declaration
 import KoreanLaw.Core
+import KoreanLaw.Civil
 
 /-! 상법. 규정의 적용 순위와 의결권 계산. -/
 
@@ -114,6 +115,12 @@ def defaultInterestPercent : Nat := 6
 /-- 제64조. 상법에 다른 규정이 없을 때 다른 법령에 더 짧은 시효가 있으면 이를 적용한다.
 정수 연 단위로 비교할 수 있는 기간으로 한정한다. -/
 def claimYears (other : Option Nat) : Nat := min 5 (other.getD 5)
+
+/-- 제64조. 민법 제162조제1항과의 관계. 상행위로 인한 채권에만 상사시효를 적용한다.
+상법 내 별도 규정이 없고, 다른 단기시효는 정수 연 단위인 경우다. -/
+def limitationYears (commercialClaim : Bool) (shorter : Option Nat) : Nat :=
+  if commercialClaim then claimYears shorter
+  else min Civil.claimYears (shorter.getD Civil.claimYears)
 
 /-- 제368조제1항. 상법·정관에 다른 정함이 없는 보통결의. -/
 abbrev ordinary (v : Vote) :=

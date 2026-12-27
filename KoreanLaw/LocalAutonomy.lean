@@ -27,6 +27,10 @@ def «설치».«지방자치단체의 장의 직 인수위원회» : Institutio
 def «설치».«지방자치단체지방분쟁조정위원회» : Institution .localAutonomy :=
   ⟨"지방자치단체지방분쟁조정위원회", "제166조제1항", .required, "제165조제1항에 따른 분쟁의 조정과 제173조제1항에 따른 협의사항의 조정에 필요한 사항을 심의ㆍ의결하기 위하여 행정안전부에 지방자치단체중앙분쟁조정위원회(이하 “중앙분쟁조정위원회”라 한다)를, 시ㆍ도에 지방자치단체지방분쟁조정위원회(이하 “지방분쟁조정위원회”라 한다)를 둔다."⟩
 
+/-- 제166조제1항. 설치 선언. -/
+def «설치».«지방자치단체중앙분쟁조정위원회» : Institution .localAutonomy :=
+  ⟨"지방자치단체중앙분쟁조정위원회", "제166조제1항", .required, "제165조제1항에 따른 분쟁의 조정과 제173조제1항에 따른 협의사항의 조정에 필요한 사항을 심의ㆍ의결하기 위하여 행정안전부에 지방자치단체중앙분쟁조정위원회(이하 “중앙분쟁조정위원회”라 한다)를, 시ㆍ도에 지방자치단체지방분쟁조정위원회(이하 “지방분쟁조정위원회”라 한다)를 둔다."⟩
+
 /-- 제169조제1항. 설치 선언. -/
 def «설치».«행정협의회» : Institution .localAutonomy :=
   ⟨"행정협의회", "제169조제1항", .optional, "지방자치단체는 2개 이상의 지방자치단체에 관련된 사무의 일부를 공동으로 처리하기 위하여 관계 지방자치단체 간의 행정협의회(이하 “협의회”라 한다)를 구성할 수 있다. 이 경우 지방자치단체의 장은 시ㆍ도가 구성원이면 행정안전부장관과 관계 중앙행정기관의 장에게, 시ㆍ군 또는 자치구가 구성원이면 시ㆍ도지사에게 이를 보고하여야 한다."⟩
@@ -71,6 +75,23 @@ abbrev ordinaryCity (mostlyUrban : Prop) (population : Nat) : Prop :=
   mostlyUrban ∧ 50000 ≤ population
 abbrev ordinaryTown (mostlyUrban : Prop) (population : Nat) : Prop :=
   mostlyUrban ∧ 20000 ≤ population
+
+/-- 제28조제1항. 조례의 사무 범위와 주민의 권리 제한ㆍ의무 부과ㆍ벌칙의 법률 위임 요건. -/
+abbrev localOrdinance (localAffair withinLaw restrictsRights imposesDuty penalty
+    statutoryDelegation : Prop) : Prop :=
+  localAffair ∧ withinLaw ∧ ((restrictsRights ∨ imposesDuty ∨ penalty) → statutoryDelegation)
+
+/-- 제28조제2항. 법령이 조례에 맡긴 사항을 그 하위 법령에서 제한하거나 직접 규정할 수 없다. -/
+abbrev reservedToOrdinance (delegatedToOrdinance narrowedByLowerRule setByLowerRule : Prop) :=
+  delegatedToOrdinance → ¬narrowedByLowerRule ∧ ¬setByLowerRule
+
+/-- 제29조. 지방자치단체장의 권한에 속하는 사무와 법령 또는 조례의 범위. -/
+abbrev executiveRule (withinCompetence withinApplicableLawAndOrdinances : Prop) : Prop :=
+  withinCompetence ∧ withinApplicableLawAndOrdinances
+
+/-- 제30조. 시ㆍ군ㆍ자치구의 조례ㆍ규칙에 적용하는 시ㆍ도 조례ㆍ규칙의 한계. -/
+abbrev localLimit (municipal violatesProvincialRule : Prop) : Prop :=
+  municipal → ¬violatesProvincialRule
 
 /-- 제38조. 지방의회의원 선거. -/
 abbrev councilElection (byResidents universal equal direct secret : Prop) : Prop :=

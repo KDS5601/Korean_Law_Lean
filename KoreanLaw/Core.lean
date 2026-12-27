@@ -356,6 +356,236 @@ inductive Code where
   | forestResources | biodiversity | vesselTraffic
   | shipSafety | smallPublicFacilities | fireInstallation
   | fireEquipment | oilPipelines | disasterIndustry
+  | ulsanExpo | sharedDictionary | cycleRacing
+  | foreignSchools | ancientCapitals | higherEducationAccount
+  | scienceMuseums | gist | educationZones
+  | heritageFund | heritageRepair | heritageImpact
+  | seoulUniversity | aviationMuseum | marineScienceCenter
+  | maritimeMuseums | traditionalMusic | internationalSports
+  | internationalCulture | modernHeritage | dgist
+  | facultyRemedy | independentDegrees | lighthouses
+  | artsPatronage | nationalTrust | culturalHeritage
+  | broadcastFoundation | koreanHistory | calligraphy
+  | confucianHeritage | worldHeritage | scouts
+  | sillaCapital | ssireum | cultureHub
+  | yeosuExpo | historicRegions | films
+  | unist | unesco | elearning
+  | humanities | printing | naturalHeritage
+  | exhibitions | martialArts | traditionalCulture
+  | temples | localUniversities | localCulturalCenters
+  | localNewspapers | wellnessTourism | closedSchools
+  | pungnap | schoolFacilities | schoolSites
+  | classicsInstitute | spaceYouth | tourismOrganization
+  | educationInformation | universityCouncil | energyUniversity
+  | collegeCouncil | heritageUniversity | youthFederation
+  | koreanStudies | seaScouts | museumComplex
+  | confucianProperty | corporalPromotion | warRemains
+  | warDecorations | airForceSchool | veteransGroups
+  | nationalCemeteries | defenseReform | defenseScience
+  | defenseUniversity | defenseInformation | defenseScienceAcademy
+  | airbaseRelocation | militaryMedicine | militaryBases
+  | militaryCourts | militarySupplies | militaryCorrections
+  | militaryGoodsCrimes | militaryNoise | militaryTelecom
+  | aircraftCertification | militaryAircraft | serviceCompensation
+  | militaryPersonnel | militaryPension | sofaCivil
+  | sofaCriminal | sofaProperty | sofaCustoms
+  | veteransAssociation | civilMilitaryTechnology | defenseWaters
+  | defenseIndustry | defenseTechnologyProtection | veteransFund
+  | emergencyPreparedness | militaryAcademies | reserves
+  | thirdArmyAcademy | repatriation | posthumousPromotion
+  | warMemorial | secondYeonpyeong | usFacilities
+  | conventionalWeapons | demining | requisition
+  | requisitionProperty | cheonan | integratedDefense
+  | specialMissionCompensation | specialMissionMerit | defenseInstitute
+  | livestockTraceability | animalInfections | reclaimedFarms
+  | insectIndustry | farmSupplies | ornamentalFish
+  | agricultureMuseum | nationalForests | ruralReturn
+  | sericulture | laver | kimchi
+  | dairy | angling | cageAquaculture
+  | inlandFishery | agriFoodFunds | agriFoodScience
+  | farmDistribution | farmQuality | farmCheckoff
+  | pesticides | farmBusinesses | farmerDebt
+  | ruralLife | farmDisasters | farmInsurance
+  | ruralElectricity | ruralHousing | ruralDevelopment
+  | directPayments | farmMachinery | agriculturalBioresources
+  | farmInfrastructure | offFarmIncome | farmCooperatives
+  | farmRestructuring | ruralServices | ruralSpace
+  | ruralConvergence | ruralExtension | urbanFarming
+  | ruralExchange | horses | borderForests
+  | wheat | seaDikes | fertilizers
+  | feed | forestEducation | forestTechnology
+  | forestRecreation | forestCooperatives | forestRestructuring
+  | mountainLand | salt | pineWilt
+  | arboreta | fisheriesResearch | seafoodDistribution
+  | fishByproducts | fishFood | fisheriesPayments
+  | fisheriesAct | fishCooperatives | fishRestructuring
+  | fishResources | fishSeeds | smartFarming
+  | plantQuarantine | plantVarieties | foodIndustry
+  | riceProcessing | grain | apiculture
+  | aquaculture | fishingSafety | fishingProtection
+  | fishingGrounds | fishingVillages | villageSpecialization
+  | coastalFishery | saltCooperative | tobaccoCooperatives
+  | agrivoltaics | restaurants | distantWater
+  | ginseng | forestryPromotion | forestPayments
+  | tradeAdjustment | voluntaryFisheries | bullfighting
+  | traditionalLiquor | seeds | regionalFarmProjects
+  | localFood | specialtyCrops | tea
+  | forestGuards | grassland | livestockIntegration
+  | livestock | livestockCheckoff | healingFarms
+  | organicFarming | beefTransition | foodTech
+  | fourH | agricultureCollege | agriTrade
+  | ruralCorporation | racingAuthority | jindoDogs
+  | koreanFood | overseasFarming | floriculture
+  | nextFarmers | judicialQuota | courtDistricts
+  | prosecutorPay | prosecutorQuota | airForceInquiry
+  | terrorFinancing | kimInquiry | insurrectionProcedure
+  | commentInquiry | confiscatedGoods | choiInquiry
+  | temporaryFines | victimFund | judgeDiscipline
+  | courtDisasters | nonprofitOfficers | judicialPolice
+  | commercialEnactment | maritimeCrimes | marineInquiry
+  | accidentalFire | foreignCounsel | foreignSignatures
+  | spaceDamages | insurrectionInquiry | investigationInquiry
+  | combinedInquiry | courtStampExceptions | governmentCounsel
+  | ballotInquiry | arbitrationIndustry | insolvency
+  | lawInstitute | constitutionalCrimes | corrections
+  | gangwon | gunwi | freeEconomicZones
+  | gwangjuAirbase | regulationZones | enterpriseCities
+  | industrialRevival | convergenceZones | provincialRelocation
+  | dokdo | coastalDevelopment | busanMaritime
+  | saemangeum | coalTransition | sejong
+  | remoteIslands | ulsan | michuhol
+  | seoguName | incheonDistricts | jeonnamGwangju
+  | jeonbuk | borderRegions | jeju
+  | pyeongtaek | centralInland | decentralization
+  | regionalDevelopment | regionalIndustryCrisis | cheongju
+  | peaceZones | forestCarbonAid | wildfireRelief
+  | highPressureGas | publicWasteFacilities | mineRemediation
+  | parkService | ecologyInstitute | geumRiver
+  | steepSlopes | meteorology | climateObservation
+  | nakdongRiver | climateFund | greenClusters
+  | damConservation | dams | islandEcosystems
+  | waterIndustry | waterCycle | shootingSafety
+  | biologicalInstitutes | naturalRadiation | biocides
+  | asbestosSafety | fireIndustry | landfillCorporation
+  | waterResources | liquefiedGas | wildlife
+  | yeongsanRiver | emissionsTrading | hotSprings
+  | nuclearProtection | nuclearDisclosure | biogas
+  | modifiedOrganisms | geneticResources | carbonCapture
+  | recycling | disasterResources | disasterCommunications
+  | businessContinuity | disasterZones | reservoirSafety
+  | electronicRecycling | wasteHostRegion | seismicMonitoring
+  | highRise | carbonSinks | soil
+  | wasteShipments | wasteFacilities | pohang
+  | hanRiver | waterCorporation | nuclearInstitute
+  | environmentalTechnologyAgency | weaponsControl | environmentCosts
+  | environmentalEducation | environmentalIndustry | environmentalCrimes
+  | environmentalTesting | pollutionFacilities | greenIndustry
+  | greenbelts | aggregates | spatialSurvey
+  | publicHousing | landBank | abandonedBuildings
+  | publicRegistration | mobilizedLand | escheat
+  | landPlanning | vestedProperty | mechanicalSystems
+  | plannedCityRenewal | urbanIndustry | urbanRegeneration
+  | urbanComplexes | vacantHomes | recoveredLand
+  | smartCities | yongsanPark | reliefAssets
+  | landscaping | livestockRegistration | waterfronts
+  | collaborationAssets | landRegulation | certainBuildings
+  | hanok | overseasConstruction | exciseTax
+  | publicFundManagement | publicLoans | customs
+  | educationTax | transportTax | transportAccount
+  | treasury | statePropertyExceptions | internationalTax
+  | ruralAccount | ruralTax | registryAccount
+  | futureFund | corporateTax | lottery
+  | fireAccount | energyAccount | budgetExceptions
+  | postalInsuranceAccount | stampTax | importSurcharge
+  | tradeTariffs | governmentDeposits | taxOffenseProcedure
+  | taxIncentives | realEstateTax | liquorLicenses
+  | taipeiTax | securitiesTaxPayment | localTaxAct
+  | localTaxIncentives | localFunds | localAdministrativeCharges
+  | fiscalInformation | localFinanceMutual | kaesong
+  | publicElections | intelligenceStaff | referendum
+  | interKoreanFund | nationalFlag | retiredPolice
+  | retiredCorrections | retiredFirefighters | formerLawmakers
+  | peaceCouncil | rightLiving | specialPostOffices
+  | saemaul | electionBodies | calendarEra
+  | diplomats | postalManagement | postalAgencies
+  | nuclearCommission | auxiliaryPolice | auxiliaryFirefighters
+  | volunteerFirefighters | northernProvinces | missionRevenue
+  | missionProperty | localInvestedBodies | localStaffQuota
+  | localOfficers | standardTime | africaFoundation
+  | koreaFoundation | koica | freedomFederation
+  | localAdministrationInstitute | overseasRelief | railCrossings
+  | constructionMachinery | publicWaters | airportFacilities
+  | railAuthority | integratedTransport | marineBioresources
+  | internationalShips | aviationCarbon | piracy
+  | maritimeSecurity | transportResearch | tramways
+  | daeguAirport | metroTransport | pilotage
+  | urbanAirMobility | marinas | mobility
+  | logistics | foreignFishing | arcticRoute
+  | emergencyShipping | privateRoads | shipManagement
+  | shipRegistration | ships | shipownerLimitation
+  | portEntry | shipInvestment | ballastWater
+  | leisureCraft | underwaterRecreation | fishingVessels
+  | coastline | excursionBoats | incheonAirport
+  | autonomousShips | smartNavigation | railLogistics
+  | undergroundRail | cruise | airportsCorporation
+  | transportAuthority | expresswayCorporation | roadAuthority
+  | railCorporation | oceanInstitute | maritimeAuthority
+  | maritimeTraining | oceanBusiness | shippingAssociation
+  | aviationBusiness | aviationInstitute | aviationSafety
+  | navigationAids | portAuthorities | portTechnology
+  | ports | portSafety | portTransport
+  | portLabor | portAir | maritimeTraffic
+  | offshoreWind | beaches | coastGuardEquipment
+  | marineSpace | marineResearch | oceanEducation
+  | marineTourism | marineAccidents | marineClusters
+  | marineEcosystems | marineTechnology | marineLifeResources
+  | deepWater | marineImpact | marineRescue
+  | hydrography | marineHealing | marineConservation
+  | marineEnvironment | shipping | seabedMining
+  | hebeiSpirit | trucking | greenShips
+  | greenCars | prisonGuardCompensation | insuranceNotification
+  | officialCompensation | officialPension | cooperationPersonnel
+  | laborDay | retirementPlanning | privateSchoolPension
+  | socialBenefits | assistiveDevices | accessibility
+  | disabilityPurchasing | germanWorkers | safetyAgency
+  | privatization | scienceInstitutes | distinguishedScientists
+  | mining | powerGrid | researchInnovation
+  | resourceSecurity | scienceBelt | conventions
+  | polarActivities | businessRevitalization | businessDeregulation
+  | nanotechnology | businessCooperation | coalCorporation
+  | accelerators | urbanGas | autoComponents
+  | semiconductors | plantNeighbors | radiationUse
+  | broadcastAds | nondestructiveTesting | technologyParks
+  | researchAssociations | industrialConvergence | industrialPropertyData
+  | industrialClusters | chambers | biotechnology
+  | researchBioresources | petroleum | petrochemicals
+  | stoneIndustry | coalIndustry | worldTrade
+  | industrialMaterials | modularReactors | transmissionNeighbors
+  | hydrogen | elevatorIndustry | quantum
+  | energyClusters | energyEfficiency | engineeringIndustry
+  | womenScientists | researchZones | outdoorAds
+  | spaceDevelopment | nuclearPromotion | nuclearOperators
+  | retail | freeTradeZones | renewableEnergy
+  | conformity | electricalMutual | electricalWork
+  | powerTechnology | powerDevelopment | traditionalMarkets
+  | smeConversion | smePurchasing | smeCooperatives
+  | smartGrid | regionalSmes | districtEnergy
+  | astronomy | steel | advancedTalent
+  | carbonMaterials | tradeTreaties | tradeResponse
+  | researchInstitutions | gasCorporation | miningAgency
+  | oilCorporation | researchFoundation | powerCorporation
+  | syntheticBiology | aerospaceIndustry | overseasResources
+  | returningCompanies | fusion | jointResearch
+  | publicFunds | capitalFlight | financialHubs
+  | restructuringFunds | strategicInvestment | privateInfrastructure
+  | postalGiro | postalMoneyOrders | nuclearIndemnity
+  | capitalMarkets | assetRevaluation | electronicNotes
+  | electronicSecurities | mint | nationalMedicalCenter
+  | ruralMedicine | pathogenResources | seoulUniversityHospital
+  | importedFood | foodTesting | cardiovascular
+  | hygieneProducts | foreignPatients | suicidePrevention
+  | disabilityHealth | medicalResidents | covidVaccination
+  | foodCertification | atomicBombSurvivors | hansenVictims
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -627,7 +857,180 @@ def Code.all : List Code :=
     .weatherObservation, .antarctic, .greenPurchasing, .timber,
     .uninhabitedIslands, .radioactiveWaste, .erosionControl, .forestResources,
     .biodiversity, .vesselTraffic, .shipSafety, .smallPublicFacilities,
-    .fireInstallation, .fireEquipment, .oilPipelines, .disasterIndustry]
+    .fireInstallation, .fireEquipment, .oilPipelines, .disasterIndustry,
+    .ulsanExpo, .sharedDictionary, .cycleRacing, .foreignSchools,
+    .ancientCapitals, .higherEducationAccount, .scienceMuseums, .gist,
+    .educationZones, .heritageFund, .heritageRepair, .heritageImpact,
+    .seoulUniversity, .aviationMuseum, .marineScienceCenter, .maritimeMuseums,
+    .traditionalMusic, .internationalSports, .internationalCulture, .modernHeritage,
+    .dgist, .facultyRemedy, .independentDegrees, .lighthouses,
+    .artsPatronage, .nationalTrust, .culturalHeritage, .broadcastFoundation,
+    .koreanHistory, .calligraphy, .confucianHeritage, .worldHeritage,
+    .scouts, .sillaCapital, .ssireum, .cultureHub,
+    .yeosuExpo, .historicRegions, .films, .unist,
+    .unesco, .elearning, .humanities, .printing,
+    .naturalHeritage, .exhibitions, .martialArts, .traditionalCulture,
+    .temples, .localUniversities, .localCulturalCenters, .localNewspapers,
+    .wellnessTourism, .closedSchools, .pungnap, .schoolFacilities,
+    .schoolSites, .classicsInstitute, .spaceYouth, .tourismOrganization,
+    .educationInformation, .universityCouncil, .energyUniversity, .collegeCouncil,
+    .heritageUniversity, .youthFederation, .koreanStudies, .seaScouts,
+    .museumComplex, .confucianProperty, .corporalPromotion, .warRemains,
+    .warDecorations, .airForceSchool, .veteransGroups, .nationalCemeteries,
+    .defenseReform, .defenseScience, .defenseUniversity, .defenseInformation,
+    .defenseScienceAcademy, .airbaseRelocation, .militaryMedicine, .militaryBases,
+    .militaryCourts, .militarySupplies, .militaryCorrections, .militaryGoodsCrimes,
+    .militaryNoise, .militaryTelecom, .aircraftCertification, .militaryAircraft,
+    .serviceCompensation, .militaryPersonnel, .militaryPension, .sofaCivil,
+    .sofaCriminal, .sofaProperty, .sofaCustoms, .veteransAssociation,
+    .civilMilitaryTechnology, .defenseWaters, .defenseIndustry, .defenseTechnologyProtection,
+    .veteransFund, .emergencyPreparedness, .militaryAcademies, .reserves,
+    .thirdArmyAcademy, .repatriation, .posthumousPromotion, .warMemorial,
+    .secondYeonpyeong, .usFacilities, .conventionalWeapons, .demining,
+    .requisition, .requisitionProperty, .cheonan, .integratedDefense,
+    .specialMissionCompensation, .specialMissionMerit, .defenseInstitute, .livestockTraceability,
+    .animalInfections, .reclaimedFarms, .insectIndustry, .farmSupplies,
+    .ornamentalFish, .agricultureMuseum, .nationalForests, .ruralReturn,
+    .sericulture, .laver, .kimchi, .dairy,
+    .angling, .cageAquaculture, .inlandFishery, .agriFoodFunds,
+    .agriFoodScience, .farmDistribution, .farmQuality, .farmCheckoff,
+    .pesticides, .farmBusinesses, .farmerDebt, .ruralLife,
+    .farmDisasters, .farmInsurance, .ruralElectricity, .ruralHousing,
+    .ruralDevelopment, .directPayments, .farmMachinery, .agriculturalBioresources,
+    .farmInfrastructure, .offFarmIncome, .farmCooperatives, .farmRestructuring,
+    .ruralServices, .ruralSpace, .ruralConvergence, .ruralExtension,
+    .urbanFarming, .ruralExchange, .horses, .borderForests,
+    .wheat, .seaDikes, .fertilizers, .feed,
+    .forestEducation, .forestTechnology, .forestRecreation, .forestCooperatives,
+    .forestRestructuring, .mountainLand, .salt, .pineWilt,
+    .arboreta, .fisheriesResearch, .seafoodDistribution, .fishByproducts,
+    .fishFood, .fisheriesPayments, .fisheriesAct, .fishCooperatives,
+    .fishRestructuring, .fishResources, .fishSeeds, .smartFarming,
+    .plantQuarantine, .plantVarieties, .foodIndustry, .riceProcessing,
+    .grain, .apiculture, .aquaculture, .fishingSafety,
+    .fishingProtection, .fishingGrounds, .fishingVillages, .villageSpecialization,
+    .coastalFishery, .saltCooperative, .tobaccoCooperatives, .agrivoltaics,
+    .restaurants, .distantWater, .ginseng, .forestryPromotion,
+    .forestPayments, .tradeAdjustment, .voluntaryFisheries, .bullfighting,
+    .traditionalLiquor, .seeds, .regionalFarmProjects, .localFood,
+    .specialtyCrops, .tea, .forestGuards, .grassland,
+    .livestockIntegration, .livestock, .livestockCheckoff, .healingFarms,
+    .organicFarming, .beefTransition, .foodTech, .fourH,
+    .agricultureCollege, .agriTrade, .ruralCorporation, .racingAuthority,
+    .jindoDogs, .koreanFood, .overseasFarming, .floriculture,
+    .nextFarmers, .judicialQuota, .courtDistricts, .prosecutorPay,
+    .prosecutorQuota, .airForceInquiry, .terrorFinancing, .kimInquiry,
+    .insurrectionProcedure, .commentInquiry, .confiscatedGoods, .choiInquiry,
+    .temporaryFines, .victimFund, .judgeDiscipline, .courtDisasters,
+    .nonprofitOfficers, .judicialPolice, .commercialEnactment, .maritimeCrimes,
+    .marineInquiry, .accidentalFire, .foreignCounsel, .foreignSignatures,
+    .spaceDamages, .insurrectionInquiry, .investigationInquiry, .combinedInquiry,
+    .courtStampExceptions, .governmentCounsel, .ballotInquiry, .arbitrationIndustry,
+    .insolvency, .lawInstitute, .constitutionalCrimes, .corrections,
+    .gangwon, .gunwi, .freeEconomicZones, .gwangjuAirbase,
+    .regulationZones, .enterpriseCities, .industrialRevival, .convergenceZones,
+    .provincialRelocation, .dokdo, .coastalDevelopment, .busanMaritime,
+    .saemangeum, .coalTransition, .sejong, .remoteIslands,
+    .ulsan, .michuhol, .seoguName, .incheonDistricts,
+    .jeonnamGwangju, .jeonbuk, .borderRegions, .jeju,
+    .pyeongtaek, .centralInland, .decentralization, .regionalDevelopment,
+    .regionalIndustryCrisis, .cheongju, .peaceZones, .forestCarbonAid,
+    .wildfireRelief, .highPressureGas, .publicWasteFacilities, .mineRemediation,
+    .parkService, .ecologyInstitute, .geumRiver, .steepSlopes,
+    .meteorology, .climateObservation, .nakdongRiver, .climateFund,
+    .greenClusters, .damConservation, .dams, .islandEcosystems,
+    .waterIndustry, .waterCycle, .shootingSafety, .biologicalInstitutes,
+    .naturalRadiation, .biocides, .asbestosSafety, .fireIndustry,
+    .landfillCorporation, .waterResources, .liquefiedGas, .wildlife,
+    .yeongsanRiver, .emissionsTrading, .hotSprings, .nuclearProtection,
+    .nuclearDisclosure, .biogas, .modifiedOrganisms, .geneticResources,
+    .carbonCapture, .recycling, .disasterResources, .disasterCommunications,
+    .businessContinuity, .disasterZones, .reservoirSafety, .electronicRecycling,
+    .wasteHostRegion, .seismicMonitoring, .highRise, .carbonSinks,
+    .soil, .wasteShipments, .wasteFacilities, .pohang,
+    .hanRiver, .waterCorporation, .nuclearInstitute, .environmentalTechnologyAgency,
+    .weaponsControl, .environmentCosts, .environmentalEducation, .environmentalIndustry,
+    .environmentalCrimes, .environmentalTesting, .pollutionFacilities, .greenIndustry,
+    .greenbelts, .aggregates, .spatialSurvey, .publicHousing,
+    .landBank, .abandonedBuildings, .publicRegistration, .mobilizedLand,
+    .escheat, .landPlanning, .vestedProperty, .mechanicalSystems,
+    .plannedCityRenewal, .urbanIndustry, .urbanRegeneration, .urbanComplexes,
+    .vacantHomes, .recoveredLand, .smartCities, .yongsanPark,
+    .reliefAssets, .landscaping, .livestockRegistration, .waterfronts,
+    .collaborationAssets, .landRegulation, .certainBuildings, .hanok,
+    .overseasConstruction, .exciseTax, .publicFundManagement, .publicLoans,
+    .customs, .educationTax, .transportTax, .transportAccount,
+    .treasury, .statePropertyExceptions, .internationalTax, .ruralAccount,
+    .ruralTax, .registryAccount, .futureFund, .corporateTax,
+    .lottery, .fireAccount, .energyAccount, .budgetExceptions,
+    .postalInsuranceAccount, .stampTax, .importSurcharge, .tradeTariffs,
+    .governmentDeposits, .taxOffenseProcedure, .taxIncentives, .realEstateTax,
+    .liquorLicenses, .taipeiTax, .securitiesTaxPayment, .localTaxAct,
+    .localTaxIncentives, .localFunds, .localAdministrativeCharges, .fiscalInformation,
+    .localFinanceMutual, .kaesong, .publicElections, .intelligenceStaff,
+    .referendum, .interKoreanFund, .nationalFlag, .retiredPolice,
+    .retiredCorrections, .retiredFirefighters, .formerLawmakers, .peaceCouncil,
+    .rightLiving, .specialPostOffices, .saemaul, .electionBodies,
+    .calendarEra, .diplomats, .postalManagement, .postalAgencies,
+    .nuclearCommission, .auxiliaryPolice, .auxiliaryFirefighters, .volunteerFirefighters,
+    .northernProvinces, .missionRevenue, .missionProperty, .localInvestedBodies,
+    .localStaffQuota, .localOfficers, .standardTime, .africaFoundation,
+    .koreaFoundation, .koica, .freedomFederation, .localAdministrationInstitute,
+    .overseasRelief, .railCrossings, .constructionMachinery, .publicWaters,
+    .airportFacilities, .railAuthority, .integratedTransport, .marineBioresources,
+    .internationalShips, .aviationCarbon, .piracy, .maritimeSecurity,
+    .transportResearch, .tramways, .daeguAirport, .metroTransport,
+    .pilotage, .urbanAirMobility, .marinas, .mobility,
+    .logistics, .foreignFishing, .arcticRoute, .emergencyShipping,
+    .privateRoads, .shipManagement, .shipRegistration, .ships,
+    .shipownerLimitation, .portEntry, .shipInvestment, .ballastWater,
+    .leisureCraft, .underwaterRecreation, .fishingVessels, .coastline,
+    .excursionBoats, .incheonAirport, .autonomousShips, .smartNavigation,
+    .railLogistics, .undergroundRail, .cruise, .airportsCorporation,
+    .transportAuthority, .expresswayCorporation, .roadAuthority, .railCorporation,
+    .oceanInstitute, .maritimeAuthority, .maritimeTraining, .oceanBusiness,
+    .shippingAssociation, .aviationBusiness, .aviationInstitute, .aviationSafety,
+    .navigationAids, .portAuthorities, .portTechnology, .ports,
+    .portSafety, .portTransport, .portLabor, .portAir,
+    .maritimeTraffic, .offshoreWind, .beaches, .coastGuardEquipment,
+    .marineSpace, .marineResearch, .oceanEducation, .marineTourism,
+    .marineAccidents, .marineClusters, .marineEcosystems, .marineTechnology,
+    .marineLifeResources, .deepWater, .marineImpact, .marineRescue,
+    .hydrography, .marineHealing, .marineConservation, .marineEnvironment,
+    .shipping, .seabedMining, .hebeiSpirit, .trucking,
+    .greenShips, .greenCars, .prisonGuardCompensation, .insuranceNotification,
+    .officialCompensation, .officialPension, .cooperationPersonnel, .laborDay,
+    .retirementPlanning, .privateSchoolPension, .socialBenefits, .assistiveDevices,
+    .accessibility, .disabilityPurchasing, .germanWorkers, .safetyAgency,
+    .privatization, .scienceInstitutes, .distinguishedScientists, .mining,
+    .powerGrid, .researchInnovation, .resourceSecurity, .scienceBelt,
+    .conventions, .polarActivities, .businessRevitalization, .businessDeregulation,
+    .nanotechnology, .businessCooperation, .coalCorporation, .accelerators,
+    .urbanGas, .autoComponents, .semiconductors, .plantNeighbors,
+    .radiationUse, .broadcastAds, .nondestructiveTesting, .technologyParks,
+    .researchAssociations, .industrialConvergence, .industrialPropertyData, .industrialClusters,
+    .chambers, .biotechnology, .researchBioresources, .petroleum,
+    .petrochemicals, .stoneIndustry, .coalIndustry, .worldTrade,
+    .industrialMaterials, .modularReactors, .transmissionNeighbors, .hydrogen,
+    .elevatorIndustry, .quantum, .energyClusters, .energyEfficiency,
+    .engineeringIndustry, .womenScientists, .researchZones, .outdoorAds,
+    .spaceDevelopment, .nuclearPromotion, .nuclearOperators, .retail,
+    .freeTradeZones, .renewableEnergy, .conformity, .electricalMutual,
+    .electricalWork, .powerTechnology, .powerDevelopment, .traditionalMarkets,
+    .smeConversion, .smePurchasing, .smeCooperatives, .smartGrid,
+    .regionalSmes, .districtEnergy, .astronomy, .steel,
+    .advancedTalent, .carbonMaterials, .tradeTreaties, .tradeResponse,
+    .researchInstitutions, .gasCorporation, .miningAgency, .oilCorporation,
+    .researchFoundation, .powerCorporation, .syntheticBiology, .aerospaceIndustry,
+    .overseasResources, .returningCompanies, .fusion, .jointResearch,
+    .publicFunds, .capitalFlight, .financialHubs, .restructuringFunds,
+    .strategicInvestment, .privateInfrastructure, .postalGiro, .postalMoneyOrders,
+    .nuclearIndemnity, .capitalMarkets, .assetRevaluation, .electronicNotes,
+    .electronicSecurities, .mint, .nationalMedicalCenter, .ruralMedicine,
+    .pathogenResources, .seoulUniversityHospital, .importedFood, .foodTesting,
+    .cardiovascular, .hygieneProducts, .foreignPatients, .suicidePrevention,
+    .disabilityHealth, .medicalResidents, .covidVaccination, .foodCertification,
+    .atomicBombSurvivors, .hansenVictims]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -1677,6 +2080,696 @@ def Code.title : Code → String
   | .fireEquipment => "소방장비관리법"
   | .oilPipelines => "송유관 안전관리법"
   | .disasterIndustry => "재난안전산업 진흥법"
+  | .ulsanExpo => "2028 울산국제정원박람회 지원 및 사후활용에 관한 특별법"
+  | .sharedDictionary => "겨레말큰사전남북공동편찬사업회법"
+  | .cycleRacing => "경륜ㆍ경정법"
+  | .foreignSchools => "경제자유구역 및 제주국제자유도시의 외국교육기관 설립ㆍ운영에 관한 특별법"
+  | .ancientCapitals => "고도 보존 및 육성에 관한 특별법"
+  | .higherEducationAccount => "고등ㆍ평생교육지원특별회계법"
+  | .scienceMuseums => "과학관의 설립ㆍ운영 및 육성에 관한 법률"
+  | .gist => "광주과학기술원법"
+  | .educationZones => "교육국제화특구의 지정ㆍ운영 및 육성에 관한 특별법"
+  | .heritageFund => "국가유산보호기금법"
+  | .heritageRepair => "국가유산수리 등에 관한 법률"
+  | .heritageImpact => "국가유산영향진단법"
+  | .seoulUniversity => "국립대학법인 서울대학교 설립ㆍ운영에 관한 법률"
+  | .aviationMuseum => "국립항공박물관법"
+  | .marineScienceCenter => "국립해양과학관의 설립 및 운영에 관한 법률"
+  | .maritimeMuseums => "국립해양박물관 등의 설립 및 운영에 관한 법률"
+  | .traditionalMusic => "국악진흥법"
+  | .internationalSports => "국제경기대회 지원법"
+  | .internationalCulture => "국제문화행사 지원에 관한 법률"
+  | .modernHeritage => "근현대문화유산의 보존 및 활용에 관한 법률"
+  | .dgist => "대구경북과학기술원법"
+  | .facultyRemedy => "대학교원 기간임용제 탈락자 구제를 위한 특별법"
+  | .independentDegrees => "독학에 의한 학위취득에 관한 법률"
+  | .lighthouses => "등대유산 보존 및 활용에 관한 법률"
+  | .artsPatronage => "문화예술후원 활성화에 관한 법률"
+  | .nationalTrust => "문화유산과 자연환경자산에 관한 국민신탁법"
+  | .culturalHeritage => "문화유산의 보존 및 활용에 관한 법률"
+  | .broadcastFoundation => "방송문화진흥회법"
+  | .koreanHistory => "사료의 수집ㆍ편찬 및 한국사의 보급 등에 관한 법률"
+  | .calligraphy => "서예진흥에 관한 법률"
+  | .confucianHeritage => "성균관ㆍ향교ㆍ서원전통문화의 계승ㆍ발전 및 지원에 관한 법률"
+  | .worldHeritage => "세계유산의 보존ㆍ관리 및 활용에 관한 특별법"
+  | .scouts => "스카우트활동 육성에 관한 법률"
+  | .sillaCapital => "신라왕경 핵심유적 복원ㆍ정비에 관한 특별법"
+  | .ssireum => "씨름 진흥법"
+  | .cultureHub => "아시아문화중심도시 조성에 관한 특별법"
+  | .yeosuExpo => "여수세계박람회 기념 및 사후활용에 관한 특별법"
+  | .historicRegions => "역사문화권 정비 등에 관한 특별법"
+  | .films => "영화 및 비디오물의 진흥에 관한 법률"
+  | .unist => "울산과학기술원법"
+  | .unesco => "유네스코 활동에 관한 법률"
+  | .elearning => "이러닝(전자학습)산업 발전 및 이러닝 활용 촉진에 관한 법률"
+  | .humanities => "인문학 및 인문정신문화의 진흥에 관한 법률"
+  | .printing => "인쇄문화산업 진흥법"
+  | .naturalHeritage => "자연유산의 보존 및 활용에 관한 법률"
+  | .exhibitions => "전시산업발전법"
+  | .martialArts => "전통무예진흥법"
+  | .traditionalCulture => "전통문화산업 진흥법"
+  | .temples => "전통사찰의 보존 및 지원에 관한 법률"
+  | .localUniversities => "지방대학 및 지역균형인재 육성에 관한 법률"
+  | .localCulturalCenters => "지방문화원진흥법"
+  | .localNewspapers => "지역신문발전지원 특별법"
+  | .wellnessTourism => "치유관광산업 육성에 관한 법률"
+  | .closedSchools => "폐교재산의 활용촉진을 위한 특별법"
+  | .pungnap => "풍납토성 보존 및 관리에 관한 특별법"
+  | .schoolFacilities => "학교시설사업 촉진법"
+  | .schoolSites => "학교용지 확보 등에 관한 특례법"
+  | .classicsInstitute => "한국고전번역원법"
+  | .spaceYouth => "한국과학우주청소년단 육성에 관한 법률"
+  | .tourismOrganization => "한국관광공사법"
+  | .educationInformation => "한국교육학술정보원법"
+  | .universityCouncil => "한국대학교육협의회법"
+  | .energyUniversity => "한국에너지공과대학교법"
+  | .collegeCouncil => "한국전문대학교육협의회법"
+  | .heritageUniversity => "한국전통문화대학교 설치법"
+  | .youthFederation => "한국청소년연맹 육성에 관한 법률"
+  | .koreanStudies => "한국학중앙연구원 육성법"
+  | .seaScouts => "한국해양소년단연맹 육성에 관한 법률"
+  | .museumComplex => "행정중심복합도시 국립박물관단지 운영 및 지원에 관한 법률"
+  | .confucianProperty => "향교재산법"
+  | .corporalPromotion => "30개월 이상 복무한 상등병 만기전역자의 특별진급을 위한 특별법"
+  | .warRemains => "6ㆍ25 전사자유해의 발굴 등에 관한 법률"
+  | .warDecorations => "6ㆍ25전쟁 무공훈장 수여 등에 관한 법률"
+  | .airForceSchool => "공군항공과학고등학교 설치법"
+  | .veteransGroups => "국가유공자 등 단체 설립에 관한 법률"
+  | .nationalCemeteries => "국립묘지의 설치 및 운영에 관한 법률"
+  | .defenseReform => "국방개혁에 관한 법률"
+  | .defenseScience => "국방과학연구소법"
+  | .defenseUniversity => "국방대학교 설치법"
+  | .defenseInformation => "국방정보화 기반조성 및 국방정보자원관리에 관한 법률"
+  | .defenseScienceAcademy => "국방첨단과학기술사관학교 설치법"
+  | .airbaseRelocation => "군 공항 이전 및 지원에 관한 특별법"
+  | .militaryMedicine => "군보건의료에 관한 법률"
+  | .militaryBases => "군사기지 및 군사시설 보호법"
+  | .militaryCourts => "군사법원법"
+  | .militarySupplies => "군수품관리법"
+  | .militaryCorrections => "군에서의 형의 집행 및 군수용자의 처우에 관한 법률"
+  | .militaryGoodsCrimes => "군용물 등 범죄에 관한 특별조치법"
+  | .militaryNoise => "군용비행장ㆍ군사격장 소음 방지 및 피해 보상에 관한 법률"
+  | .militaryTelecom => "군용전기통신법"
+  | .aircraftCertification => "군용항공기 비행안전성 인증에 관한 법률"
+  | .militaryAircraft => "군용항공기 운용 등에 관한 법률"
+  | .serviceCompensation => "군인 재해보상법"
+  | .militaryPersonnel => "군인사법"
+  | .militaryPension => "군인연금법"
+  | .sofaCivil => "대한민국과 아메리카합중국 간의 상호방위조약 제4조에 의한 시설과 구역 및 대한민국에서의 합중국 군대의 지위에 관한 협정의 시행에 관한 민사특별법"
+  | .sofaCriminal => "대한민국과 아메리카합중국 간의 상호방위조약 제4조에 의한 시설과 구역 및 대한민국에서의 합중국 군대의 지위에 관한 협정의 시행에 관한 형사특별법"
+  | .sofaProperty => "대한민국과 아메리카합중국 간의 상호방위조약 제4조에 의한 시설과 구역 및 대한민국에서의 합중국 군대의 지위에 관한 협정의 시행에 따른 국가 및 지방자치단체의 재산의 관리와 처분에 관한 법률"
+  | .sofaCustoms => "대한민국과 아메리카합중국 간의 상호방위조약 제4조에 의한 시설과 구역 및 대한민국에서의 합중국군대의 지위에 관한 협정의 실시에 따른 관세법 등의 임시특례에 관한 법률"
+  | .veteransAssociation => "대한민국재향군인회법"
+  | .civilMilitaryTechnology => "민ㆍ군기술협력사업 촉진법"
+  | .defenseWaters => "방어해면법"
+  | .defenseIndustry => "방위산업 발전 및 지원에 관한 법률"
+  | .defenseTechnologyProtection => "방위산업기술 보호법"
+  | .veteransFund => "보훈기금법"
+  | .emergencyPreparedness => "비상대비에 관한 법률"
+  | .militaryAcademies => "사관학교 설치법"
+  | .reserves => "예비군법"
+  | .thirdArmyAcademy => "육군3사관학교 설치법"
+  | .repatriation => "재일교포 북송저지 특수임무수행자 보상에 관한 법률"
+  | .posthumousPromotion => "전사ㆍ순직한 진급예정자의 진급에 관한 특별법"
+  | .warMemorial => "전쟁기념사업회법"
+  | .secondYeonpyeong => "제2연평해전 전사자 보상에 관한 특별법"
+  | .usFacilities => "주한미군 공여구역주변지역 등 지원 특별법"
+  | .conventionalWeapons => "지뢰 등 특정 재래식무기 사용 및 이전의 규제에 관한 법률"
+  | .demining => "지뢰의 제거 등 지뢰대응활동에 관한 법률"
+  | .requisition => "징발법"
+  | .requisitionProperty => "징발재산 정리에 관한 특별조치법"
+  | .cheonan => "천안함 피격사건 피해구제 및 지원 등을 위한 특별법"
+  | .integratedDefense => "통합방위법"
+  | .specialMissionCompensation => "특수임무수행자 보상에 관한 법률"
+  | .specialMissionMerit => "특수임무유공자 예우 및 단체설립에 관한 법률"
+  | .defenseInstitute => "한국국방연구원법"
+  | .livestockTraceability => "가축 및 축산물 이력관리에 관한 법률"
+  | .animalInfections => "가축전염병 예방법"
+  | .reclaimedFarms => "간척지의 농어업적 이용 및 관리에 관한 법률"
+  | .insectIndustry => "곤충산업의 육성 및 지원에 관한 법률"
+  | .farmSupplies => "공급망 위험 대응을 위한 필수농자재등 지원에 관한 법률"
+  | .ornamentalFish => "관상어산업의 육성 및 지원에 관한 법률"
+  | .agricultureMuseum => "국립농업박물관법"
+  | .nationalForests => "국유림의 경영 및 관리에 관한 법률"
+  | .ruralReturn => "귀농어ㆍ귀촌 활성화 및 지원에 관한 법률"
+  | .sericulture => "기능성 양잠산업 육성 및 지원에 관한 법률"
+  | .laver => "김산업의 육성 및 지원에 관한 법률"
+  | .kimchi => "김치산업 진흥법"
+  | .dairy => "낙농진흥법"
+  | .angling => "낚시 관리 및 육성법"
+  | .cageAquaculture => "내수면 가두리양식어업 면허기간 연장불허에 따른 손실보상에 관한 특별법"
+  | .inlandFishery => "내수면어업법"
+  | .agriFoodFunds => "농림수산식품투자조합 결성 및 운용에 관한 법률"
+  | .agriFoodScience => "농림식품과학기술 육성법"
+  | .farmDistribution => "농수산물 유통 및 가격안정에 관한 법률"
+  | .farmQuality => "농수산물 품질관리법"
+  | .farmCheckoff => "농수산자조금의 조성 및 운용에 관한 법률"
+  | .pesticides => "농약관리법"
+  | .farmBusinesses => "농어업경영체 육성 및 지원에 관한 법률"
+  | .farmerDebt => "농어업인 부채경감에 관한 특별조치법"
+  | .ruralLife => "농어업인 삶의 질 향상 및 농어촌지역 개발촉진에 관한 특별법"
+  | .farmDisasters => "농어업재해대책법"
+  | .farmInsurance => "농어업재해보험법"
+  | .ruralElectricity => "농어촌 전기공급사업 촉진법"
+  | .ruralHousing => "농어촌마을 주거환경 개선 및 리모델링 촉진을 위한 특별법"
+  | .ruralDevelopment => "농어촌정비법"
+  | .directPayments => "농업ㆍ농촌 공익기능 증진 직접지불제도 운영에 관한 법률"
+  | .farmMachinery => "농업기계화 촉진법"
+  | .agriculturalBioresources => "농업생명자원의 보존ㆍ관리 및 이용에 관한 법률"
+  | .farmInfrastructure => "농업생산기반시설 및 주변지역 활용에 관한 특별법"
+  | .offFarmIncome => "농업인등의 농외소득 활동 지원에 관한 법률"
+  | .farmCooperatives => "농업협동조합법"
+  | .farmRestructuring => "농업협동조합의 구조개선에 관한 법률"
+  | .ruralServices => "농촌 지역 공동체 기반 경제ㆍ사회 서비스 활성화에 관한 법률"
+  | .ruralSpace => "농촌공간 재구조화 및 재생지원에 관한 법률"
+  | .ruralConvergence => "농촌융복합산업 육성 및 지원에 관한 법률"
+  | .ruralExtension => "농촌진흥법"
+  | .urbanFarming => "도시농업의 육성 및 지원에 관한 법률"
+  | .ruralExchange => "도시와 농어촌 간의 교류촉진에 관한 법률"
+  | .horses => "말산업 육성법"
+  | .borderForests => "민간인 통제선 이북지역의 산지관리에 관한 특별법"
+  | .wheat => "밀산업 육성법"
+  | .seaDikes => "방조제 관리법"
+  | .fertilizers => "비료관리법"
+  | .feed => "사료관리법"
+  | .forestEducation => "산림교육의 활성화에 관한 법률"
+  | .forestTechnology => "산림기술 진흥 및 관리에 관한 법률"
+  | .forestRecreation => "산림문화ㆍ휴양에 관한 법률"
+  | .forestCooperatives => "산림조합법"
+  | .forestRestructuring => "산림조합의 구조개선에 관한 법률"
+  | .mountainLand => "산지관리법"
+  | .salt => "소금산업 진흥법"
+  | .pineWilt => "소나무재선충병 방제특별법"
+  | .arboreta => "수목원ㆍ정원의 조성 및 진흥에 관한 법률"
+  | .fisheriesResearch => "수산과학기술진흥을 위한 시험연구 등에 관한 법률"
+  | .seafoodDistribution => "수산물 유통의 관리 및 지원에 관한 법률"
+  | .fishByproducts => "수산부산물 재활용 촉진에 관한 법률"
+  | .fishFood => "수산식품산업의 육성 및 지원에 관한 법률"
+  | .fisheriesPayments => "수산업ㆍ어촌 공익기능 증진을 위한 직접지불제도 운영에 관한 법률"
+  | .fisheriesAct => "수산업법"
+  | .fishCooperatives => "수산업협동조합법"
+  | .fishRestructuring => "수산업협동조합의 부실예방 및 구조개선에 관한 법률"
+  | .fishResources => "수산자원관리법"
+  | .fishSeeds => "수산종자산업육성법"
+  | .smartFarming => "스마트농업 육성 및 지원에 관한 법률"
+  | .plantQuarantine => "식물방역법"
+  | .plantVarieties => "식물신품종 보호법"
+  | .foodIndustry => "식품산업진흥법"
+  | .riceProcessing => "쌀가공산업 육성 및 쌀 이용 촉진에 관한 법률"
+  | .grain => "양곡관리법"
+  | .apiculture => "양봉산업의 육성 및 지원에 관한 법률"
+  | .aquaculture => "양식산업발전법"
+  | .fishingSafety => "어선안전조업 및 어선원의 안전ㆍ보건 증진 등에 관한 법률"
+  | .fishingProtection => "어업자원보호법"
+  | .fishingGrounds => "어장관리법"
+  | .fishingVillages => "어촌ㆍ어항법"
+  | .villageSpecialization => "어촌특화발전 지원 특별법"
+  | .coastalFishery => "연근해어업의 구조개선 및 지원에 관한 법률"
+  | .saltCooperative => "염업조합법"
+  | .tobaccoCooperatives => "엽연초생산협동조합법"
+  | .agrivoltaics => "영농형 태양광 발전사업의 활성화 및 지원에 관한 법률"
+  | .restaurants => "외식산업 진흥법"
+  | .distantWater => "원양산업발전법"
+  | .ginseng => "인삼산업법"
+  | .forestryPromotion => "임업 및 산촌 진흥촉진에 관한 법률"
+  | .forestPayments => "임업ㆍ산림 공익기능 증진을 위한 직접지불제도 운영에 관한 법률"
+  | .tradeAdjustment => "자유무역협정 체결에 따른 농어업인 등의 지원에 관한 특별법"
+  | .voluntaryFisheries => "자율관리어업 육성 및 지원에 관한 법률"
+  | .bullfighting => "전통 소싸움경기에 관한 법률"
+  | .traditionalLiquor => "전통주 등의 산업진흥에 관한 법률"
+  | .seeds => "종자산업법"
+  | .regionalFarmProjects => "지역농림어업 발전사업 협력 촉진에 관한 법률"
+  | .localFood => "지역농산물 이용촉진 등 농산물 직거래 활성화에 관한 법률"
+  | .specialtyCrops => "지역특화작목 연구개발 및 육성에 관한 법률"
+  | .tea => "차산업 발전 및 차문화 진흥에 관한 법률"
+  | .forestGuards => "청원산림보호직원 배치에 관한 법률"
+  | .grassland => "초지법"
+  | .livestockIntegration => "축산계열화사업에 관한 법률"
+  | .livestock => "축산법"
+  | .livestockCheckoff => "축산자조금의 조성 및 운용에 관한 법률"
+  | .healingFarms => "치유농업 연구개발 및 육성에 관한 법률"
+  | .organicFarming => "친환경농어업 육성 및 유기식품 등의 관리ㆍ지원에 관한 법률"
+  | .beefTransition => "탄소중립에 따른 한우산업 전환 및 지원에 관한 법률"
+  | .foodTech => "푸드테크산업 육성에 관한 법률"
+  | .fourH => "한국4에이치활동 지원법"
+  | .agricultureCollege => "한국농수산대학교 설치법"
+  | .agriTrade => "한국농수산식품유통공사법"
+  | .ruralCorporation => "한국농어촌공사 및 농지관리기금법"
+  | .racingAuthority => "한국마사회법"
+  | .jindoDogs => "한국진도개 보호ㆍ육성법"
+  | .koreanFood => "한식진흥법"
+  | .overseasFarming => "해외농업ㆍ산림자원 개발협력법"
+  | .floriculture => "화훼산업 발전 및 화훼문화 진흥에 관한 법률"
+  | .nextFarmers => "후계농어업인 및 청년농어업인 육성ㆍ지원에 관한 법률"
+  | .judicialQuota => "각급 법원 판사 정원법"
+  | .courtDistricts => "각급 법원의 설치와 관할구역에 관한 법률"
+  | .prosecutorPay => "검사의 보수에 관한 법률"
+  | .prosecutorQuota => "검사정원법"
+  | .airForceInquiry => "공군 20전투비행단 이예람 중사 사망 사건 관련 군 내 성폭력 및 2차 피해 등의 진상규명을 위한 특별검사 임명 등에 관한 법률"
+  | .terrorFinancing => "공중 등 협박목적 및 대량살상무기확산을 위한 자금조달행위의 금지에 관한 법률"
+  | .kimInquiry => "김건희와 명태균ㆍ건진법사 관련 국정농단 및 불법 선거 개입 사건 등 진상규명을 위한 특별검사 임명 등에 관한 법률"
+  | .insurrectionProcedure => "내란ㆍ외환ㆍ반란 범죄 등의 형사절차에 관한 특례법"
+  | .commentInquiry => "드루킹의 인터넷상 불법 댓글 조작 사건과 관련된 진상규명을 위한 특별검사의 임명 등에 관한 법률"
+  | .confiscatedGoods => "몰수금품 등 처리에 관한 임시특례법"
+  | .choiInquiry => "박근혜 정부의 최순실 등 민간인에 의한 국정농단 의혹 사건 규명을 위한 특별검사의 임명 등에 관한 법률"
+  | .temporaryFines => "벌금 등 임시조치법"
+  | .victimFund => "범죄피해자보호기금법"
+  | .judgeDiscipline => "법관징계법"
+  | .courtDisasters => "법원재난에 기인한 민형사사건 임시조치법"
+  | .nonprofitOfficers => "비영리법인의 임원 처벌에 관한 법률"
+  | .judicialPolice => "사법경찰관리의 직무를 수행할 자와 그 직무범위에 관한 법률"
+  | .commercialEnactment => "상법시행법"
+  | .maritimeCrimes => "선박 및 해상구조물에 대한 위해행위의 처벌 등에 관한 법률"
+  | .marineInquiry => "순직 해병 수사 방해 및 사건 은폐 등의 진상규명을 위한 특별검사의 임명 등에 관한 법률"
+  | .accidentalFire => "실화책임에 관한 법률"
+  | .foreignCounsel => "외국법자문사법"
+  | .foreignSignatures => "외국인의 서명날인에 관한 법률"
+  | .spaceDamages => "우주손해배상법"
+  | .insurrectionInquiry => "윤석열 전 대통령 등에 의한 내란ㆍ외환 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률"
+  | .investigationInquiry => "윤석열 정권 검찰청, 국가정보원, 감사원 등 국가기관의 조작수사ㆍ조작기소 등 의혹의 진상규명을 위한 특별검사 임명 등에 관한 법률"
+  | .combinedInquiry => "윤석열ㆍ김건희에 의한 내란ㆍ외환 및 국정농단 행위의 진상규명을 위한 특별검사 임명 등에 관한 법률"
+  | .courtStampExceptions => "인지 첩부·첨부 및 공탁 제공에 관한 특례법"
+  | .governmentCounsel => "정부법무공단법"
+  | .ballotInquiry => "제9회 전국동시지방선거 투표용지 부족 사태 등 국민참정권 침해 의혹 진상규명을 위한 특별검사의 임명 등에 관한 법률"
+  | .arbitrationIndustry => "중재산업 진흥에 관한 법률"
+  | .insolvency => "채무자 회생 및 파산에 관한 법률"
+  | .lawInstitute => "한국법학원 육성법"
+  | .constitutionalCrimes => "헌정질서 파괴범죄의 공소시효 등에 관한 특례법"
+  | .corrections => "형의 집행 및 수용자의 처우에 관한 법률"
+  | .gangwon => "강원특별자치도 설치 및 미래산업글로벌도시 조성을 위한 특별법"
+  | .gunwi => "경상북도와 대구광역시 간 관할구역 변경에 관한 법률"
+  | .freeEconomicZones => "경제자유구역의 지정 및 운영에 관한 특별법"
+  | .gwangjuAirbase => "광주 군 공항 이전 및 종전부지 개발 등에 관한 특별법"
+  | .regulationZones => "규제자유특구 및 지역특화발전특구에 관한 규제특례법"
+  | .enterpriseCities => "기업도시개발 특별법"
+  | .industrialRevival => "노후거점산업단지의 활력증진 및 경쟁력강화를 위한 특별법"
+  | .convergenceZones => "도심융합특구 조성 및 육성에 관한 특별법"
+  | .provincialRelocation => "도청이전을 위한 도시건설 및 지원에 관한 특별법"
+  | .dokdo => "독도의 지속가능한 이용에 관한 법률"
+  | .coastalDevelopment => "동ㆍ서ㆍ남해안 및 내륙권 발전 특별법"
+  | .busanMaritime => "부산 해양수도 이전기관 지원에 관한 특별법"
+  | .saemangeum => "새만금사업 추진 및 지원에 관한 특별법"
+  | .coalTransition => "석탄산업전환지역 개발 지원에 관한 특별법"
+  | .sejong => "세종특별자치시 설치 등에 관한 특별법"
+  | .remoteIslands => "울릉도ㆍ흑산도 등 국토외곽 먼섬 지원 특별법"
+  | .ulsan => "울산광역시설치등에관한법률"
+  | .michuhol => "인천광역시 남구 명칭 변경에 관한 법률"
+  | .seoguName => "인천광역시 서구 명칭 변경에 관한 법률"
+  | .incheonDistricts => "인천광역시 제물포구ㆍ영종구 및 검단구 설치 등에 관한 법률"
+  | .jeonnamGwangju => "전남광주통합특별시 설치를 위한 특별법"
+  | .jeonbuk => "전북특별자치도 설치 및 글로벌생명경제도시 조성을 위한 특별법"
+  | .borderRegions => "접경지역 지원 특별법"
+  | .jeju => "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법"
+  | .pyeongtaek => "주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법"
+  | .centralInland => "중부내륙연계발전지역 지원에 관한 특별법"
+  | .decentralization => "지방자치분권 및 균형성장에 관한 특별법"
+  | .regionalDevelopment => "지역 개발 및 지원에 관한 법률"
+  | .regionalIndustryCrisis => "지역 산업위기 대응 및 지역경제 회복을 위한 특별법"
+  | .cheongju => "충청북도 청주시 설치 및 지원특례에 관한 법률"
+  | .peaceZones => "평화경제특별구역의 지정 및 운영에 관한 법률"
+  | .forestCarbonAid => "개발도상국 산림을 통한 온실가스 배출 감축 및 탄소 축적 증진 지원에 관한 법률"
+  | .wildfireRelief => "경북ㆍ경남ㆍ울산 초대형산불 피해구제 및 지원 등을 위한 특별법"
+  | .highPressureGas => "고압가스 안전관리법"
+  | .publicWasteFacilities => "공공폐자원관리시설의 설치ㆍ운영 및 주민지원 등에 관한 특별법"
+  | .mineRemediation => "광산피해의 방지 및 복구에 관한 법률"
+  | .parkService => "국립공원공단법"
+  | .ecologyInstitute => "국립생태원의 설립 및 운영에 관한 법률"
+  | .geumRiver => "금강수계 물관리 및 주민지원 등에 관한 법률"
+  | .steepSlopes => "급경사지 재해예방에 관한 법률"
+  | .meteorology => "기상법"
+  | .climateObservation => "기후ㆍ기후변화 감시 및 예측 등에 관한 법률"
+  | .nakdongRiver => "낙동강수계 물관리 및 주민지원 등에 관한 법률"
+  | .climateFund => "녹색기후기금의 운영지원에 관한 법률"
+  | .greenClusters => "녹색융합클러스터의 조성 및 육성에 관한 법률"
+  | .damConservation => "댐 주변지역 친환경 보전 및 활용에 관한 특별법"
+  | .dams => "댐건설ㆍ관리 및 주변지역지원 등에 관한 법률"
+  | .islandEcosystems => "독도 등 도서지역의 생태계 보전에 관한 특별법"
+  | .waterIndustry => "물관리기술 발전 및 물산업 진흥에 관한 법률"
+  | .waterCycle => "물순환 촉진 및 지원에 관한 법률"
+  | .shootingSafety => "사격 및 사격장 안전관리에 관한 법률"
+  | .biologicalInstitutes => "생물자원관의 설립 및 운영에 관한 법률"
+  | .naturalRadiation => "생활주변방사선 안전관리법"
+  | .biocides => "생활화학제품 및 살생물제의 안전관리에 관한 법률"
+  | .asbestosSafety => "석면안전관리법"
+  | .fireIndustry => "소방산업의 진흥에 관한 법률"
+  | .landfillCorporation => "수도권매립지관리공사의 설립 및 운영 등에 관한 법률"
+  | .waterResources => "수자원의 조사ㆍ계획 및 관리에 관한 법률"
+  | .liquefiedGas => "액화석유가스의 안전관리 및 사업법"
+  | .wildlife => "야생생물 보호 및 관리에 관한 법률"
+  | .yeongsanRiver => "영산강ㆍ섬진강수계 물관리 및 주민지원 등에 관한 법률"
+  | .emissionsTrading => "온실가스 배출권의 할당 및 거래에 관한 법률"
+  | .hotSprings => "온천법"
+  | .nuclearProtection => "원자력시설 등의 방호 및 방사능 방재 대책법"
+  | .nuclearDisclosure => "원자력안전 정보공개 및 소통에 관한 법률"
+  | .biogas => "유기성 폐자원을 활용한 바이오가스의 생산 및 이용 촉진법"
+  | .modifiedOrganisms => "유전자변형생물체의 국가간 이동 등에 관한 법률"
+  | .geneticResources => "유전자원의 접근ㆍ이용 및 이익 공유에 관한 법률"
+  | .carbonCapture => "이산화탄소 포집ㆍ수송ㆍ저장 및 활용에 관한 법률"
+  | .recycling => "자원의 절약과 재활용촉진에 관한 법률"
+  | .disasterResources => "재난관리자원의 관리 등에 관한 법률"
+  | .disasterCommunications => "재난안전통신망법"
+  | .businessContinuity => "재해경감을 위한 기업의 자율활동 지원에 관한 법률"
+  | .disasterZones => "재해위험 개선사업 및 이주대책에 관한 특별법"
+  | .reservoirSafety => "저수지ㆍ댐의 안전관리 및 재해예방에 관한 법률"
+  | .electronicRecycling => "전기ㆍ전자제품 및 자동차의 자원순환에 관한 법률"
+  | .wasteHostRegion => "중ㆍ저준위 방사성폐기물 처분시설의 유치지역지원에 관한 특별법"
+  | .seismicMonitoring => "지진ㆍ지진해일ㆍ화산의 관측 및 경보에 관한 법률"
+  | .highRise => "초고층 및 지하연계 복합건축물 재난관리에 관한 특별법"
+  | .carbonSinks => "탄소흡수원 유지 및 증진에 관한 법률"
+  | .soil => "토양환경보전법"
+  | .wasteShipments => "폐기물의 국가 간 이동 및 그 처리에 관한 법률"
+  | .wasteFacilities => "폐기물처리시설 설치촉진 및 주변지역지원 등에 관한 법률"
+  | .pohang => "포항지진의 진상조사 및 피해구제 등을 위한 특별법"
+  | .hanRiver => "한강수계 상수원수질개선 및 주민지원 등에 관한 법률"
+  | .waterCorporation => "한국수자원공사법"
+  | .nuclearInstitute => "한국원자력안전기술원법"
+  | .environmentalTechnologyAgency => "한국환경산업기술원법"
+  | .weaponsControl => "화학무기ㆍ생물무기의 금지와 특정화학물질ㆍ생물작용제 등의 제조ㆍ수출입 규제 등에 관한 법률"
+  | .environmentCosts => "환경개선비용 부담법"
+  | .environmentalEducation => "환경교육의 활성화 및 지원에 관한 법률"
+  | .environmentalIndustry => "환경기술 및 환경산업 지원법"
+  | .environmentalCrimes => "환경범죄 등의 단속 및 가중처벌에 관한 법률"
+  | .environmentalTesting => "환경분야 시험ㆍ검사 등에 관한 법률"
+  | .pollutionFacilities => "환경오염시설의 통합관리에 관한 법률"
+  | .greenIndustry => "환경친화적 산업구조로의 전환촉진에 관한 법률"
+  | .greenbelts => "개발제한구역의 지정 및 관리에 관한 특별조치법"
+  | .aggregates => "골재채취법"
+  | .spatialSurvey => "공간정보의 구축 및 관리 등에 관한 법률"
+  | .publicHousing => "공공주택 특별법"
+  | .landBank => "공공토지의 비축에 관한 법률"
+  | .abandonedBuildings => "공사중단 장기방치 건축물의 정비 등에 관한 특별조치법"
+  | .publicRegistration => "국ㆍ공유 부동산의 등기 촉탁에 관한 법률"
+  | .mobilizedLand => "국가보위에 관한 특별조치법 제5조제4항에 의한 동원대상지역 내의 토지의 수용ㆍ사용에 관한 특별조치령에 의하여 수용ㆍ사용된 토지의 정리에 관한 특별조치법"
+  | .escheat => "국가에 귀속하는 상속재산 이전에 관한 법률"
+  | .landPlanning => "국토의 계획 및 이용에 관한 법률"
+  | .vestedProperty => "귀속재산처리법"
+  | .mechanicalSystems => "기계설비법"
+  | .plannedCityRenewal => "노후계획도시 정비 및 지원에 관한 특별법"
+  | .urbanIndustry => "도시 공업지역의 관리 및 활성화에 관한 특별법"
+  | .urbanRegeneration => "도시재생 활성화 및 지원에 관한 특별법"
+  | .urbanComplexes => "도심 복합개발 지원에 관한 법률"
+  | .vacantHomes => "빈집 및 소규모주택 정비에 관한 특례법"
+  | .recoveredLand => "수복지역내소유자미복구토지의복구등록과보존등기등에관한특별조치법"
+  | .smartCities => "스마트도시 조성 및 산업진흥 등에 관한 법률"
+  | .yongsanPark => "용산공원 조성 특별법"
+  | .reliefAssets => "원호재산특별처리법"
+  | .landscaping => "조경진흥법"
+  | .livestockRegistration => "축사의 부동산등기에 관한 특례법"
+  | .waterfronts => "친수구역 활용에 관한 특별법"
+  | .collaborationAssets => "친일반민족행위자 재산의 국가귀속 등에 관한 특별법"
+  | .landRegulation => "토지이용규제 기본법"
+  | .certainBuildings => "특정건축물 정리에 관한 특별조치법"
+  | .hanok => "한옥 등 건축자산의 진흥에 관한 법률"
+  | .overseasConstruction => "해외건설 촉진법"
+  | .exciseTax => "개별소비세법"
+  | .publicFundManagement => "공공자금관리기금법"
+  | .publicLoans => "공공차관의 도입 및 관리에 관한 법률"
+  | .customs => "관세법"
+  | .educationTax => "교육세법"
+  | .transportTax => "교통ㆍ에너지ㆍ환경세법"
+  | .transportAccount => "교통시설특별회계법"
+  | .treasury => "국고금 관리법"
+  | .statePropertyExceptions => "국유재산특례제한법"
+  | .internationalTax => "국제조세조정에 관한 법률"
+  | .ruralAccount => "농어촌구조개선 특별회계법"
+  | .ruralTax => "농어촌특별세법"
+  | .registryAccount => "등기특별회계법"
+  | .futureFund => "미래대응기금 설치 및 운용에 관한 법률"
+  | .corporateTax => "법인세법"
+  | .lottery => "복권 및 복권기금법"
+  | .fireAccount => "소방재정지원 및 시ㆍ도 소방특별회계 설치법"
+  | .energyAccount => "에너지 및 자원사업 특별회계법"
+  | .budgetExceptions => "예산회계에관한특례법"
+  | .postalInsuranceAccount => "우체국보험특별회계법"
+  | .stampTax => "인지세법"
+  | .importSurcharge => "임시수입부가세법"
+  | .tradeTariffs => "자유무역협정의 이행을 위한 관세법의 특례에 관한 법률"
+  | .governmentDeposits => "정부보관금에 관한 법률"
+  | .taxOffenseProcedure => "조세범 처벌절차법"
+  | .taxIncentives => "조세특례제한법"
+  | .realEstateTax => "종합부동산세법"
+  | .liquorLicenses => "주류 면허 등에 관한 법률"
+  | .taipeiTax => "주타이베이 대한민국 대표부와 주한국 타이베이 대표부 간의 소득에 관한 조세의 이중과세 방지와 탈세 예방을 위한 약정의 이행에 관한 법률"
+  | .securitiesTaxPayment => "증권에 의한 세입납부에 관한 법률"
+  | .localTaxAct => "지방세법"
+  | .localTaxIncentives => "지방세특례제한법"
+  | .localFunds => "지방자치단체 기금관리기본법"
+  | .localAdministrativeCharges => "지방행정제재ㆍ부과금의 징수 등에 관한 법률"
+  | .fiscalInformation => "한국재정정보원법"
+  | .localFinanceMutual => "한국지방재정공제회법"
+  | .kaesong => "개성공업지구 지원에 관한 법률"
+  | .publicElections => "공직선거법"
+  | .intelligenceStaff => "국가정보원직원법"
+  | .referendum => "국민투표법"
+  | .interKoreanFund => "남북협력기금법"
+  | .nationalFlag => "대한민국국기법"
+  | .retiredPolice => "대한민국재향경찰회법"
+  | .retiredCorrections => "대한민국재향교정동우회법"
+  | .retiredFirefighters => "대한민국재향소방동우회법"
+  | .formerLawmakers => "대한민국헌정회 육성법"
+  | .peaceCouncil => "민주평화통일자문회의법"
+  | .rightLiving => "바르게살기운동조직 육성법"
+  | .specialPostOffices => "별정우체국법"
+  | .saemaul => "새마을운동조직 육성법"
+  | .electionBodies => "세계선거기관협의회 지원에 관한 법률"
+  | .calendarEra => "연호에 관한 법률"
+  | .diplomats => "외무공무원법"
+  | .postalManagement => "우정사업 운영에 관한 특례법"
+  | .postalAgencies => "우체국창구업무의 위탁에 관한 법률"
+  | .nuclearCommission => "원자력안전위원회의 설치 및 운영에 관한 법률"
+  | .auxiliaryPolice => "의무경찰대 설치 및 운영에 관한 법률"
+  | .auxiliaryFirefighters => "의무소방대설치법"
+  | .volunteerFirefighters => "의용소방대 설치 및 운영에 관한 법률"
+  | .northernProvinces => "이북5도 등에 관한 특별조치법"
+  | .missionRevenue => "재외공관 수입금 등 직접사용에 관한 법률"
+  | .missionProperty => "재외공관용 재산의 취득ㆍ관리 등에 관한 특례법"
+  | .localInvestedBodies => "지방자치단체 출자ㆍ출연 기관의 운영에 관한 법률"
+  | .localStaffQuota => "지방자치단체에 두는 국가공무원의 정원에 관한 법률"
+  | .localOfficers => "지방행정동우회법"
+  | .standardTime => "표준시에 관한 법률"
+  | .africaFoundation => "한ㆍ아프리카재단법"
+  | .koreaFoundation => "한국국제교류재단법"
+  | .koica => "한국국제협력단법"
+  | .freedomFederation => "한국자유총연맹 육성에 관한 법률"
+  | .localAdministrationInstitute => "한국지방행정연구원 육성법"
+  | .overseasRelief => "해외긴급구호에 관한 법률"
+  | .railCrossings => "건널목 개량촉진법"
+  | .constructionMachinery => "건설기계관리법"
+  | .publicWaters => "공유수면 관리 및 매립에 관한 법률"
+  | .airportFacilities => "공항시설법"
+  | .railAuthority => "국가철도공단법"
+  | .integratedTransport => "국가통합교통체계효율화법"
+  | .marineBioresources => "국립해양생물자원관의 설립 및 운영에 관한 법률"
+  | .internationalShips => "국제선박등록법"
+  | .aviationCarbon => "국제항공 탄소 배출량 관리에 관한 법률"
+  | .piracy => "국제항해선박 등에 대한 해적행위 피해예방에 관한 법률"
+  | .maritimeSecurity => "국제항해선박 및 항만시설의 보안에 관한 법률"
+  | .transportResearch => "국토교통과학기술 육성법"
+  | .tramways => "궤도운송법"
+  | .daeguAirport => "대구경북통합신공항 건설을 위한 특별법"
+  | .metroTransport => "대도시권 광역교통 관리에 관한 특별법"
+  | .pilotage => "도선법"
+  | .urbanAirMobility => "도심항공교통 활용 촉진 및 지원에 관한 법률"
+  | .marinas => "마리나항만의 조성 및 관리 등에 관한 법률"
+  | .mobility => "모빌리티 혁신 및 활성화 지원에 관한 법률"
+  | .logistics => "물류정책기본법"
+  | .foreignFishing => "배타적 경제수역에서의 외국인어업 등에 대한 주권적 권리의 행사에 관한 법률"
+  | .arcticRoute => "북극항로 활용 촉진 및 연관산업 육성에 관한 특별법"
+  | .emergencyShipping => "비상사태등에 대비하기 위한 해운 및 항만 기능 유지에 관한 법률"
+  | .privateRoads => "사도법"
+  | .shipManagement => "선박관리산업발전법"
+  | .shipRegistration => "선박등기법"
+  | .ships => "선박법"
+  | .shipownerLimitation => "선박소유자 등의 책임제한절차에 관한 법률"
+  | .portEntry => "선박의 입항 및 출항 등에 관한 법률"
+  | .shipInvestment => "선박투자회사법"
+  | .ballastWater => "선박평형수(船舶平衡水) 관리법"
+  | .leisureCraft => "수상레저기구의 등록 및 검사에 관한 법률"
+  | .underwaterRecreation => "수중레저활동의 안전 및 활성화 등에 관한 법률"
+  | .fishingVessels => "어선법"
+  | .coastline => "연안관리법"
+  | .excursionBoats => "유선 및 도선 사업법"
+  | .incheonAirport => "인천국제공항공사법"
+  | .autonomousShips => "자율운항선박 개발 및 상용화 촉진에 관한 법률"
+  | .smartNavigation => "지능형 해상교통정보서비스의 제공 및 이용 활성화에 관한 법률"
+  | .railLogistics => "철도물류산업의 육성 및 지원에 관한 법률"
+  | .undergroundRail => "철도지하화 및 철도부지 통합개발에 관한 특별법"
+  | .cruise => "크루즈산업의 육성 및 지원에 관한 법률"
+  | .airportsCorporation => "한국공항공사법"
+  | .transportAuthority => "한국교통안전공단법"
+  | .expresswayCorporation => "한국도로공사법"
+  | .roadAuthority => "한국도로교통공단법"
+  | .railCorporation => "한국철도공사법"
+  | .oceanInstitute => "한국해양과학기술원법"
+  | .maritimeAuthority => "한국해양교통안전공단법"
+  | .maritimeTraining => "한국해양수산연수원법"
+  | .oceanBusiness => "한국해양진흥공사법"
+  | .shippingAssociation => "한국해운조합법"
+  | .aviationBusiness => "항공사업법"
+  | .aviationInstitute => "항공안전기술원법"
+  | .aviationSafety => "항공안전법"
+  | .navigationAids => "항로표지법"
+  | .portAuthorities => "항만공사법"
+  | .portTechnology => "항만기술산업의 육성 및 지원에 관한 법률"
+  | .ports => "항만법"
+  | .portSafety => "항만안전특별법"
+  | .portTransport => "항만운송사업법"
+  | .portLabor => "항만인력공급체제의 개편을 위한 지원특별법"
+  | .portAir => "항만지역등 대기질 개선에 관한 특별법"
+  | .maritimeTraffic => "해상교통안전법"
+  | .offshoreWind => "해상풍력 보급 촉진 및 산업 육성에 관한 특별법"
+  | .beaches => "해수욕장의 이용 및 관리에 관한 법률"
+  | .coastGuardEquipment => "해양경찰장비 도입 및 관리에 관한 법률"
+  | .marineSpace => "해양공간계획 및 관리에 관한 법률"
+  | .marineResearch => "해양과학조사법"
+  | .oceanEducation => "해양교육 및 해양문화의 활성화에 관한 법률"
+  | .marineTourism => "해양레저관광진흥법"
+  | .marineAccidents => "해양사고의 조사 및 심판에 관한 법률"
+  | .marineClusters => "해양산업클러스터의 지정 및 육성 등에 관한 특별법"
+  | .marineEcosystems => "해양생태계의 보전 및 관리에 관한 법률"
+  | .marineTechnology => "해양수산과학기술 육성법"
+  | .marineLifeResources => "해양수산생명자원의 확보ㆍ관리 및 이용 등에 관한 법률"
+  | .deepWater => "해양심층수의 개발 및 관리에 관한 법률"
+  | .marineImpact => "해양이용영향평가법"
+  | .marineRescue => "해양재난구조대의 설치 및 운영에 관한 법률"
+  | .hydrography => "해양조사와 해양정보 활용에 관한 법률"
+  | .marineHealing => "해양치유자원의 관리 및 활용에 관한 법률"
+  | .marineConservation => "해양환경 보전 및 활용에 관한 법률"
+  | .marineEnvironment => "해양환경관리법"
+  | .shipping => "해운법"
+  | .seabedMining => "해저광물자원 개발법"
+  | .hebeiSpirit => "허베이 스피리트호 유류오염사고 피해주민의 지원 및 해양환경의 복원 등에 관한 특별법"
+  | .trucking => "화물자동차 운수사업법"
+  | .greenShips => "환경친화적 선박의 개발 및 보급 촉진에 관한 법률"
+  | .greenCars => "환경친화적 자동차의 개발 및 보급 촉진에 관한 법률"
+  | .prisonGuardCompensation => "경비교도대 폐지에 따른 보상 등에 관한 법률"
+  | .insuranceNotification => "고용보험ㆍ산업재해보상보험의 보험관계 성립신고 등의 촉진을 위한 특별조치법"
+  | .officialCompensation => "공무원 재해보상법"
+  | .officialPension => "공무원연금법"
+  | .cooperationPersonnel => "국제협력요원 제도 폐지에 따른 순직 심사 등에 관한 법률"
+  | .laborDay => "노동절 제정에 관한 법률"
+  | .retirementPlanning => "노후준비 지원법"
+  | .privateSchoolPension => "사립학교교직원 연금법"
+  | .socialBenefits => "사회보장급여의 이용ㆍ제공 및 수급권자 발굴에 관한 법률"
+  | .assistiveDevices => "장애인ㆍ노인 등을 위한 보조기기 지원 및 활용촉진에 관한 법률"
+  | .accessibility => "장애인ㆍ노인ㆍ임산부 등의 편의증진 보장에 관한 법률"
+  | .disabilityPurchasing => "중증장애인생산품 우선구매 특별법"
+  | .germanWorkers => "파독 광부ㆍ간호사ㆍ간호조무사에 대한 지원 및 기념사업에 관한 법률"
+  | .safetyAgency => "한국산업안전보건공단법"
+  | .privatization => "공기업의 경영구조개선 및 민영화에 관한 법률"
+  | .scienceInstitutes => "과학기술분야 정부출연연구기관 등의 설립ㆍ운영 및 육성에 관한 법률"
+  | .distinguishedScientists => "과학기술유공자 예우 및 지원에 관한 법률"
+  | .mining => "광업법"
+  | .powerGrid => "국가기간 전력망 확충 특별법"
+  | .researchInnovation => "국가연구개발혁신법"
+  | .resourceSecurity => "국가자원안보 특별법"
+  | .scienceBelt => "국제과학비즈니스벨트 조성 및 지원에 관한 특별법"
+  | .conventions => "국제회의산업 육성에 관한 법률"
+  | .polarActivities => "극지활동 진흥법"
+  | .businessRevitalization => "기업 활력 제고를 위한 특별법"
+  | .businessDeregulation => "기업활동 규제완화에 관한 특별조치법"
+  | .nanotechnology => "나노기술개발 촉진법"
+  | .businessCooperation => "대ㆍ중소기업 상생협력 촉진에 관한 법률"
+  | .coalCorporation => "대한석탄공사법"
+  | .accelerators => "대형가속기 구축 및 지원에 관한 법률"
+  | .urbanGas => "도시가스사업법"
+  | .autoComponents => "미래자동차 부품산업의 전환촉진 및 생태계 육성에 관한 특별법"
+  | .semiconductors => "반도체산업 경쟁력 강화 및 지원에 관한 특별법"
+  | .plantNeighbors => "발전소주변지역 지원에 관한 법률"
+  | .radiationUse => "방사선 및 방사성동위원소 이용진흥법"
+  | .broadcastAds => "방송광고판매대행 등에 관한 법률"
+  | .nondestructiveTesting => "비파괴검사기술의 진흥 및 관리에 관한 법률"
+  | .technologyParks => "산업기술단지 지원에 관한 특례법"
+  | .researchAssociations => "산업기술연구조합 육성법"
+  | .industrialConvergence => "산업융합 촉진법"
+  | .industrialPropertyData => "산업재산 정보의 관리 및 활용 촉진에 관한 법률"
+  | .industrialClusters => "산업집적활성화 및 공장설립에 관한 법률"
+  | .chambers => "상공회의소법"
+  | .biotechnology => "생명공학육성법"
+  | .researchBioresources => "생명연구자원의 확보ㆍ관리 및 활용에 관한 법률"
+  | .petroleum => "석유 및 석유대체연료 사업법"
+  | .petrochemicals => "석유화학산업의 경쟁력 강화 및 지원에 관한 특별법"
+  | .stoneIndustry => "석재산업 진흥에 관한 법률"
+  | .coalIndustry => "석탄산업법"
+  | .worldTrade => "세계무역기구협정의 이행에 관한 특별법"
+  | .industrialMaterials => "소재ㆍ부품ㆍ장비산업 경쟁력 강화 및 공급망 안정화를 위한 특별조치법"
+  | .modularReactors => "소형모듈원자로 개발 촉진 및 지원에 관한 특별법"
+  | .transmissionNeighbors => "송ㆍ변전설비 주변지역의 보상 및 지원에 관한 법률"
+  | .hydrogen => "수소경제 육성 및 수소 안전관리에 관한 법률"
+  | .elevatorIndustry => "승강기산업 진흥법"
+  | .quantum => "양자과학기술 및 양자산업 육성에 관한 법률"
+  | .energyClusters => "에너지산업융복합단지의 지정 및 육성에 관한 특별법"
+  | .energyEfficiency => "에너지이용 합리화법"
+  | .engineeringIndustry => "엔지니어링산업 진흥법"
+  | .womenScientists => "여성과학기술인 육성 및 지원에 관한 법률"
+  | .researchZones => "연구개발특구의 육성에 관한 특별법"
+  | .outdoorAds => "옥외광고물 등의 관리와 옥외광고산업 진흥에 관한 법률"
+  | .spaceDevelopment => "우주개발 진흥법"
+  | .nuclearPromotion => "원자력 진흥법"
+  | .nuclearOperators => "원전비리 방지를 위한 원자력발전사업자등의 관리ㆍ감독에 관한 법률"
+  | .retail => "유통산업발전법"
+  | .freeTradeZones => "자유무역지역의 지정 및 운영에 관한 법률"
+  | .renewableEnergy => "재생에너지 개발ㆍ이용ㆍ보급 촉진법"
+  | .conformity => "적합성평가 관리 등에 관한 법률"
+  | .electricalMutual => "전기공사공제조합법"
+  | .electricalWork => "전기공사업법"
+  | .powerTechnology => "전력기술관리법"
+  | .powerDevelopment => "전원개발촉진법"
+  | .traditionalMarkets => "전통시장 및 상점가 육성을 위한 특별법"
+  | .smeConversion => "중소기업 사업전환 촉진에 관한 특별법"
+  | .smePurchasing => "중소기업제품 구매촉진 및 판로지원에 관한 법률"
+  | .smeCooperatives => "중소기업협동조합법"
+  | .smartGrid => "지능형전력망의 구축 및 이용촉진에 관한 법률"
+  | .regionalSmes => "지역중소기업 육성 및 혁신촉진 등에 관한 법률"
+  | .districtEnergy => "집단에너지사업법"
+  | .astronomy => "천문법"
+  | .steel => "철강산업 경쟁력 강화 및 탄소중립 전환을 위한 특별법"
+  | .advancedTalent => "첨단산업 인재혁신 특별법"
+  | .carbonMaterials => "탄소소재 융복합기술 개발 및 기반 조성 지원에 관한 법률"
+  | .tradeTreaties => "통상조약의 체결절차 및 이행에 관한 법률"
+  | .tradeResponse => "통상환경변화 대응 및 지원 등에 관한 법률"
+  | .researchInstitutions => "특정연구기관 육성법"
+  | .gasCorporation => "한국가스공사법"
+  | .miningAgency => "한국광해광업공단법"
+  | .oilCorporation => "한국석유공사법"
+  | .researchFoundation => "한국연구재단법"
+  | .powerCorporation => "한국전력공사법"
+  | .syntheticBiology => "합성생물학 육성법"
+  | .aerospaceIndustry => "항공우주산업개발 촉진법"
+  | .overseasResources => "해외자원개발 사업법"
+  | .returningCompanies => "해외진출기업의 국내복귀 지원에 관한 법률"
+  | .fusion => "핵융합에너지 개발진흥법"
+  | .jointResearch => "협동연구개발촉진법"
+  | .publicFunds => "공적자금관리 특별법"
+  | .capitalFlight => "국내재산 도피 방지법"
+  | .financialHubs => "금융중심지의 조성과 발전에 관한 법률"
+  | .restructuringFunds => "기업구조조정투자회사법"
+  | .strategicInvestment => "대한민국과 미합중국 간 전략적투자의 운영 및 관리를 위한 특별법"
+  | .privateInfrastructure => "사회기반시설에 대한 민간투자법"
+  | .postalGiro => "우편대체법"
+  | .postalMoneyOrders => "우편환법"
+  | .nuclearIndemnity => "원자력손해배상 보상계약에 관한 법률"
+  | .capitalMarkets => "자본시장과 금융투자업에 관한 법률"
+  | .assetRevaluation => "자산재평가법"
+  | .electronicNotes => "전자어음의 발행 및 유통에 관한 법률"
+  | .electronicSecurities => "주식ㆍ사채 등의 전자등록에 관한 법률"
+  | .mint => "한국조폐공사법"
+  | .nationalMedicalCenter => "국립중앙의료원의 설립 및 운영에 관한 법률"
+  | .ruralMedicine => "농어촌 등 보건의료를 위한 특별조치법"
+  | .pathogenResources => "병원체자원의 수집ㆍ관리 및 활용 촉진에 관한 법률"
+  | .seoulUniversityHospital => "서울대학교병원 설치법"
+  | .importedFood => "수입식품안전관리 특별법"
+  | .foodTesting => "식품ㆍ의약품분야 시험ㆍ검사 등에 관한 법률"
+  | .cardiovascular => "심뇌혈관질환의 예방 및 관리에 관한 법률"
+  | .hygieneProducts => "위생용품 관리법"
+  | .foreignPatients => "의료 해외진출 및 외국인환자 유치 지원에 관한 법률"
+  | .suicidePrevention => "자살예방 및 생명존중문화 조성을 위한 법률"
+  | .disabilityHealth => "장애인 건강권 및 의료접근성 보장에 관한 법률"
+  | .medicalResidents => "전공의의 수련환경 개선 및 지위 향상을 위한 법률"
+  | .covidVaccination => "코로나바이러스감염증-19 예방접종 피해보상 등에 관한 특별법"
+  | .foodCertification => "한국식품안전관리인증원의 설립 및 운영에 관한 법률"
+  | .atomicBombSurvivors => "한국인 원자폭탄 피해자 지원을 위한 특별법"
+  | .hansenVictims => "한센인피해사건의 진상규명 및 피해자 지원 등에 관한 법률"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where
@@ -1685,7 +2778,8 @@ structure Number where
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Number.label (n : Number) : String :=
-  if n.sub == 0 then s!"제{n.main}조" else s!"제{n.main}조의{n.sub}"
+  if n == ⟨0, 0⟩ then "본문"  -- 조 번호가 없는 단일 본문을 가리키는 내부 식별자
+  else if n.sub == 0 then s!"제{n.main}조" else s!"제{n.main}조의{n.sub}"
 
 def Number.lt (a b : Number) : Bool :=
   a.main < b.main || (a.main == b.main && a.sub < b.sub)

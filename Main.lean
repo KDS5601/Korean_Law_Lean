@@ -7,6 +7,7 @@ private def usage : String :=
   "예시    lake exe law 헌법 49\n" ++
   "        lake exe law 형사소송법 제275조의2\n" ++
   "        lake exe law 검색 무죄\n" ++
+  "        lake exe law 적용 상법 64\n" ++
   "        lake exe law 오류"
 
 private def failWith (message : String) : IO UInt32 := do
@@ -34,6 +35,20 @@ def main (args : List String) : IO UInt32 := do
     for code in Code.all do IO.println (summary (edition code))
     IO.println s!"\n{usage}"
   | ["검색", query] => return ← search query
+  | ["적용", name, key] =>
+    let some code := Code.ofString? name | return ← failWith s!"등록되지 않은 법령입니다. {name}"
+    let some n := Number.parse? key | return ← failWith "조 번호를 확인하세요."
+    let some a := (edition code).find? n.main n.sub | return ← failWith "조문을 찾을 수 없습니다."
+    IO.println s!"{code.title} {a.heading} ({code.instrument.label})"
+    let here := fun (r : Consistency.Ref) => r.code == code && r.number == n
+    let effects := Review.reviewed.filter fun x => here x.basis
+    if effects.isEmpty then IO.println "약정과 다른 규정의 효력은 미분류입니다."
+    for x in effects do IO.println s!"{x.basis.label} · {x.force.label} · {x.scope}"
+    for p in Consistency.checkAll.priorities do
+      if here p.source || p.target.any here then
+        let other := (p.target.map fun t => " → " ++ t.label).getD ""
+        IO.println s!"[{p.kind.label}] {p.source.label}{other} {p.basis}"
+    IO.println "특례의 요건과 단서를 확인하세요. 연결 누락이 있을 수 있습니다."
   | ["오류"] =>
     let report := Consistency.checkAll
     IO.println report.summary

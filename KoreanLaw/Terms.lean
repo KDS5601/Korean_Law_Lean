@@ -70,6 +70,9 @@ private structure Entry where
 structure Index where
   private entries : Std.HashMap Char (List Entry) := {}
 
+private def circled (c : Char) : Bool :=
+  ('①' ≤ c && c ≤ '⑳') || ('㉑' ≤ c && c ≤ '㉟') || ('㊱' ≤ c && c ≤ '㊿')
+
 private def hangul (c : Char) : Bool := '가' ≤ c && c ≤ '힣'
 private def wordChar (c : Char) : Bool := hangul c || c.isAlphanum
 
@@ -79,7 +82,7 @@ private def chapter? (a : Article) : Option String := do
   return String.intercalate " / " (levels.take (i + 1))
 
 private def scope? (a : Article) : String → Option Scope
-  | "" | "이 법에서" | "본법에서" => some .law
+  | "" | "이 법에서" | "이 영에서" | "이 규칙에서" | "본법에서" => some .law
   | "이 장에서" => (chapter? a).map .chapter
   | "이 조에서" => some .article
   | "이 항에서" => some .paragraph
@@ -99,7 +102,7 @@ private def definition? (a : Article) (s : String) (defaultScope : Option Scope)
     guard (name.toList.all hangul)
     return ([(name.dropSuffix "이").toString], .law)
   let before :: name :: rest :: more := s.splitOn "\"" | none
-  let intro := (before.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳') ||
+  let intro := (before.dropWhile fun c => c.isWhitespace || circled c ||
     c.isDigit || c == '의' || c == '.').trimAscii.toString
   let scope ← if intro.isEmpty then defaultScope else scope? a intro
   let (words, tail) ← if name.endsWith "(이하 " then do
@@ -117,6 +120,22 @@ private def definition? (a : Article) (s : String) (defaultScope : Option Scope)
 
 private def bodies := ["협회", "공제회", "공단", "공사", "재단", "기념사업회", "진흥원", "연구원", "교육원"]
 
+/-- '시ㆍ도'나 '시ㆍ군ㆍ구'를 기관명 중간에서 끊지 않는다. -/
+private def committeeStem (s : String) : String :=
+  let word := (s.takeEndWhile hangul).toString
+  let pre := s.dropSuffix word
+  let region := ["시ㆍ군ㆍ", "시ㆍ", "시·군·", "시·"].find? fun r =>
+    pre.endsWith r && word.startsWith (if r.length == 2 then "도" else "구")
+  region.getD "" ++ word
+
+/-- 두 위원회를 함께 부르는 약칭을 마지막 위원회에만 귀속시키지 않는다. -/
+private def jointName? (before : String) : Option String := do
+  let [left, right] := before.splitOn "위원회와 " | none
+  guard (right.endsWith "위원회" && right.toList.all hangul)
+  let first := committeeStem left
+  guard (!first.isEmpty)
+  return first ++ "위원회와 " ++ right
+
 private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultScope : Option Scope)
     (declared : Array Registered) :
     Index := Id.run do
@@ -131,7 +150,7 @@ private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultSco
   else
     -- 한자 병기와 공동 정의는 등록된 이름을 쓴다. 특정 항을 가리키는 등
     -- 해석하지 못한 한정 문구를 법령 전체에 확대하지 않는다.
-    let first := text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳') ||
+    let first := text.dropWhile fun c => c.isWhitespace || circled c ||
       c.isDigit || c == '의' || c == '.'
     let scope := (parsed.map Prod.snd) <|>
       (if first.startsWith "본장에서 " then (chapter? a).map Scope.chapter
@@ -147,11 +166,11 @@ private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultSco
     let some scope := scope? a region.trimAscii.toString | continue
     unless close.startsWith "이라 한다)" || close.startsWith "라 한다)" do continue
     -- 한 항에 정식 명칭과 약칭으로 쓴 설치 근거가 함께 있을 수 있다.
-    let full := declared.foldl (init := (before.takeEndWhile hangul).toString) fun name d =>
+    let full := declared.foldl (init := committeeStem before) fun name d =>
       if d.installation.isSome && d.name.length > name.length && before.endsWith d.name
       then d.name else name
     let committeeName := if alias.endsWith "위원회" && full.endsWith "위원회" &&
-        full != "위원회" then some full else none
+        full != "위원회" then some ((jointName? before).getD full) else none
     let organizationName := if bodies.contains alias && full.endsWith alias && full != alias &&
         (declared.any (fun d => d.installation.isSome && d.name == full) ||
           close.contains "법인으로 한다.") then some full else none
@@ -181,7 +200,7 @@ def index (e : Edition) : Index := Id.run do
       | .subitem s => letter := s ++ "목"
       | .detail _ => pure ()
       if l.text.contains "사용하는 용어" then
-        let intro := (l.text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳')).toString
+        let intro := (l.text.dropWhile fun c => c.isWhitespace || circled c).toString
         defaultScope := scope? a ((intro.splitOn "사용하는 용어").headD "").trimAscii.toString
       unless defaultScope.isSome || l.text.contains "“" || l.text.contains "\"" ||
           l.text.startsWith "본법에서 " || l.text.startsWith "본장에서 " do continue
@@ -253,9 +272,9 @@ def Index.references (ix : Index) (a : Article) (paragraph line : Nat) (text : S
 
 private def namedCommittee? (text : String) : Option String := do
   let before :: _ :: _ := text.splitOn "위원회" | none
-  let stem := before.takeEndWhile hangul
+  let stem := committeeStem before
   guard !stem.isEmpty
-  return stem.toString ++ "위원회"
+  return stem ++ "위원회"
 
 private def Index.committee (ix : Index) (a : Article) (p : Provision) (name : String) : Committee :=
   if let some t := ix.resolve? a p.paragraph p.line name.toSlice then
@@ -269,7 +288,9 @@ def Index.beginArticle (ix : Index) (e : Edition) (a : Article) : Option Committ
   if a.heading.contains "위원회" || a.path.contains "위원회" then
     if let some t := ix.resolve? a 0 0 "위원회".toSlice then
       if let some full := t.committeeName then
-        if name.isNone || name == some full then return ⟨full, t.source⟩
+        if name.isNone || name == some full ||
+            (a.path.contains full && name.any (fun n => full.endsWith (" " ++ n))) then
+          return ⟨full, t.source⟩
   let some full := name | none
   return ix.committee a ⟨e.code, e.seq, a.number, 0, none, 0, a.heading, ""⟩ full
 
@@ -278,7 +299,14 @@ def Index.advance (ix : Index) (a : Article) (p : Provision) (prior : Option Com
     Option Committee := Id.run do
   let text := p.text
   let some name := namedCommittee? text | return prior
-  let start := text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳')
+  let start := text.dropWhile fun c => c.isWhitespace || circled c
+  if let [before, rest] := text.splitOn "(이하 " then
+    if let some both := jointName? before then
+      if rest.contains "라 한다)는 각각 위원장" then return some ⟨both, p⟩
+  -- 각각의 임명 주체를 따로 정해도 공통 구성 규정의 적용 대상은 유지한다.
+  if let some group := prior then
+    if group.name.contains "위원회와 " && (group.name.splitOn "와 ").contains name &&
+        start.startsWith (name ++ "의 위원") then return prior
   if start.startsWith (name ++ "는") || start.startsWith (name ++ "의 위원") ||
       text.contains (name ++ "를 둔다") || text.contains (name ++ "를 설치") ||
       text.contains (name ++ "(이하 ") then
@@ -286,8 +314,11 @@ def Index.advance (ix : Index) (a : Article) (p : Provision) (prior : Option Com
   return prior
 
 private def memberRole (s : String) : Bool :=
-  !(s.takeWhile hangul).toString.contains "위원회" && (s.startsWith "위원" || s.startsWith "부위원장" ||
-    s.startsWith "위촉위원" || s.startsWith "상임위원" || s.startsWith "비상임위원")
+  -- 한정어는 직위를 식별할 때만 건너뛰고 비교 키에는 그대로 남긴다.
+  let role := ((s.dropPrefix "공무원이 아닌 ").dropPrefix "공무원인 ").toString
+  !(role.takeWhile hangul).toString.contains "위원회" && (role.startsWith "위원" ||
+    role.startsWith "부위원장" || role.startsWith "위촉위원" || role.startsWith "상임위원" ||
+    role.startsWith "비상임위원")
 
 /-- 명시한 위원회와 직위를 분리한다. 직위만 쓰면 소속은 문맥에서 찾는다. -/
 def member? (s : String) : Option (Option String × String) := do

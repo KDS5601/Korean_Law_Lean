@@ -248,3 +248,43 @@ body:has(dialog[open]){overflow:hidden}
  .checkFilters #selLaw{width:calc(100% - 62px)}
  .modes button{flex-wrap:wrap;justify-content:center}
 }
+
+/* 초안과 근거 조문을 같은 화면에 놓는다. */
+.topTools{flex-wrap:wrap}
+.topTools .applyLink{margin-left:0}
+.topics{flex-wrap:wrap;gap:0 22px}
+.guideGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:20px;align-items:start}
+.guideCard,.relations,.effect{border:1px solid var(--line);background:white;border-radius:12px;padding:20px 23px;overflow-wrap:anywhere}
+.guideCard+.guideCard{margin-top:16px}
+.guideCard h2,.guideCard label{display:block;font-size:17px;font-weight:650;line-height:1.65}
+.guideCard h3{margin:22px 0 0;font-size:15px}
+.guideCard p,.relations p{margin:10px 0 0;color:#455b56;line-height:1.75}
+.guideCard button,.picked a,.relations a,.relations summary,.effect strong{color:var(--green);font-weight:600}
+.guideCard textarea{display:block;width:100%;font:inherit;line-height:1.8;margin:13px 0 10px;padding:12px;border:1px solid #becfc6;border-radius:7px;resize:vertical}
+.guideCard textarea:focus-visible{outline:2px solid var(--green)}
+.memoInfo,.answered{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:#516660;font-size:13px}
+.memoInfo button,.answered b{flex:none;font-size:13px}
+.answered{width:100%;margin-top:15px;padding-bottom:12px;border-bottom:1px solid var(--line);text-align:left}
+.decision h2{font-size:20px;line-height:1.55}
+.guideCard .stepLabel{color:var(--green);font-weight:600;margin:18px 0 5px}
+.choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.choices button{border:1px solid #9bb9ac;border-radius:7px;justify-content:center;min-width:64px;padding:8px 14px}
+.choices button:hover,.choices button:focus-visible{background:var(--green);color:white}
+.explanation,.effect{background:#e9f1ec;padding:14px;border-radius:9px}
+.relations,.effect{margin:0 0 18px;font-size:14px}
+.relations summary{cursor:pointer}
+.relations ul{padding-left:17px}
+.relations li{margin-top:14px}
+.relations a{text-decoration:underline;text-underline-offset:3px}
+.picked{margin-top:15px}
+.picked .relations,.picked .effect{padding:10px;margin:12px 0}
+.picked .excerpt{max-height:38vh;overflow:auto;font:16px/1.75 var(--serif);margin-bottom:12px}
+#clearPicked{margin-top:10px;font-size:13px}
+#decisionBody:focus{outline:none}
+@media(max-width:960px){
+ .guideGrid{grid-template-columns:minmax(0,1fr);gap:15px}
+ .guideCard,.relations{padding:16px}
+ .topics{gap:0 15px}
+ .topics button{font-size:13px}
+ .topTools{gap:8px 15px}
+}

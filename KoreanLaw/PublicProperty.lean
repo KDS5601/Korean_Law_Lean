@@ -61,6 +61,11 @@ def «설치».«공유재산정책협의회» : Institution .publicProperty :=
 
 -- 법정 용어와 설치기관 선언 끝
 
+/-- 제6조제2항. 공유재산 중 행정재산에는 민법 제245조의 점유취득시효를 적용하지 않는다.
+그 밖의 재산은 민법상 요건과 다른 제한을 별도로 확인한다. -/
+abbrev acquisitivePrescription (administrativeProperty civilRequirements otherBar : Prop) : Prop :=
+  ¬administrativeProperty ∧ civilRequirements ∧ ¬otherBar
+
 /-- 제67조제1항. 물품 관리 공무원이 취급 물품을 지방자치단체로부터 양수하는 경우의 금지 범위. -/
 abbrev acquisitionBarred (managing handlesItem fromLocalGovernment decreeException : Prop) : Prop :=
   managing ∧ handlesItem ∧ fromLocalGovernment ∧ ¬decreeException

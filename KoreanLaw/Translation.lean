@@ -1,4 +1,5 @@
 import KoreanLaw.Source
+import KoreanLaw.Priority
 import KoreanLaw.Terms
 import KoreanLaw.SentenceMap
 
@@ -83,7 +84,8 @@ def sentenceParts (c : Clause) : List Clause :=
   | some m => m.sentences.toList.map fun s =>
     let line := Line.mk .body s.text
     let part := (readLine line).getD { original := line, effect := s.text }
-    { part with lineIndex := c.lineIndex, context := c.context }
+    -- 근거를 대조한 한 문장은 괄호 안에 마침표가 있어도 본문의 종결 표현을 읽는다.
+    { part with lineIndex := c.lineIndex, context := c.context, ending := endingOf part.effect }
 
 private def connective? (c : Clause) : Option String := do
   let cues := markers.map (· ++ " ") ++
@@ -96,10 +98,18 @@ def unsplitConnective? (c : Clause) : Option String :=
   c.sentenceParts.findSome? connective?
 
 /-- 한 효과에 둘 이상의 문장이 남은 경우, 강조할 다음 문장을 돌려준다.
-날짜나 번호 안의 마침표는 문장 경계로 세지 않는다. -/
+날짜, 번호, 괄호 안의 용어 설명(“말한다. 이하 같다” 등)은 문장 경계로 세지 않는다. -/
 private def nextSentence? (c : Clause) : Option String := Id.run do
   let parts := (c.effect.replace "\n" " ").splitOn ". "
+  if parts.length < 2 then return none
+  let advance := fun (d : Nat) (ch : Char) =>
+    if ch == '(' then d + 1 else if ch == ')' then d - 1 else d
+  let nested := c.effect.contains '(' && c.effect.foldl advance 0 == 0
+  let mut depth := 0
   for before in parts, after in parts.drop 1 do
+    if nested then
+      depth := before.foldl advance depth
+      if depth > 0 then continue
     if (before.endsWith "다" || before.endsWith "요") && !after.trimAscii.isEmpty then
       return some after.trimAscii.toString
   return none
@@ -157,6 +167,15 @@ def Article.clauses (a : Article) : Array Clause := Id.run do
   if let some c := current then out := out.push c
   return out
 
+private def currentTitles := Consistency.Priority.index (Code.all.map edition)
+
+/-- 명시적 인용 뒤에 나온 기관명을 소속 판정에 사용한다.
+인용 원문과 조건은 보존하며 실제 우선 여부는 비교하는 두 조문에 따라 판단한다. -/
+private def subjectText (p : Provision) (text : String) : String := Id.run do
+  unless text.startsWith "「" && text.contains "에도 불구하고 " do return text
+  let links := Consistency.Priority.read currentTitles ⟨p.code, p.number, p.paragraph⟩ text
+  return ((Consistency.Priority.separate links text).map Prod.snd).getD text
+
 /-- 조만 읽었을 때 알 수 없는 정의와 앞선 약칭을 같은 시행본에서 찾는다. -/
 private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Array Clause := Id.run do
   let mut out := #[]
@@ -172,8 +191,9 @@ private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Ar
         | .body | .paragraph _ => break
         | .note => continue
         | _ => terms := ix.references a paragraph i line.text terms
-    let committee := ix.owner? a p prior c.effect
-    let organization := ix.officerBody? a p c.effect
+    let subject := subjectText p c.effect
+    let committee := ix.owner? a p prior subject
+    let organization := ix.officerBody? a p subject
     let declarations := e.declarationsFor p.label
     let sentenceMap := if c.items.isEmpty && c.condition.isNone && c.exceptWhen.isNone then
         SentenceMap.find? e p.label c.effect
