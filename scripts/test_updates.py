@@ -111,8 +111,58 @@ class ArticleTest(unittest.TestCase):
         self.assertIn('⟨.detail 1, "1) 첫째"⟩', article)
         self.assertIn('⟨.detail 12, "(12) 둘째"⟩', article)
 
+    def test_relocated_article_with_possessive(self):
+        body = BeautifulSoup("""
+            <p class="pty1_p4"><label>제42조</label></p>
+            <p class="pty1_de2">[종전의 제42조는 제40조로 이동 &lt;2011. 5. 30.&gt;]</p>""", "lxml")
+        article = laws.split_article(body, laws.lines(body))
+        self.assertIn('.note, "[종전의 제42조는 제40조로 이동', article)
+        self.assertNotIn(".body", article)
+
+    def test_continuation_of_subitem_and_detail(self):
+        body = BeautifulSoup("""
+            <p class="pty1_p4"><label>제3조</label> 다음 각 호와 같다.</p>
+            <p class="pty1_de2h">1. 재산</p>
+            <p class="pty1_de3">가. 토지</p>
+            <p class="pty1_de3">개별공시지가</p>
+            <p class="pty1_de3">나. 주식</p>
+            <p class="pty1_de4_1">1) 세율</p>
+            <p class="pty1_de3">3억원 이하 20퍼센트</p>""", "lxml")
+        article = laws.split_article(body, laws.lines(body))
+        self.assertEqual(article.count(".subitem"), 2)
+        self.assertIn(r'가. 토지\n개별공시지가', article)
+        self.assertIn(r'.detail 1, "1) 세율\n3억원 이하 20퍼센트"', article)
+        body.select_one(".pty1_de3").decompose()
+        with self.assertRaises(ValueError):
+            laws.split_article(body, laws.lines(body))
+
+    def test_tax_table_transcription(self):
+        text = "종합소득 과세표준 세율\n10억원 초과 @@LATEX@@10억원을 초과하는 금액의 45퍼센트@@/LATEX@@"
+        fixed = laws.accessible_table("123278409", text)
+        self.assertIn("3억8,406만원 + (10억원을 초과하는 금액의 45퍼센트)", fixed)
+        self.assertNotIn("@@", fixed)
+        self.assertEqual(laws.accessible_table("123278409", fixed), fixed)
+        with self.assertRaises(ValueError):
+            laws.accessible_table("123278409", "종합소득 과세표준 세율\n1,400만원 이하 6퍼센트")
+        with self.assertRaises(ValueError):
+            laws.accessible_table("22185101", "공제액\n@@LATEX@@미완성")
+
 
 class RuleTest(unittest.TestCase):
+    def test_appointed_bodies_and_optional_branches(self):
+        clauses = [
+            ("제1조", "", "설치", [("body", "행정안전부장관 소속으로 중대범죄수사청을 둔다.")]),
+            ("제2조", "", "설치", [("body", "지방중대범죄수사청(이하 “지방수사청”이라 한다)을 둘 수 있다.")]),
+            ("제3조", "", "구성", [("body", "학교운영위원회를 구성ㆍ운영하여야 한다.")]),
+            ("제4조", "", "지원", [("body", "자동화지원센터와 정보화지원센터를 설치ㆍ운영할 수 있다.")]),
+            ("제5조", "", "보고", [("body", "학교운영위원회를 두고 있는 기관은 보고한다.")]),
+            ("제6조", "", "설치", [("body", "육군에 육군본부, 해군에 해군본부, 공군에 공군본부를 두고, 해병대에 해병대사령부를 둔다.")]),
+        ]
+        self.assertCountEqual([(x.name, x.kind) for x in rules.declarations.symbols(clauses)], [
+            ("중대범죄수사청", "required"), ("지방중대범죄수사청", "optional"),
+            ("학교운영위원회", "required"), ("자동화지원센터", "optional"), ("정보화지원센터", "optional"),
+            ("육군본부", "required"), ("해군본부", "required"), ("공군본부", "required"), ("해병대사령부", "required")])
+
     def test_council_and_institutions(self):
         clauses = [
             ("제1조", "", "설치", [("body", "총무처 소속으로 자문협의회를 둘 수 있다.")]),

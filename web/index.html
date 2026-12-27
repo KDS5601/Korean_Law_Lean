@@ -24,13 +24,13 @@
   <header><button class="mobile" id="toggle" aria-label="법령 목록" data-icon="menu"></button><div id="crumbs"></div>
     <button class="searchBtn" id="openSearch" data-icon="search" aria-label="전체 법령 검색"><span>조문 번호 또는 내용 검색</span><kbd>/</kbd></button>
   </header>
-  <main id="main"></main>
+  <main id="main"><p role="status">법령 원문과 Lean 코드를 불러오고 있습니다.</p></main>
 </div>
 <dialog id="searchBox"><div class="searchRow" data-icon="search"><input type="search" id="query" autocomplete="off" placeholder="법령명, 조 번호, 본문 검색" aria-label="검색어"><button class="dismiss" aria-label="닫기" data-close data-icon="x"></button></div><div id="found"></div></dialog>
 <dialog id="more"><div class="dialogTitle"><h2 id="moreTitle"></h2><button class="dismiss" aria-label="닫기" data-close data-icon="x"></button></div><div id="moreBody"></div></dialog>
 <div id="toast" role="status"></div>
-<script type="application/json" id="source">/*DATA*/</script>
+<script type="application/octet-stream" id="source">/*DATA*/</script>
 <script type="application/json" id="report">/*REPORT*/</script>
-<script>/*APP*/</script>
+<script type="module">/*APP*/</script>
 </body>
 </html>

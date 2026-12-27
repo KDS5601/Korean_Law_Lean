@@ -31,7 +31,29 @@ for rows in GROUPS.values():
             ARCHIVE_EDITIONS.append(tuple(fields))
 EDITIONS = HTML_EDITIONS + ARCHIVE_EDITIONS
 
+# 세법의 세율표·공제표 등. 센터가 표 전체를 alt로 제공한 이미지에 한정한다.
+ACCESSIBLE_TABLES = {
+    "22219434", "22219563", "22218837", "136120505", "22218832",
+    "151111067", "22185071", "22185101", "123529667", "22185936", "123278409",
+    "22185317", "22185366", "39763405", "73631051", "123529917", "123529897",
+    "147191637", "91482959", "159513073", "22186230",
+}
+
 TABLES = {
+    # 소득세법 부칙의 퇴직소득 산출세액에 관한 특례.
+    "18912138": (
+        "퇴직일이 속하는 과세기간 | 퇴직소득 산출세액",
+        *(f"{y}년 1월 1일부터 {y}년 12월 31일까지 | 종전 규정에 따른 퇴직소득 산출세액 × {100-r}퍼센트"
+          f" + 개정규정에 따른 퇴직소득 산출세액 × {r}퍼센트"
+          for y, r in [(2016, 20), (2017, 40), (2018, 60), (2019, 80)]),
+    ),
+    # 폐기물관리법 부칙의 종전 허가와 개정 허가 대응표.
+    "6002307": (
+        "폐기물 수집ㆍ운반업 | 폐기물 수집ㆍ운반업",
+        "폐기물 중간처리업(환경부령으로 정하는 재활용을 위한 폐기물 중간처리업은 제외한다) | 폐기물 중간처분업",
+        "폐기물 최종처리업 | 폐기물 최종처분업",
+        "폐기물 종합처리업(환경부령으로 정하는 재활용을 위한 폐기물 종합처리업은 제외한다) | 폐기물 종합처분업",
+    ),
     # 부칙이 인용한 법률명과 본문에 이미지로 끼워 넣은 한자.
     "33920973": ("嬰幼兒保育法",),
     "37964601": ("嬰幼兒",),
@@ -240,14 +262,22 @@ def split_article(body, text):
     # Preserve the number without making the transfer into a new legal rule.
     if re.fullmatch(r'제\d+조(?:의\d+)?', heading) and text.startswith(heading + "\n"):
         note = text[len(heading) + 1:]
-        if re.fullmatch(r'\[(?:종전 제\d+조(?:의\d+)?는 )?제\d+조(?:의\d+)?로 이동 <[\d. ]+>\]', note):
+        if re.fullmatch(r'\[(?:종전(?:의)? 제\d+조(?:의\d+)?는 )?제\d+조(?:의\d+)?로 이동 <[\d. ]+>\]', note):
             return quoted(heading) + ", #[\n    ⟨.note, " + quoted(note) + "⟩]"
     result, rendered = [], []
+    kind = ""
     for tag in body.select("p"):
         part = "\n".join(s for line in tag.text.split("\n") if (s := " ".join(line.split())))
         if not part:
             continue
         style, = tag["class"]
+        if style == "pty1_de3" and not re.match(r"^[가-힣]\.", part):
+            # Unnumbered text and rate tables continue the preceding 목 or detail.
+            if not result or not kind.startswith((".subitem ", ".detail ")):
+                raise ValueError(f"Unattached formula in {heading}")
+            rendered[-1] += "\n" + part
+            result[-1] = f"    ⟨{kind}, {quoted(rendered[-1])}⟩"
+            continue
         if style == "pty1_p4":
             part = part.removeprefix(heading).strip()
             kind = ".paragraph 1" if part.startswith("①") else ".body"
@@ -286,6 +316,22 @@ def marked_deleted(body):
                                       " ".join(first.text.split())))
 
 
+def accessible_table(key, alt):
+    # Some rows mix ordinary text and multiple inline formulae.
+    table = re.sub(r"@@LATEX@@(.+?)@@/LATEX@@", r"\1", alt, flags=re.S)
+    # 소득세법 제55조제1항 원본 표의 마지막 행. alt에는 기본세액이 빠져 있다.
+    if key == "123278409":
+        table = table.replace("10억원 초과 10억원을 초과하는 금액의 45퍼센트",
+                              "10억원 초과 3억8,406만원 + (10억원을 초과하는 금액의 45퍼센트)")
+        if "3억8,406만원" not in table:
+            raise ValueError("Check the highest income tax bracket against image 123278409")
+    if key == "22185936":
+        table = table.replace(r"\left((3억원초과분", r"\left(3억원초과분")
+    if "\n" not in table.strip() or "@@" in table:
+        raise ValueError(f"Incomplete table in {key}")
+    return table
+
+
 def convert(html, module, title, seq, effective, last, count, deleted_count, supplements):
     soup = BeautifulSoup(html, "lxml")
     for key, expected in [("lsNm", title), ("lsiSeq", str(seq)), ("efYd", effective)]:
@@ -299,6 +345,10 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
         if key == "155609083" and alt == r"각교섭단체별추천인수 = 6 \times 해당교섭단체의석수 \div 각교섭단체의석수의합계":
             # 방송법의 산식은 별도 LATEX 태그 없이 alt에 있다.
             image.replace_with("\n" + alt + "\n")
+            continue
+        if key in ACCESSIBLE_TABLES:
+            table = accessible_table(key, alt)
+            image.replace_with("\n" + table + "\n")
             continue
         if alt.startswith("@@LATEX@@"):
             # Preserve the official accessible formula and the definitions of its variables.

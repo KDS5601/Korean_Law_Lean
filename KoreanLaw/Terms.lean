@@ -254,8 +254,15 @@ private def Index.committee (ix : Index) (a : Article) (p : Provision) (name : S
   else ⟨name, p⟩
 
 def Index.beginArticle (ix : Index) (e : Edition) (a : Article) : Option Committee := do
-  let name ← namedCommittee? a.heading <|> namedCommittee? a.path
-  return ix.committee a ⟨e.code, e.seq, a.number, 0, none, 0, a.heading, ""⟩ name
+  let name := namedCommittee? a.heading <|> namedCommittee? a.path
+  -- ‘제2장 위원회의 구성과 운영’은 본문에서 선언한 약칭을 쓴다.
+  -- 정식 명칭과 일치하는 경우에도 장 제목보다 약칭의 실제 근거 조항을 연결한다.
+  if a.heading.contains "위원회" || a.path.contains "위원회" then
+    if let some t := ix.resolve? a 0 0 "위원회".toSlice then
+      if let some full := t.committeeName then
+        if name.isNone || name == some full then return ⟨full, t.source⟩
+  let some full := name | none
+  return ix.committee a ⟨e.code, e.seq, a.number, 0, none, 0, a.heading, ""⟩ full
 
 /-- 단순 통보·의견 조회의 상대방은 다음 항 위원의 소속이 아니다. -/
 def Index.advance (ix : Index) (a : Article) (p : Provision) (prior : Option Committee) :

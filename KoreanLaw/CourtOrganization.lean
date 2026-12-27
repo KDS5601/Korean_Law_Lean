@@ -7,6 +7,14 @@ namespace KoreanLaw.CourtOrganization
 
 -- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
 
+/-- 제21조. 설치 선언. -/
+def «설치».«법원공무원교육원» : Institution .courtOrganization :=
+  ⟨"법원공무원교육원", "제21조", .required, "법원직원ㆍ집행관 등의 연수 및 양성에 관한 사무를 관장하기 위하여 대법원에 법원공무원교육원을 둔다."⟩
+
+/-- 제22조. 설치 선언. -/
+def «설치».«법원도서관» : Institution .courtOrganization :=
+  ⟨"법원도서관", "제22조", .required, "재판사무의 지원 및 법률문화의 창달을 위한 판례ㆍ법령ㆍ문헌ㆍ사료 등 정보를 조사ㆍ수집ㆍ편찬하고 이를 관리ㆍ제공하기 위하여 대법원에 법원도서관을 둔다."⟩
+
 /-- 제25조제1항. 설치 선언. -/
 def «설치».«사법정책자문위원회» : Institution .courtOrganization :=
   ⟨"사법정책자문위원회", "제25조제1항", .optional, "대법원장은 필요하다고 인정할 경우에는 대법원장의 자문기관으로 사법정책자문위원회를 둘 수 있다."⟩

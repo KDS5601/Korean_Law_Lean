@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 정부조직법 -/
 
 namespace KoreanLaw.GovernmentOrganization
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제17조제1항. 설치 선언. -/
+def «설치».«국가정보원» : Institution .governmentOrganization :=
+  ⟨"국가정보원", "제17조제1항", .required, "국가안전보장에 관련되는 정보 및 보안에 관한 사무를 담당하기 위하여 대통령 소속으로 국가정보원을 둔다."⟩
+
+/-- 제37조제9항. 설치 선언. -/
+def «설치».«중대범죄수사청» : Institution .governmentOrganization :=
+  ⟨"중대범죄수사청", "제37조제9항", .required, "중대범죄 수사에 관한 사무를 관장하기 위하여 행정안전부장관 소속으로 중대범죄수사청을 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항 본문. 특별지방행정기관의 설치. -/
 abbrev regionalOffice (necessary specialStatute prescribedByDecree : Prop) : Prop :=

@@ -189,6 +189,73 @@ inductive Code where
   | waterSupply | autoLiability | disasterSafety
   | consumerProductSafety | sewerage | chemicals
   | environmentDisputes
+  | publicHolidays | hearings | intelligenceService
+  | presidentialTransition | presidentialRecords | presidentialSecurity
+  | assemblyAssistants | assemblyArchives | assemblyFuture
+  | economicAdvisory | scienceAdvisory | stateFunerals
+  | armedForces | diplomaticAcademy | militaryCivilService
+  | diplomaticMissions | honors | aerospaceAgency
+  | formerPresidents | localOfficialTraining | roadTraffic
+  | privateSecurity | policeOfficials | seriousCrimeOffice
+  | specialCounsel | violentOffenses | suspectDisclosure
+  | unpaidFines | juvenileTreatment | medicalTreatmentCustody
+  | appealsToSupremeCourt | criminalJusticeIT | videoTrials
+  | volunteerPatrol | petitionPolice | coastGuard
+  | maritimePolicing | policeAssistance | policeUniforms
+  | officialConfiscation | roads | architects
+  | housingSites | rentalHousingWelfare | insolventRentals
+  | realtyServices | realtyBoard | movableMortgage
+  | factoryMortgages | standingTimber | landUsePermits
+  | landscapes | stationAreas | constructionTechnology
+  | architectureServices | localCommercialAreas | tollRoads
+  | urbanRailways | innovationCities | ruralRoads
+  | incomeTax | valueAddedTax | inheritanceTax
+  | priceStability | depositTaking | onlineBanks
+  | savingsBanks | industrialBank | postalSavings
+  | regionalGuarantees | housingFinance | assetManagement
+  | investmentCorporation | publicAccountants | financialGroups
+  | financialRestructuring | treasuryBonds | localVouchers
+  | coveredBonds | taxOffenses | occupationalSafety
+  | wageGuarantee | essentialWorkers | pneumoconiosis
+  | dualTraining | vocationalTraining | skilledWorkers
+  | farmLabor | farmersInsurance | seafarerAccidents
+  | socialServices | publicRescuers | athleteWelfare
+  | veteransSupport | ruralWelfare | meritoriousPersons
+  | veteransCompensation | independencePatriots | warVeterans
+  | workforceDevelopment | nationalHumanRights | publicReporting
+  | youthActivities | marriageReports | overseasFamilyRegister
+  | absenceDeclaration | filialPiety | familyRites
+  | braille | koreanSign | disabledArtists
+  | consularAssistance | sakhalinKoreans | koryoin
+  | emigration | democratization | jejuApril
+  | ferryVictims | wartimeVictims | mineVictims
+  | pharmaceuticals | regionalHealth | digitalMedical
+  | injuryPrevention | productRisk | cordBlood
+  | humanTissue | tobaccoHarms | regionalDoctors
+  | koreanMedicine | pharmaIndustry | deviceIndustry
+  | crisisMedicalProducts | mealSupport | traumaCenter
+  | redCross | fireHospital | dentalHospitals
+  | seoulDentalHospital | healthOffenses | schoolEducation
+  | nationalSports | tourismBusiness | literature
+  | academicCredits | characterEducation | schoolComplexes
+  | isolatedSchools | scienceEducation | overseasEducation
+  | privateUniversityReform | universityAccounts | openUniversity
+  | scholarshipFoundation | studentLoanRepayment | comics
+  | animation | sportsClubs | esports
+  | sportsFacilities | patents | autonomousVehicles
+  | drones | robots | printing3D
+  | strategicIndustries | midMarket | smallBusinessPromotion
+  | smartManufacturing | corporateLabs | researchIndustry
+  | internetBroadcasting | newspapers | localBroadcasting
+  | newsAgencies | electronicTrade | tradePractices
+  | distributedEnergy | energy | livelihoodIndustries
+  | waterEnvironment | wasteDisposal | natureConservation
+  | naturalDisasters | elevatorSafety | fineDust
+  | airRegions | ozone | persistentPollutants
+  | chemicalsRegistration | waterReuse | rivers
+  | urbanFlooding | urbanForests | mountains
+  | zoos | tidalFlats | marineDebris
+  | waterRescue | accidentInvestigation
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -335,7 +402,57 @@ def Code.all : List Code :=
     .industrialDesign, .trademarks, .copyright, .telecomBusiness,
     .radioWaves, .communicationsWorks, .cleanAir, .publicTransport,
     .fireInvestigation, .waterSupply, .autoLiability, .disasterSafety,
-    .consumerProductSafety, .sewerage, .chemicals, .environmentDisputes]
+    .consumerProductSafety, .sewerage, .chemicals, .environmentDisputes,
+    .publicHolidays, .hearings, .intelligenceService, .presidentialTransition,
+    .presidentialRecords, .presidentialSecurity, .assemblyAssistants, .assemblyArchives,
+    .assemblyFuture, .economicAdvisory, .scienceAdvisory, .stateFunerals,
+    .armedForces, .diplomaticAcademy, .militaryCivilService, .diplomaticMissions,
+    .honors, .aerospaceAgency, .formerPresidents, .localOfficialTraining,
+    .roadTraffic, .privateSecurity, .policeOfficials, .seriousCrimeOffice,
+    .specialCounsel, .violentOffenses, .suspectDisclosure, .unpaidFines,
+    .juvenileTreatment, .medicalTreatmentCustody, .appealsToSupremeCourt, .criminalJusticeIT,
+    .videoTrials, .volunteerPatrol, .petitionPolice, .coastGuard,
+    .maritimePolicing, .policeAssistance, .policeUniforms, .officialConfiscation,
+    .roads, .architects, .housingSites, .rentalHousingWelfare,
+    .insolventRentals, .realtyServices, .realtyBoard, .movableMortgage,
+    .factoryMortgages, .standingTimber, .landUsePermits, .landscapes,
+    .stationAreas, .constructionTechnology, .architectureServices, .localCommercialAreas,
+    .tollRoads, .urbanRailways, .innovationCities, .ruralRoads,
+    .incomeTax, .valueAddedTax, .inheritanceTax, .priceStability,
+    .depositTaking, .onlineBanks, .savingsBanks, .industrialBank,
+    .postalSavings, .regionalGuarantees, .housingFinance, .assetManagement,
+    .investmentCorporation, .publicAccountants, .financialGroups, .financialRestructuring,
+    .treasuryBonds, .localVouchers, .coveredBonds, .taxOffenses,
+    .occupationalSafety, .wageGuarantee, .essentialWorkers, .pneumoconiosis,
+    .dualTraining, .vocationalTraining, .skilledWorkers, .farmLabor,
+    .farmersInsurance, .seafarerAccidents, .socialServices, .publicRescuers,
+    .athleteWelfare, .veteransSupport, .ruralWelfare, .meritoriousPersons,
+    .veteransCompensation, .independencePatriots, .warVeterans, .workforceDevelopment,
+    .nationalHumanRights, .publicReporting, .youthActivities, .marriageReports,
+    .overseasFamilyRegister, .absenceDeclaration, .filialPiety, .familyRites,
+    .braille, .koreanSign, .disabledArtists, .consularAssistance,
+    .sakhalinKoreans, .koryoin, .emigration, .democratization,
+    .jejuApril, .ferryVictims, .wartimeVictims, .mineVictims,
+    .pharmaceuticals, .regionalHealth, .digitalMedical, .injuryPrevention,
+    .productRisk, .cordBlood, .humanTissue, .tobaccoHarms,
+    .regionalDoctors, .koreanMedicine, .pharmaIndustry, .deviceIndustry,
+    .crisisMedicalProducts, .mealSupport, .traumaCenter, .redCross,
+    .fireHospital, .dentalHospitals, .seoulDentalHospital, .healthOffenses,
+    .schoolEducation, .nationalSports, .tourismBusiness, .literature,
+    .academicCredits, .characterEducation, .schoolComplexes, .isolatedSchools,
+    .scienceEducation, .overseasEducation, .privateUniversityReform, .universityAccounts,
+    .openUniversity, .scholarshipFoundation, .studentLoanRepayment, .comics,
+    .animation, .sportsClubs, .esports, .sportsFacilities,
+    .patents, .autonomousVehicles, .drones, .robots,
+    .printing3D, .strategicIndustries, .midMarket, .smallBusinessPromotion,
+    .smartManufacturing, .corporateLabs, .researchIndustry, .internetBroadcasting,
+    .newspapers, .localBroadcasting, .newsAgencies, .electronicTrade,
+    .tradePractices, .distributedEnergy, .energy, .livelihoodIndustries,
+    .waterEnvironment, .wasteDisposal, .natureConservation, .naturalDisasters,
+    .elevatorSafety, .fineDust, .airRegions, .ozone,
+    .persistentPollutants, .chemicalsRegistration, .waterReuse, .rivers,
+    .urbanFlooding, .urbanForests, .mountains, .zoos,
+    .tidalFlats, .marineDebris, .waterRescue, .accidentInvestigation]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -885,6 +1002,206 @@ def Code.title : Code → String
   | .sewerage => "하수도법"
   | .chemicals => "화학물질관리법"
   | .environmentDisputes => "환경분쟁 조정 및 환경피해 구제 등에 관한 법률"
+  | .publicHolidays => "공휴일에 관한 법률"
+  | .hearings => "인사청문회법"
+  | .intelligenceService => "국가정보원법"
+  | .presidentialTransition => "대통령직 인수에 관한 법률"
+  | .presidentialRecords => "대통령기록물 관리에 관한 법률"
+  | .presidentialSecurity => "대통령 등의 경호에 관한 법률"
+  | .assemblyAssistants => "국회의원의 보좌직원과 수당 등에 관한 법률"
+  | .assemblyArchives => "국회기록원법"
+  | .assemblyFuture => "국회미래연구원법"
+  | .economicAdvisory => "국민경제자문회의법"
+  | .scienceAdvisory => "국가과학기술자문회의법"
+  | .stateFunerals => "국가장법"
+  | .armedForces => "국군조직법"
+  | .diplomaticAcademy => "국립외교원법"
+  | .militaryCivilService => "군무원인사법"
+  | .diplomaticMissions => "대한민국 재외공관 설치법"
+  | .honors => "상훈법"
+  | .aerospaceAgency => "우주항공청의 설치 및 운영에 관한 특별법"
+  | .formerPresidents => "전직대통령 예우에 관한 법률"
+  | .localOfficialTraining => "지방공무원 교육훈련법"
+  | .roadTraffic => "도로교통법"
+  | .privateSecurity => "경비업법"
+  | .policeOfficials => "경찰공무원법"
+  | .seriousCrimeOffice => "중대범죄수사청 조직 및 운영에 관한 법률"
+  | .specialCounsel => "특별검사의 임명 등에 관한 법률"
+  | .violentOffenses => "특정강력범죄의 처벌에 관한 특례법"
+  | .suspectDisclosure => "특정중대범죄 피의자 등 신상정보 공개에 관한 법률"
+  | .unpaidFines => "벌금 미납자의 사회봉사 집행에 관한 특례법"
+  | .juvenileTreatment => "보호소년 등의 처우에 관한 법률"
+  | .medicalTreatmentCustody => "치료감호 등에 관한 법률"
+  | .appealsToSupremeCourt => "상고심절차에 관한 특례법"
+  | .criminalJusticeIT => "형사사법절차 전자화 촉진법"
+  | .videoTrials => "원격영상재판에 관한 특례법"
+  | .volunteerPatrol => "자율방범대 설치 및 운영에 관한 법률"
+  | .petitionPolice => "청원경찰법"
+  | .coastGuard => "해양경찰법"
+  | .maritimePolicing => "해양경비법"
+  | .policeAssistance => "경찰직무 응원법"
+  | .policeUniforms => "경찰제복 및 경찰장비의 규제에 관한 법률"
+  | .officialConfiscation => "공무원범죄에 관한 몰수 특례법"
+  | .roads => "도로법"
+  | .architects => "건축사법"
+  | .housingSites => "택지개발촉진법"
+  | .rentalHousingWelfare => "장기공공임대주택 입주자 삶의 질 향상 지원법"
+  | .insolventRentals => "부도공공건설임대주택 임차인 보호를 위한 특별법"
+  | .realtyServices => "부동산서비스산업 진흥법"
+  | .realtyBoard => "한국부동산원법"
+  | .movableMortgage => "자동차 등 특정동산 저당법"
+  | .factoryMortgages => "공장 및 광업재단 저당법"
+  | .standingTimber => "입목에 관한 법률"
+  | .landUsePermits => "토지이용 인ㆍ허가 절차 간소화를 위한 특별법"
+  | .landscapes => "경관법"
+  | .stationAreas => "역세권의 개발 및 이용에 관한 법률"
+  | .constructionTechnology => "건설기술 진흥법"
+  | .architectureServices => "건축서비스산업 진흥법"
+  | .localCommercialAreas => "지역상권 상생 및 활성화에 관한 법률"
+  | .tollRoads => "유료도로법"
+  | .urbanRailways => "도시철도법"
+  | .innovationCities => "혁신도시 조성 및 발전에 관한 특별법"
+  | .ruralRoads => "농어촌도로 정비법"
+  | .incomeTax => "소득세법"
+  | .valueAddedTax => "부가가치세법"
+  | .inheritanceTax => "상속세 및 증여세법"
+  | .priceStability => "물가안정에 관한 법률"
+  | .depositTaking => "유사수신행위의 규제에 관한 법률"
+  | .onlineBanks => "인터넷전문은행 설립 및 운영에 관한 특례법"
+  | .savingsBanks => "상호저축은행법"
+  | .industrialBank => "중소기업은행법"
+  | .postalSavings => "우체국예금ㆍ보험에 관한 법률"
+  | .regionalGuarantees => "지역신용보증재단법"
+  | .housingFinance => "한국주택금융공사법"
+  | .assetManagement => "한국자산관리공사 설립 등에 관한 법률"
+  | .investmentCorporation => "한국투자공사법"
+  | .publicAccountants => "공인회계사법"
+  | .financialGroups => "금융복합기업집단의 감독에 관한 법률"
+  | .financialRestructuring => "금융산업의 구조개선에 관한 법률"
+  | .treasuryBonds => "국채법"
+  | .localVouchers => "지역사랑상품권 이용 활성화에 관한 법률"
+  | .coveredBonds => "이중상환청구권부 채권 발행에 관한 법률"
+  | .taxOffenses => "조세범 처벌법"
+  | .occupationalSafety => "산업안전보건법"
+  | .wageGuarantee => "임금채권보장법"
+  | .essentialWorkers => "필수업무 지정 및 종사자 보호ㆍ지원에 관한 법률"
+  | .pneumoconiosis => "진폐의 예방과 진폐근로자의 보호 등에 관한 법률"
+  | .dualTraining => "산업현장 일학습병행 지원에 관한 법률"
+  | .vocationalTraining => "직업교육훈련 촉진법"
+  | .skilledWorkers => "숙련기술장려법"
+  | .farmLabor => "농어업고용인력 지원 특별법"
+  | .farmersInsurance => "농어업인의 안전보험 및 안전재해예방에 관한 법률"
+  | .seafarerAccidents => "어선원 및 어선 재해보상보험법"
+  | .socialServices => "사회서비스 지원 및 사회서비스원 설립ㆍ운영에 관한 법률"
+  | .publicRescuers => "의사상자 등 예우 및 지원에 관한 법률"
+  | .athleteWelfare => "체육인 복지법"
+  | .veteransSupport => "제대군인지원에 관한 법률"
+  | .ruralWelfare => "농어촌주민의 보건복지 증진을 위한 특별법"
+  | .meritoriousPersons => "국가유공자 등 예우 및 지원에 관한 법률"
+  | .veteransCompensation => "보훈보상대상자 지원에 관한 법률"
+  | .independencePatriots => "독립유공자예우에 관한 법률"
+  | .warVeterans => "참전유공자 예우 및 단체설립에 관한 법률"
+  | .workforceDevelopment => "한국산업인력공단법"
+  | .nationalHumanRights => "국가인권위원회법"
+  | .publicReporting => "공익신고자 보호법"
+  | .youthActivities => "청소년활동 진흥법"
+  | .marriageReports => "혼인신고특례법"
+  | .overseasFamilyRegister => "재외국민의 가족관계등록 창설, 가족관계등록부 정정 및 가족관계등록부 정리에 관한 특례법"
+  | .absenceDeclaration => "부재선고에 관한 특별조치법"
+  | .filialPiety => "효행 장려 및 지원에 관한 법률"
+  | .familyRites => "건전가정의례의 정착 및 지원에 관한 법률"
+  | .braille => "점자법"
+  | .koreanSign => "한국수화언어법"
+  | .disabledArtists => "장애예술인 문화예술 활동 지원에 관한 법률"
+  | .consularAssistance => "재외국민보호를 위한 영사조력법"
+  | .sakhalinKoreans => "사할린동포 지원에 관한 특별법"
+  | .koryoin => "고려인동포 합법적 체류자격 취득 및 정착 지원을 위한 특별법"
+  | .emigration => "해외이주법"
+  | .democratization => "민주화운동 관련자 명예회복 및 보상 등에 관한 법률"
+  | .jejuApril => "제주4ㆍ3사건 진상규명 및 희생자 명예회복에 관한 특별법"
+  | .ferryVictims => "4ㆍ16세월호참사 피해구제 및 지원 등을 위한 특별법"
+  | .wartimeVictims => "일제하 일본군위안부 피해자에 대한 보호ㆍ지원 및 기념사업 등에 관한 법률"
+  | .mineVictims => "지뢰피해자 지원에 관한 특별법"
+  | .pharmaceuticals => "약사법"
+  | .regionalHealth => "지역보건법"
+  | .digitalMedical => "디지털의료제품법"
+  | .injuryPrevention => "손상 예방 및 관리에 관한 법률"
+  | .productRisk => "인체적용제품의 위해성평가에 관한 법률"
+  | .cordBlood => "제대혈 관리 및 연구에 관한 법률"
+  | .humanTissue => "인체조직안전 및 관리 등에 관한 법률"
+  | .tobaccoHarms => "담배의 유해성 관리에 관한 법률"
+  | .regionalDoctors => "지역의사의 양성 및 지원 등에 관한 법률"
+  | .koreanMedicine => "한의약 육성법"
+  | .pharmaIndustry => "제약산업 육성 및 지원에 관한 특별법"
+  | .deviceIndustry => "의료기기산업 육성 및 혁신의료기기 지원법"
+  | .crisisMedicalProducts => "공중보건 위기대응 의료제품의 개발 촉진 및 긴급 공급을 위한 특별법"
+  | .mealSupport => "노인ㆍ장애인 등 사회복지시설의 급식안전 지원에 관한 법률"
+  | .traumaCenter => "국립국가폭력트라우마치유센터의 설립 및 운영에 관한 법률"
+  | .redCross => "대한적십자사 조직법"
+  | .fireHospital => "국립소방병원의 설립 및 운영에 관한 법률"
+  | .dentalHospitals => "국립대학치과병원 설치법"
+  | .seoulDentalHospital => "서울대학교치과병원 설치법"
+  | .healthOffenses => "보건범죄 단속에 관한 특별조치법"
+  | .schoolEducation => "초ㆍ중등교육법"
+  | .nationalSports => "국민체육진흥법"
+  | .tourismBusiness => "관광진흥법"
+  | .literature => "문학진흥법"
+  | .academicCredits => "학점인정 등에 관한 법률"
+  | .characterEducation => "인성교육진흥법"
+  | .schoolComplexes => "학교복합시설 설치 및 운영ㆍ관리에 관한 법률"
+  | .isolatedSchools => "도서ㆍ벽지 교육진흥법"
+  | .scienceEducation => "과학ㆍ수학ㆍ정보 교육 진흥법"
+  | .overseasEducation => "재외국민의 교육지원 등에 관한 법률"
+  | .privateUniversityReform => "사립대학의 구조개선 지원에 관한 법률"
+  | .universityAccounts => "국립대학의 회계 설치 및 재정 운영에 관한 법률"
+  | .openUniversity => "한국방송통신대학교 설립 및 운영에 관한 법률"
+  | .scholarshipFoundation => "한국장학재단 설립 등에 관한 법률"
+  | .studentLoanRepayment => "취업 후 학자금 상환 특별법"
+  | .comics => "만화진흥에 관한 법률"
+  | .animation => "애니메이션산업 진흥에 관한 법률"
+  | .sportsClubs => "스포츠클럽법"
+  | .esports => "이스포츠(전자스포츠) 진흥에 관한 법률"
+  | .sportsFacilities => "체육시설의 설치ㆍ이용에 관한 법률"
+  | .patents => "특허법"
+  | .autonomousVehicles => "자율주행자동차 상용화 촉진 및 지원에 관한 법률"
+  | .drones => "드론 활용의 촉진 및 기반조성에 관한 법률"
+  | .robots => "지능형 로봇 개발 및 보급 촉진법"
+  | .printing3D => "삼차원프린팅산업 진흥법"
+  | .strategicIndustries => "국가첨단전략산업 경쟁력 강화 및 보호에 관한 특별조치법"
+  | .midMarket => "중견기업 성장촉진 및 경쟁력 강화에 관한 특별법"
+  | .smallBusinessPromotion => "중소기업진흥에 관한 법률"
+  | .smartManufacturing => "중소기업 스마트제조혁신 촉진에 관한 법률"
+  | .corporateLabs => "기업부설연구소등의 연구개발 지원에 관한 법률"
+  | .researchIndustry => "연구산업진흥법"
+  | .internetBroadcasting => "인터넷 멀티미디어 방송사업법"
+  | .newspapers => "신문 등의 진흥에 관한 법률"
+  | .localBroadcasting => "지역방송발전지원 특별법"
+  | .newsAgencies => "뉴스통신 진흥에 관한 법률"
+  | .electronicTrade => "전자무역 촉진에 관한 법률"
+  | .tradePractices => "불공정무역행위 조사 및 산업피해구제에 관한 법률"
+  | .distributedEnergy => "분산에너지 활성화 특별법"
+  | .energy => "에너지법"
+  | .livelihoodIndustries => "소상공인 생계형 적합업종 지정에 관한 특별법"
+  | .waterEnvironment => "물환경보전법"
+  | .wasteDisposal => "폐기물관리법"
+  | .natureConservation => "자연환경보전법"
+  | .naturalDisasters => "자연재해대책법"
+  | .elevatorSafety => "승강기 안전관리법"
+  | .fineDust => "미세먼지 저감 및 관리에 관한 특별법"
+  | .airRegions => "대기관리권역의 대기환경개선에 관한 특별법"
+  | .ozone => "오존층 보호 등을 위한 특정물질의 관리에 관한 법률"
+  | .persistentPollutants => "잔류성오염물질 관리법"
+  | .chemicalsRegistration => "화학물질의 등록 및 평가 등에 관한 법률"
+  | .waterReuse => "물의 재이용 촉진 및 지원에 관한 법률"
+  | .rivers => "하천법"
+  | .urbanFlooding => "도시하천유역 침수피해방지대책법"
+  | .urbanForests => "도시숲 등의 조성 및 관리에 관한 법률"
+  | .mountains => "백두대간 보호에 관한 법률"
+  | .zoos => "동물원 및 수족관의 관리에 관한 법률"
+  | .tidalFlats => "갯벌 및 그 주변지역의 지속가능한 관리와 복원에 관한 법률"
+  | .marineDebris => "해양폐기물 및 해양오염퇴적물 관리법"
+  | .waterRescue => "수상에서의 수색ㆍ구조 등에 관한 법률"
+  | .accidentInvestigation => "항공ㆍ철도 사고조사에 관한 법률"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

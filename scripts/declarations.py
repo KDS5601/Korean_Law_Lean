@@ -29,10 +29,30 @@ BODY = re.compile(
     r'(?P<name>[가-힣ㆍ·]+(?:재단|공사|진흥원|평가원|지원단|감독원|연구원|안전원|공단|조사처|정책처|공제회|센터|교육원))'
     r'(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
     r'(?P<verb>[을를] 설립한다|는 국회의장(?:\(이하 "의장"이라 한다\))? 소속하에 둔다)\.')
+# The subject or object can be the institution, including a separately named
+# regional office. Do not infer establishment from an office holder or a citation.
+OFFICE_NAME = (
+    r'(?<![가-힣0-9ㆍ·])(?P<name>[가-힣0-9ㆍ·]+(?:센터|본부|사령부|기획단|협의체|공단|중앙회|체육회|협회|'
+    r'기록관|재단|진흥원|교육원|관리원|심판원|도서관|진흥회|외교원|학습원|문학관|'
+    r'구조대|항공청|수사청|협의회|위원회)|대한민국 재외공관|한국방송통신대학교|'
+    r'국가정보원|국회기록원|합동참모회의|해병대|경호ㆍ안전 대책기구|'
+    r'국가필수의약품 안정공급 협의회|부동산 융ㆍ복합 협의체)'
+    r'(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?')
+OFFICE = re.compile(
+    OFFICE_NAME + r'(?:[을를] (?:[가-힣]+에 )?|[은는] (?:[가-힣]+에 |'
+    r'[가-힣]+(?:\(이하 "의장"이라 한다\))? 소속으로 ))'
+    r'(?P<verb>둔다|두고|두며|둘 수 있다|설립한다|설치하고 운영하여야 한다|'
+    r'(?:설치|구성)(?:ㆍ운영)?(?:한다|하여야 한다|할 수 있다))(?=[.,]|$)')
+PAIRED_CENTER = re.compile(OFFICE_NAME + r'(?:와 | 및 )$')
+# Article 14 of the Armed Forces Organization Act lists three headquarters
+# before a single verb and then establishes the Marine Corps command.
+HEADQUARTERS = re.compile(r'(?:^|, )([가-힣]+)에 (\1본부)(?=, |를 두고,)')
 ALLOCATED = re.compile(r'두는 ([가-힣]+위원회)에서 심리ㆍ재결한다\.')
 OLD = re.compile(r'^(?:본법에서 |본장에서 )?([가-힣 ]+?)이?(?:라 함은|란) ')
 # Full names printed in installation clauses but abbreviated or absent in headings.
 FULL_NAMES = (
+    "청소년수련활동 인증위원회", "지역 공공건축지원센터", "혁신도시 발전지원센터",
+    "고교학점제 지원센터", "자율협력주행 인증관리센터", "해양폐기물 및 해양오염퇴적물 관리센터",
     "대규모유통업거래 분쟁조정협의회", "분담금 관리위원회", "중요지표 관리위원회",
     "정보보호산업 분쟁조정위원회", "건축물관리점검 평가위원회", "남북방송통신교류 추진위원회",
     "고위감사공무원단 적격심사위원회", "공립대학교육공무원 고충심사위원회",
@@ -107,7 +127,7 @@ def institution_names(label, head, match):
         name = match["alias"]
     if name and name != "위원회":
         yield name
-    if other := PAIRED.search(prefix):
+    if other := PAIRED.search(prefix) or (stem.endswith("센터") and PAIRED_CENTER.search(prefix)):
         yield from institution_names(label, prefix, other)
 
 
@@ -142,13 +162,24 @@ def symbols(clauses):
             modes = {}
             normalized = head.translate(CLEAN)
             for match in chain(COMMITTEE.finditer(normalized), COUNCIL.finditer(normalized),
-                               BODY.finditer(normalized)):
+                               BODY.finditer(normalized), OFFICE.finditer(normalized)):
                 for name in institution_names(label, normalized, match):
                     mode = "optional" if "수 있다" in match["verb"] else "required"
                     if ("다만," in head or "필요한 경우에" in match[0]
                             or name in modes and modes[name] != mode):
                         mode = "qualified"
                     modes[name] = mode
+            if "본부를 두고," in normalized:
+                for _, name in HEADQUARTERS.findall(normalized):
+                    modes[name] = "required"
+            if '보건소(보건의료원을 포함한다. 이하 같다)를 설치한다.' in normalized:
+                modes["보건소"] = "qualified" if "추가로 설치할 수 있다" in normalized else "required"
+            if '보건소의 지소(이하 "보건지소"라 한다)를 설치할 수 있다.' in normalized:
+                modes["보건지소"] = "optional"
+            if '건강생활지원센터를' in normalized and normalized.endswith("조례로 설치할 수 있다."):
+                modes["건강생활지원센터"] = "optional"
+            if '협의체(이하 "지역인재채용협의체"라 한다)를 둔다.' in normalized:
+                modes["지역인재채용협의체"] = "required"
             if normalized.endswith("에 대응하여 각각 설치한다."):
                 for name in re.findall(r"(?:^|, )([가-힣]+청)은 ", normalized):
                     modes[name] = "required"

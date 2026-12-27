@@ -19,6 +19,10 @@ def «정의».«연합회» : LegalTerm .consumerCooperatives :=
 def «정의».«전국연합회» : LegalTerm .consumerCooperatives :=
   ⟨"전국연합회", "제2조제3호", "\"전국연합회\"란 조합과 연합회의 공동이익을 도모하기 위하여 이 법에 따라 설립된 소비자생활협동조합 전국연합회를 말한다."⟩
 
+/-- 제34조제1항. 설치 선언. -/
+def «설치».«선거관리위원회» : Institution .consumerCooperatives :=
+  ⟨"선거관리위원회", "제34조제1항", .optional, "조합은 임원 및 대의원선거를 공정하게 관리하기 위하여 선거관리위원회를 구성ㆍ운영할 수 있다."⟩
+
 -- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.

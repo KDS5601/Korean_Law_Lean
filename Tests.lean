@@ -512,6 +512,78 @@ private def checkScopedRules : IO Unit := do
     !a.deleted && a.clauses.isEmpty && a.text.contains "제88조의2로 이동") &&
     (article? .employmentServices 24).any (·.deleted)) "조문 이동 기록과 삭제 표시 구분"
 
+private def checkInstitutionsAndTerms : IO Unit := do
+  let coast := ((edition .coastGuard).translate? 7).getD #[]
+  let rights := ((edition .nationalHumanRights).translate? 7).getD #[]
+  check (coast[0]!.context.committee.any (·.name == "해양경찰위원회") &&
+    rights[0]!.context.committee.any (·.name == "국가인권위원회"))
+    "해양경찰위원회와 국가인권위원회 위원의 소속"
+  check (decide (CoastGuard.memberTerm true 11 11 0 ∧ ¬CoastGuard.memberTerm true 36 11 0 ∧
+    ¬CoastGuard.memberTerm false 36 0 1 ∧ NationalHumanRights.successor 3 1 ∧
+    ¬NationalHumanRights.successor 1 0)) "보궐위원 잔여임기와 결원 후임자의 새 임기"
+  check (SeriousCrimeOffice.centralOffice.1 == .interiorMinister &&
+    SeriousCrimeOffice.centralOffice.2.mode == .required &&
+    (SeriousCrimeOffice.regionalOption true).any (fun (head, office) =>
+      head == .investigationChief && office.mode == .optional && office.citation == "제3조제2항") &&
+    (SeriousCrimeOffice.regionalOption false).isNone) "중대범죄수사청과 지방수사청의 소속 및 재량"
+  check (SchoolEducation.«설치».«학교운영위원회».mode == .required &&
+    OccupationalSafety.«설치».«산업안전보건위원회».mode == .required &&
+    RegionalHealth.«설치».«보건소».mode == .qualified &&
+    RegionalHealth.«설치».«보건지소».mode == .optional) "구성·운영과 추가 설치 예외"
+  check (decide (RegionalHealth.healthCenters 1 False False False ∧
+    ¬RegionalHealth.healthCenters 2 True True False ∧ RegionalHealth.healthCenters 2 True True True))
+    "보건소 추가 설치의 조례 요건"
+  check (decide (NewsAgencies.resolution false ⟨9, 6, 4⟩ ∧
+    ¬NewsAgencies.resolution true ⟨9, 6, 4⟩ ∧ NewsAgencies.resolution true ⟨9, 6, 6⟩ ∧
+    ¬NewsAgencies.resolution false ⟨9, 5, 5⟩ ∧ ¬NewsAgencies.resolution false ⟨9, 6, 3⟩))
+    "뉴스통신진흥회 이사회 의결의 재적·출석 구분"
+  let income := ((edition .incomeTax).translate? 55).getD #[]
+  check (income[0]!.context.terms.any (·.refersTo IncomeTax.«정의».«거주자») &&
+    !income[0]!.context.terms.any (·.refersTo InheritanceTax.«정의».«거주자»))
+    "소득세법 거주자 선언의 법률별 참조"
+  check (decide (¬IncomeTax.resident False 182 ∧ IncomeTax.resident False 183 ∧
+    IncomeTax.businessOperator True 0 True ∧ ¬IncomeTax.businessOperator False 184 False))
+    "국내 주소와 거소 기간, 사업소득의 결합"
+
+private def checkRatesAndPeriods : IO Unit := do
+  let brackets : List (Nat × Nat × Nat × Nat) :=
+    [(14_000_000, 840_000, 6, 15), (50_000_000, 6_240_000, 15, 24),
+     (88_000_000, 15_360_000, 24, 35), (150_000_000, 37_060_000, 35, 38),
+     (300_000_000, 94_060_000, 38, 40), (500_000_000, 174_060_000, 40, 42),
+     (1_000_000_000, 384_060_000, 42, 45)]
+  for (base, tax, lower, upper) in brackets do
+    check (IncomeTax.incomeTax100 (base - 1) == tax * 100 - lower &&
+      IncomeTax.incomeTax100 base == tax * 100 &&
+      IncomeTax.incomeTax100 (base + 1) == tax * 100 + upper) s!"종합소득세 경계 {base}원"
+  check ((article? .incomeTax 55).any (·.text.contains "3억8,406만원") &&
+    IncomeTax.earnedDeduction100 500_000_000 == 20_000_000 * 100 &&
+    InheritanceTax.inheritanceTax100 3_000_000_001 == 1_040_000_000 * 100 + 50)
+    "세율표 기본세액 보존과 근로소득 공제 상한"
+  check (ValueAddedTax.taxablePeriod false 6 == some 1 &&
+    ValueAddedTax.taxablePeriod false 7 == some 2 &&
+    ValueAddedTax.taxablePeriod true 7 == some 1 &&
+    (ValueAddedTax.taxablePeriod false 13).isNone) "일반과세자와 간이과세자"
+  let granted := LocalCommercialAreas.decisionPeriod 1 15 true true
+  check (LocalCommercialAreas.deemedApproval granted false == some 46 &&
+    (LocalCommercialAreas.deemedApproval granted true).isNone &&
+    (LocalCommercialAreas.decisionPeriod 1 16 true true).isNone &&
+    (LocalCommercialAreas.decisionPeriod 1 15 true false).isNone &&
+    (LocalCommercialAreas.decisionPeriod 2 10 true true).isNone) "심의기간 연장과 승인 간주일"
+  check (decide (PublicHolidays.holiday 5 1 False False False False False False ∧
+    ¬PublicHolidays.substitute False True False False ∧
+    SchoolEducation.regularEntry 2026 2027 3 1 ∧ SchoolEducation.alternateEntry 2026 2028 ∧
+    ¬SchoolEducation.alternateEntry 2026 2027)) "법정 공휴일, 대체공휴일과 취학 연도"
+  check (decide (¬RoadTraffic.intoxicated 29 ∧ RoadTraffic.drivingForbidden 30 False False True ∧
+    RoadTraffic.intoxicated 31 ∧ ¬RoadTraffic.drivingForbidden 30 False False False))
+    "혈중알코올농도 0.030퍼센트와 자전거"
+  check (decide (VocationalTraining.hours True False false 420 2100 ∧
+    ¬VocationalTraining.hours True False false 421 2100 ∧
+    VocationalTraining.hours False True true 480 2400 ∧
+    ¬VocationalTraining.hours False True true 480 2401 ∧
+    VocationalTraining.forbidden True False False 1320 ∧
+    VocationalTraining.forbidden False True False 359 ∧
+    ¬VocationalTraining.forbidden False True False 360)) "현장실습 연장 합의와 별도의 야간 금지"
+
 def main : IO Unit := do
   Declarations.checks
   Synthetic.checks
@@ -521,6 +593,8 @@ def main : IO Unit := do
   checkDeadlinesAndExceptions
   checkAgeRules
   checkScopedRules
+  checkInstitutionsAndTerms
+  checkRatesAndPeriods
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none
@@ -530,7 +604,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 547) "수록 법령 수"
+  check (Code.all.length == 747) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"

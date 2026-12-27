@@ -7,6 +7,14 @@ namespace KoreanLaw.NationalAssembly
 
 -- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
 
+/-- 제22조제1항. 설치 선언. -/
+def «설치».«국회도서관» : Institution .nationalAssembly :=
+  ⟨"국회도서관", "제22조제1항", .required, "국회의 도서 및 입법자료에 관한 업무를 처리하기 위하여 국회도서관을 둔다."⟩
+
+/-- 제22조의4제1항. 설치 선언. -/
+def «설치».«국회기록원» : Institution .nationalAssembly :=
+  ⟨"국회기록원", "제22조의4제1항", .required, "국회 의정활동 관련 기록물의 수집ㆍ분류ㆍ정리ㆍ보존ㆍ평가ㆍ활용 등 국회의 기록물관리에 관한 업무를 처리하기 위하여 국회기록원을 둔다."⟩
+
 /-- 제44조제1항. 설치 선언. -/
 def «설치».«특별위원회» : Institution .nationalAssembly :=
   ⟨"특별위원회", "제44조제1항", .optional, "국회는 둘 이상의 상임위원회와 관련된 안건이거나 특히 필요하다고 인정한 안건을 효율적으로 심사하기 위하여 본회의의 의결로 특별위원회를 둘 수 있다."⟩
@@ -14,6 +22,10 @@ def «설치».«특별위원회» : Institution .nationalAssembly :=
 /-- 제45조제1항. 설치 선언. -/
 def «설치».«예산결산특별위원회» : Institution .nationalAssembly :=
   ⟨"예산결산특별위원회", "제45조제1항", .required, "예산안, 기금운용계획안 및 결산(세입세출결산과 기금결산을 말한다. 이하 같다)을 심사하기 위하여 예산결산특별위원회를 둔다."⟩
+
+/-- 제46조제1항. 설치 선언. -/
+def «설치».«윤리특별위원회» : Institution .nationalAssembly :=
+  ⟨"윤리특별위원회", "제46조제1항", .required, "의원의 자격심사ㆍ징계에 관한 사항을 심사하기 위하여 제44조제1항에 따라 윤리특별위원회를 구성한다."⟩
 
 /-- 제46조의2제1항. 설치 선언. -/
 def «설치».«윤리심사자문위원회» : Institution .nationalAssembly :=

@@ -1,4 +1,6 @@
 """Build a standalone reader using the actual Lean values and declaration sources."""
+import base64
+import gzip
 import json
 from pathlib import Path
 import re
@@ -77,7 +79,17 @@ for finding in report["findings"]:
             raise ValueError("Unresolved Lean consistency report location")
 # Use the catalog's display order without relying on fixed index ranges in Code.all.
 by_module = {law["module"]: law for law in laws}
-payload = json.dumps([by_module[m] for m in catalog], ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
+# Compress in small batches so a single offline page fits on GitHub Pages.
+# Each line decodes independently. The browser need not retain the full JSON string.
+def pack(rows):
+    raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return base64.b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode("ascii")
+
+
+ordered = [by_module[m] for m in catalog]
+payload = "\n".join(pack(ordered[i:i + 16]) for i in range(0, len(ordered), 16))
 diagnostics = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 page = (WEB / "index.html").read_text(encoding="utf-8")
 for token, file in [("/*STYLE*/", "style.css"), ("/*APP*/", "app.js")]:

@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 계엄법 -/
 
 namespace KoreanLaw.MartialLaw
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제5조제2항. 설치 선언. -/
+def «설치».«계엄사령부» : Institution .martialLaw :=
+  ⟨"계엄사령부", "제5조제2항", .required, "계엄사령관의 계엄업무를 시행하기 위하여 계엄사령부를 둔다. 이 경우 계엄사령관은 계엄사령부의 장이 된다."⟩
+
+/-- 제5조제3항. 설치 선언. -/
+def «설치».«지역계엄사령부» : Institution .martialLaw :=
+  ⟨"지역계엄사령부", "제5조제3항", .optional, "계엄사령관은 계엄지역이 2개 이상의 도(특별시, 광역시 및 특별자치도를 포함한다)에 걸치는 경우에는 그 직무를 보조할 지구계엄사령부(地區戒嚴司令部)와 지구계엄사령부의 직무를 보조하는 지역계엄사령부를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

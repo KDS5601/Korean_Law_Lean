@@ -20,7 +20,32 @@ const paths = {
 }
 const icon = n => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
-const laws = JSON.parse($('source').textContent)
+// Decode one batch at a time, also when opened directly from disk.
+function decodeBatch(batch) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(batch)
+  const binary = atob(batch)
+  const bytes = new Uint8Array(binary.length)
+  for (let i=0; i<binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+async function readLaws() {
+  const batches = $('source').textContent.split('\n')
+  $('source').remove()
+  const result = []
+  for (const batch of batches) {
+    const bytes = decodeBatch(batch)
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+    const laws = await new Response(stream).json()
+    result.push(...laws)
+  }
+  return result
+}
+const laws = await readLaws().catch(error => {
+  $('main').textContent = typeof DecompressionStream === 'undefined'
+    ? '압축된 법령을 읽으려면 브라우저를 최신 버전으로 업데이트해 주세요.'
+    : '법령 자료를 읽지 못했습니다. 페이지를 새로 고치거나 파일을 다시 받아 주세요.'
+  throw error
+})
 const report = JSON.parse($('report').textContent)
 const groups = Array.from(new Set(laws.map(l=>l.group)),name=>[name,laws.filter(l=>l.group===name)])
 const criteria = {
