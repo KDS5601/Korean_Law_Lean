@@ -84,7 +84,7 @@ abbrev ageOfMajority (age : Nat) := 19 ≤ age
 
 ### 법정 용어와 기관 설치 선언
 
-[선언의 자료형](KoreanLaw/Declaration.lean)은 법령을 타입의 인자로 받습니다. 수록된 1,535개 법령의 3,885개 조문에 용어 선언 9,648개와 기관 설치 선언 2,651개가 있습니다.
+[선언의 자료형](KoreanLaw/Declaration.lean)은 법령을 타입의 인자로 받습니다. 수록된 1,536개 법령의 3,886개 조문에 용어 선언 9,650개와 기관 설치 선언 2,651개가 있습니다.
 
 - `LegalTerm`은 정의한 용어, 근거 조·항·호·목과 정의 문언을 보존합니다. [행정심판법 제2조](https://kds5601.github.io/Korean_Law_Lean/#read/249041/1)의 ‘재결’은 제6조의 행정심판위원회가 심판청구에 대해 행하는 판단입니다. 이를 나타내는 Lean 자료형 `«재결»`에도 같은 위원회 타입을 씁니다.
 - `Institution`은 설치 기관의 명칭과 근거, 설치 문언을 보존하고 의무·재량·조건이나 예외가 있는 경우·심판 관할을 구분합니다. 같은 법에서 같은 이름으로 여러 번 설치하면 선언 이름에 근거를 붙입니다.
@@ -132,7 +132,7 @@ open KoreanLaw
 
 ## 수록 범위
 
-2026년 12월 27일에 [국가법령정보센터 현행 법률 목록](https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=15&tabMenuId=81&lsCls=AA1&efCheck=N&outmax=2000&pg=1)과 시행본 번호 및 시행일을 대조했습니다. 현행 법률 1,736개 전부를 수록했습니다. 새로 수록한 690개 법률은 본문 31,417개 조문 중 11,282개에 개별 Lean 선언이나 조건식이 있습니다. 대한민국헌법은 별도로 셉니다. 법령명을 누르면 해당 시행본이 열립니다.
+2026년 12월 27일에 [국가법령정보센터 현행 법률 목록](https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=15&tabMenuId=81&lsCls=AA1&efCheck=N&outmax=2000&pg=1)과 시행본 번호 및 시행일을 대조했습니다. 현행 법률 1,736개 전부를 수록했습니다. 새로 수록한 690개 법률은 본문 31,417개 조문 중 11,283개에 개별 Lean 선언이나 조건식이 있습니다. 대한민국헌법은 별도로 셉니다. 법령명을 누르면 해당 시행본이 열립니다.
 
 본문 수에는 가지번호와 삭제 표시가 포함됩니다. 원문에 조 번호가 없으면 ‘본문’ 하나로 셉니다. 정의 수는 조문의 일부라도 별도 정의로 옮긴 **조 번호의 수**입니다.
 개별 정의에는 용어·기관 선언만 있거나 기한·인원 같은 수치 조건, 각 호의 결합 방식만 옮긴 경우도 있습니다. 한 조의 모든 항과 예외를 형식화했다는 뜻은 아닙니다.
@@ -662,7 +662,7 @@ open KoreanLaw
 | [국가보위에 관한 특별조치법 제5조제4항에 의한 동원대상지역 내의 토지의 수용ㆍ사용에 관한 특별조치령에 의하여 수용ㆍ사용된 토지의 정리에 관한 특별조치법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=91389&efYd=20090731) | 2009-07-31 | [5](KoreanLaw/Source/MobilizedLand.lean) | 0 | [4](KoreanLaw/MobilizedLand.lean) |
 | [국가에 귀속하는 상속재산 이전에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=96889&efYd=20091021) | 2009-10-21 | [2](KoreanLaw/Source/Escheat.lean) | 0 | [1](KoreanLaw/Escheat.lean) |
 | [국토의 계획 및 이용에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286981&efYd=20261217) | 2026-12-17 | [183](KoreanLaw/Source/LandPlanning.lean) | 24 | [60](KoreanLaw/LandPlanning.lean) |
-| [귀속재산처리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276095&efYd=20260102) | 2026-01-02 | [46](KoreanLaw/Source/VestedProperty.lean) | 2 | [5](KoreanLaw/VestedProperty.lean) |
+| [귀속재산처리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276095&efYd=20260102) | 2026-01-02 | [46](KoreanLaw/Source/VestedProperty.lean) | 2 | [6](KoreanLaw/VestedProperty.lean) |
 | [기계설비법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286983&efYd=20261217) | 2026-12-17 | [34](KoreanLaw/Source/MechanicalSystems.lean) | 0 | [13](KoreanLaw/MechanicalSystems.lean) |
 | [노후계획도시 정비 및 지원에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283189&efYd=20260804) | 2026-08-04 | [48](KoreanLaw/Source/PlannedCityRenewal.lean) | 0 | [25](KoreanLaw/PlannedCityRenewal.lean) |
 | [도시 공업지역의 관리 및 활성화에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=266695&efYd=20250604) | 2025-06-04 | [82](KoreanLaw/Source/UrbanIndustry.lean) | 0 | [31](KoreanLaw/UrbanIndustry.lean) |
@@ -2017,7 +2017,7 @@ open KoreanLaw
 | [1인 창조기업 육성에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281977&efYd=20260331) | 2026-03-31 | [24](KoreanLaw/Source/SoloEnterprise.lean) | 0 | [24](KoreanLaw/SoloEnterprise.lean) |
 | [2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) | 2024-10-22 | [99](KoreanLaw/Source/PyeongChang2018.lean) | 0 | [20](KoreanLaw/PyeongChang2018.lean) |
 
-총 **1,737개 법령**의 본문 86,663개 조문(삭제 표시 3,761개 포함)과 헌법 전문, 부칙 29,560건을 수록했습니다. 삭제 표시가 없는 82,902개 조문 중 29,543개에 개별 Lean 정의가 있습니다. 이 수에는 용어·기관 선언이나 일부 요건만 옮긴 조문도 포함합니다. 조문 이동 기록만 남은 경우에는 새 규칙을 만들지 않습니다.
+총 **1,737개 법령**의 본문 86,663개 조문(삭제 표시 3,761개 포함)과 헌법 전문, 부칙 29,560건을 수록했습니다. 삭제 표시가 없는 82,902개 조문 중 29,544개에 개별 Lean 정의가 있습니다. 이 수에는 용어·기관 선언이나 일부 요건만 옮긴 조문도 포함합니다. 조문 이동 기록만 남은 경우에는 새 규칙을 만들지 않습니다.
 
 ## 실행
 

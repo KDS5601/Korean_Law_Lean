@@ -87,6 +87,9 @@ def defined_names(label, text):
     in_definition = bool(LABEL.fullmatch(label))
     text = PREFIX.sub("", text.translate(CLEAN))
     text = re.sub(r'\(이하 "[^"]+"이?라 한다\)|\([一-龥豈-﫿]+\)', '', text)
+    # 제목 없는 옛 조문과 “본법에서 A라 함은 … 말하며 B라 함은 …”의 병렬 정의.
+    if re.match(r'본법에서 [가-힣]+라 함은 ', text):
+        return re.findall(r'(?:^본법에서 |말하며,? )([가-힣]+?)이?라 함은 ', text)
     intro = HEADER.match(text)
     start = intro.end() if intro else 0
     if in_definition and '"' in text:

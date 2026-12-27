@@ -236,6 +236,13 @@ class RuleTest(unittest.TestCase):
                               [("자문협의회", "optional"), ("자료진흥원", "required"),
                                ("가청", "required"), ("나청", "required")])
 
+    def test_old_definitions_without_headings(self):
+        names = rules.declarations.defined_names
+        self.assertEqual(names("제2조", "본법에서 귀속재산이라 함은 이양된 재산을 지칭한다."), ["귀속재산"])
+        self.assertEqual(names("정의", "본법에서 상법이라 함은 신법을 말하며 구법이라 함은 종전 법을 말한다."),
+                         ["상법", "구법"])
+        self.assertEqual(names("제3조", "본법에서 규정한 재산을 말한다."), [])
+
     def test_declarations_without_partial_rules(self):
         manual = "namespace KoreanLaw.Sample\n\ndef manual : Nat := 7\n\nend KoreanLaw.Sample\n"
         source = '''  ⟨⟨2, 0⟩, false, "", "제2조(정의)", #[

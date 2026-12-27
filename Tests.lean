@@ -845,6 +845,13 @@ private def checkStatuteBoundaries : IO Unit := do
     "산림복지심의위원회 위촉·추천 인원 대비 특정 성 비율과 위원장 인정 예외"
 
 private def checkAddedDeclarations : IO Unit := do
+  check (((edition .vestedProperty).translate? 1).any fun rows =>
+    rows[0]!.context.terms.any (·.refersTo VestedProperty.«정의».«귀속재산»))
+    "제목 없는 귀속재산처리법 제2조의 정의를 제1조에서도 참조"
+  check (((edition .commercialEnactment).translate? 2).any fun rows =>
+    rows[0]!.context.terms.any (·.refersTo CommercialEnactment.«정의».«상법») &&
+    rows[0]!.context.terms.any (·.refersTo CommercialEnactment.«정의».«구법»))
+    "상법시행법 제1조의 상법·구법을 각각 선언"
   let names := ((edition .conscription).declarationsAt "제2조제2항").map (·.name)
   check (names.contains "○○세부터" && names.contains "○○세까지" &&
     ServicePay.«정의».«특별급여».citation == ServicePay.«정의».«기본급여».citation)

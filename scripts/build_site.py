@@ -28,6 +28,9 @@ def attach_definitions(law):
         elif "declarationCount" in a and "logicLine" not in a:
             a["logicLine"] = a["code"].count("\n") + 3
         a["code"] = (a.get("code", "") + "\n\n" + block[0]).strip()
+    # Structural parsing can find a definition even when its declaration was omitted.
+    terms = {(a["num"], d["ref"], d["name"]) for a in articles.values()
+             for c in a["clauses"] for d in c.get("declarations", []) if d["kind"] == "용어 정의"}
     for a in articles.values():
         if a.get("allParagraphsDeleted"):
             if a["deleted"] or a["clauses"] or a.get("code"):
@@ -42,6 +45,8 @@ def attach_definitions(law):
             raise ValueError((module, a["num"], "Lean declaration mismatch"))
         for c in a["clauses"]:
             for ref in c.get("refs", []):
+                if ref["kind"] == "정의" and (ref["num"], ref["label"], ref["word"]) not in terms:
+                    raise ValueError((module, a["num"], "Missing Lean term declaration", ref))
                 target = articles[ref["num"]]
                 if (target["deleted"] or not 0 <= ref["i"] < len(target["lines"])
                         or not ref["label"].startswith(ref["num"])):
