@@ -6,7 +6,11 @@ Lean이 수록된 조문에서 **조문 간 모순 후보**와 **한 조문 안�
 
 ## 열람 페이지
 
-저장소에서 [Lean 4](https://lean-lang.org/install/)와 Python 3.10 이상으로 다음 명령을 실행합니다.
+[법령 열람 페이지 열기](https://kds5601.github.io/Korean_Law_Lean/)
+
+`main`에 변경이 반영되면 [GitHub Actions](https://github.com/KDS5601/Korean_Law_Lean/actions/workflows/pages.yml)가 Lean 테스트와 부분 조건 대조를 실행합니다. 검사를 통과하면 열람 페이지를 다시 만들어 `gh-pages` 브랜치에 배포합니다. 페이지에 쓰이는 데이터는 저장소에 수록된 시행본입니다.
+
+직접 빌드하려면 저장소에서 [Lean 4](https://lean-lang.org/install/)와 Python 3.10 이상으로 다음 명령을 실행합니다.
 
 ```sh
 python scripts/build_site.py
