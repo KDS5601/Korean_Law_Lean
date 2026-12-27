@@ -137,3 +137,13 @@ import KoreanLaw.Disability
 import KoreanLaw.OlderPersons
 import KoreanLaw.PublicHealth
 import KoreanLaw.YouthProtection
+import KoreanLaw.EnvironmentalPolicy
+import KoreanLaw.FireServices
+import KoreanLaw.ConstructionIndustry
+import KoreanLaw.SustainableDevelopment
+import KoreanLaw.Youth
+import KoreanLaw.Agriculture
+import KoreanLaw.CarbonNeutrality
+import KoreanLaw.MicroEnterprises
+import KoreanLaw.ArtificialIntelligence
+import KoreanLaw.DataIndustry

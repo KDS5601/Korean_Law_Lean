@@ -50,6 +50,10 @@ inductive Code where
   | koreanWave | maritimeSafety | oceanPolicy
   | museums | disability | olderPersons
   | publicHealth | youthProtection
+  | environmentalPolicy | fireServices | constructionIndustry
+  | sustainableDevelopment | youth | agriculture
+  | carbonNeutrality | microEnterprises | artificialIntelligence
+  | dataIndustry
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -93,7 +97,10 @@ def Code.all : List Code :=
     .housing, .infrastructure, .intellectualProperty, .truthCommission,
     .railways, .youngAdults, .koreanWave, .maritimeSafety,
     .oceanPolicy, .museums, .disability, .olderPersons,
-    .publicHealth, .youthProtection]
+    .publicHealth, .youthProtection,
+    .environmentalPolicy, .fireServices, .constructionIndustry, .sustainableDevelopment,
+    .youth, .agriculture, .carbonNeutrality, .microEnterprises,
+    .artificialIntelligence, .dataIndustry]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -233,6 +240,16 @@ def Code.title : Code → String
   | .olderPersons => "노인복지법"
   | .publicHealth => "국민건강증진법"
   | .youthProtection => "청소년 보호법"
+  | .environmentalPolicy => "환경정책기본법"
+  | .fireServices => "소방기본법"
+  | .constructionIndustry => "건설산업기본법"
+  | .sustainableDevelopment => "지속가능발전 기본법"
+  | .youth => "청소년 기본법"
+  | .agriculture => "농업ㆍ농촌 및 식품산업 기본법"
+  | .carbonNeutrality => "기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법"
+  | .microEnterprises => "소상공인기본법"
+  | .artificialIntelligence => "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법"
+  | .dataIndustry => "데이터 산업진흥 및 이용촉진에 관한 기본법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where
