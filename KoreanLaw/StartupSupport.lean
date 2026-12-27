@@ -1,0 +1,181 @@
+import KoreanLaw.Core
+
+/-! 중소기업창업 지원법 -/
+
+namespace KoreanLaw.StartupSupport
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제2조제11호. 정의 중 ‘39세 이하’. -/
+abbrev bound2i11 (age : Nat) : Prop :=
+  age ≤ 39
+
+/-- 제2조제12호. 정의 중 ‘39세 이하’. -/
+abbrev bound2i12 (age : Nat) : Prop :=
+  age ≤ 39
+
+/-- 제2조제13호. 정의 중 ‘40세 이상’. -/
+abbrev bound2i13 (age : Nat) : Prop :=
+  age ≥ 40
+
+/-- 제7조제1항. 창업지원종합계획의 수립 등 중 ‘3년마다’. -/
+abbrev cycle7p1 (years : Nat) : Prop :=
+  years = 3
+
+/-- 제7조제2항. 창업지원종합계획의 수립 등 중 각 호의 결합(모두). -/
+abbrev allItems7p2 (item1 item2 item3 item4 item5 item6 item7 item8 item9 item10 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5 ∧ item6 ∧ item7 ∧ item8 ∧ item9 ∧ item10
+
+/-- 제8조제1항. 창업지원시행계획의 수립 등 중 ‘매년’의 주기. -/
+abbrev annual8p1 (years : Nat) : Prop :=
+  years = 1
+
+/-- 제11조제2항. 연령별 창업지원시책의 수립 등 중 각 호의 결합(모두). -/
+abbrev allItems11p2 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4
+
+/-- 제13조제1항. 실태조사 및 통계작성 중 ‘매년’의 주기. -/
+abbrev annual13p1 (years : Nat) : Prop :=
+  years = 1
+
+/-- 제21조제3항. 창업저해 규제의 발굴 및 개선 중 특별한 사정이 없는 경우의 요청 이행. -/
+abbrev cooperation21p3 (requested excused complied : Prop) : Prop :=
+  requested ∧ ¬excused → complied
+
+/-- 제22조제3항. 창업절차 및 비용 등 부담 완화 중 특별한 사정이 없는 경우의 요청 이행. -/
+abbrev cooperation22p3 (requested excused complied : Prop) : Prop :=
+  requested ∧ ¬excused → complied
+
+/-- 제23조제4항제7호. 창업기업의 부담금 면제 중 ‘20억원 미만’(원 단위). -/
+abbrev amount23p4i7 (won : Nat) : Prop :=
+  won < 2000000000
+
+/-- 제25조제4항. 유망 신산업ㆍ기술 창업기업 집중 육성 중 ‘10년 이내’. -/
+abbrev bound25p4 (years : Nat) : Prop :=
+  years ≤ 10
+
+/-- 제39조제2항. 창업기업의 확인 등 중 ‘3년 이내’. -/
+abbrev bound39p2 (years : Nat) : Prop :=
+  years ≤ 3
+
+/-- 제39조제3항. 창업기업의 확인 등 중 ‘1년 이내’. -/
+abbrev bound39p3 (years : Nat) : Prop :=
+  years ≤ 1
+
+/-- 제40조. 창업기업 확인의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem40 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제45조제3항. 창업기업의 공장 설립계획의 승인 중 ‘20일 이내’. -/
+abbrev bound45p3 (days : Nat) : Prop :=
+  days ≤ 20
+
+/-- 제45조제3항. 창업기업의 공장 설립계획의 승인 중 ‘20일 이내’. -/
+abbrev bound45p3n2 (days : Nat) : Prop :=
+  days ≤ 20
+
+/-- 제49조제1항. 창업기업 공장 설립승인의 취소 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem49p1 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제50조. 사업분리에 의한 창업기업의 공장등록 특례 중 각 호의 결합(모두). -/
+abbrev allItems50 (item1 item2 : Prop) : Prop :=
+  item1 ∧ item2
+
+/-- 제53조제1항제2호. 창업보육센터사업자의 지정 등 중 ‘2명 이상’. -/
+abbrev bound53p1i2 (people : Nat) : Prop :=
+  people ≥ 2
+
+/-- 제53조제4항. 창업보육센터사업자의 지정 등 중 ‘100분의 1 이상’. -/
+abbrev ratio53p4 (part base : Nat) : Prop :=
+  0 < base ∧ 100 * part ≥ 1 * base
+
+/-- 제54조제2항. 중소기업상담회사의 등록 등 중 각 호의 결합(모두). -/
+abbrev allItems54p2 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3
+
+/-- 제56조제1항. 지정 등의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem56p1 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제56조제1항제3호. 지정 등의 취소 중 ‘1년 이상’. -/
+abbrev bound56p1i3 (years : Nat) : Prop :=
+  years ≥ 1
+
+/-- 제56조제2항. 지정 등의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem56p2 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제56조제2항제3호. 지정 등의 취소 중 ‘1년 이상’. -/
+abbrev bound56p2i3 (years : Nat) : Prop :=
+  years ≥ 1
+
+/-- 제56조제3항. 지정 등의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem56p3 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제56조제3항제3호. 지정 등의 취소 중 ‘1년 이상’. -/
+abbrev bound56p3i3 (years : Nat) : Prop :=
+  years ≥ 1
+
+/-- 제56조제4항. 지정 등의 취소 중 ‘2년 이내’. -/
+abbrev bound56p4 (years : Nat) : Prop :=
+  years ≤ 2
+
+/-- 제56조제5항. 지정 등의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem56p5 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제56조제6항. 지정 등의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem56p6 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제56조제7항. 지정 등의 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem56p7 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제56조제7항제2호. 지정 등의 취소 중 ‘6개월 이내’. -/
+abbrev bound56p7i2 (months : Nat) : Prop :=
+  months ≤ 6
+
+/-- 제56조제7항제4호. 지정 등의 취소 중 ‘1년 이상’. -/
+abbrev bound56p7i4 (years : Nat) : Prop :=
+  years ≥ 1
+
+/-- 제62조제1항. 자료의 요청 중 특별한 사유가 없는 경우의 요청 이행. -/
+abbrev cooperation62p1 (requested excused complied : Prop) : Prop :=
+  requested ∧ ¬excused → complied
+
+/-- 제62조제3항. 자료의 요청 중 특별한 사유가 없는 경우의 요청 이행. -/
+abbrev cooperation62p3 (requested excused complied : Prop) : Prop :=
+  requested ∧ ¬excused → complied
+
+/-- 제63조제1항. 창업지원사업에 대한 참여제한 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem63p1 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제64조. 벌칙 중 ‘5년 이하’. -/
+abbrev bound64 (years : Nat) : Prop :=
+  years ≤ 5
+
+/-- 제64조. 벌칙 중 ‘5천만원 이하’(원 단위). -/
+abbrev amount64 (won : Nat) : Prop :=
+  won ≤ 50000000
+
+/-- 제65조. 양벌규정 중 위반 방지를 위한 상당한 주의ㆍ감독의 예외. -/
+abbrev dueCare65 (diligentCare diligentSupervision : Prop) : Prop :=
+  diligentCare ∧ diligentSupervision
+
+/-- 제66조제1항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem66p1 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제66조제1항. 과태료 중 ‘500만원 이하’(원 단위). -/
+abbrev amount66p1 (won : Nat) : Prop :=
+  won ≤ 5000000
+
+/-- 제66조제2항. 과태료 중 ‘300만원 이하’(원 단위). -/
+abbrev amount66p2 (won : Nat) : Prop :=
+  won ≤ 3000000
+
+end KoreanLaw.StartupSupport

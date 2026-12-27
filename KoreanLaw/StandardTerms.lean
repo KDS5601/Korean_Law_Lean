@@ -1,0 +1,121 @@
+import KoreanLaw.Core
+
+/-! 약관의 규제에 관한 법률 -/
+
+namespace KoreanLaw.StandardTerms
+
+/-- 제4조. 사업자와 고객이 약관과 다르게 합의한 사항의 우선 적용. -/
+abbrev priority (differentAgreement agreementPrevails : Prop) : Prop :=
+  differentAgreement → agreementPrevails
+
+/-- 제5조제2항. 뜻이 불분명한 약관의 고객 유리 해석. -/
+abbrev ambiguity (clear favorableToCustomer : Prop) : Prop :=
+  ¬clear → favorableToCustomer
+
+/-- 제6조제1항. 신의성실의 원칙을 위반해 공정성을 잃은 약관의 효력. -/
+abbrev unfairTerm (badFaith unfair valid : Prop) : Prop :=
+  badFaith ∧ unfair → ¬valid
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제6조제2항. 일반원칙 중 각 호의 결합(어느 하나). -/
+abbrev anyItem6p2 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제7조. 면책조항의 금지 중 각 호의 결합(어느 하나). -/
+abbrev anyItem7 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제9조. 계약의 해제ㆍ해지 중 각 호의 결합(어느 하나). -/
+abbrev anyItem9 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제10조. 채무의 이행 중 각 호의 결합(어느 하나). -/
+abbrev anyItem10 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제11조. 고객의 권익 보호 중 각 호의 결합(어느 하나). -/
+abbrev anyItem11 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제12조. 의사표시의 의제 중 각 호의 결합(어느 하나). -/
+abbrev anyItem12 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제14조. 소송 제기의 금지 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem14 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제17조의2제2항. 시정 조치 중 각 호의 결합(어느 하나). -/
+abbrev anyItem17s2p2 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제19조의3제3항. 표준약관 중 각 호의 결합(어느 하나). -/
+abbrev anyItem19s3p3 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제19조의3제4항. 표준약관 중 ‘4개월 이내’. -/
+abbrev bound19s3p4 (months : Nat) : Prop :=
+  months ≤ 4
+
+/-- 제20조제1항. 조사 중 각 호의 결합(어느 하나). -/
+abbrev anyItem20p1 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제24조제5항. 약관 분쟁조정협의회의 설치 및 구성 중 각 호의 결합(어느 하나). -/
+abbrev anyItem24p5 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제25조제3항. 협의회의 회의 중 재적위원 과반수 출석과 출석위원 과반수 찬성. -/
+abbrev passes25p3 (v : Vote) : Prop :=
+  v.valid ∧ majority v.present v.total ∧ majority v.yes v.present
+
+/-- 제26조제1항. 협의회 위원의 제척ㆍ기피ㆍ회피 중 각 호의 결합(어느 하나). -/
+abbrev anyItem26p1 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제27조의2제4항. 조정 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem27s2p4 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제30조제2항. 적용 범위 중 다른 법률의 특별 규정이 없는 경우. -/
+abbrev application30p2 (withinScope specialRule applies : Prop) : Prop :=
+  withinScope ∧ ¬specialRule → applies
+
+/-- 제32조. 벌칙 중 ‘2년 이하’. -/
+abbrev bound32 (years : Nat) : Prop :=
+  years ≤ 2
+
+/-- 제32조. 벌칙 중 ‘1억원 이하’(원 단위). -/
+abbrev amount32 (won : Nat) : Prop :=
+  won ≤ 100000000
+
+/-- 제33조. 양벌규정 중 위반 방지를 위한 상당한 주의ㆍ감독의 예외. -/
+abbrev dueCare33 (diligentCare diligentSupervision : Prop) : Prop :=
+  diligentCare ∧ diligentSupervision
+
+/-- 제34조제1항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem34p1 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제34조제1항. 과태료 중 ‘5천만원 이하’(원 단위). -/
+abbrev amount34p1 (won : Nat) : Prop :=
+  won ≤ 50000000
+
+/-- 제34조제2항. 과태료 중 ‘1천만원 이하’(원 단위). -/
+abbrev amount34p2 (won : Nat) : Prop :=
+  won ≤ 10000000
+
+/-- 제34조제3항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem34p3 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제34조제3항. 과태료 중 ‘500만원 이하’(원 단위). -/
+abbrev amount34p3 (won : Nat) : Prop :=
+  won ≤ 5000000
+
+/-- 제34조제4항. 과태료 중 ‘100만원 이하’(원 단위). -/
+abbrev amount34p4 (won : Nat) : Prop :=
+  won ≤ 1000000
+
+end KoreanLaw.StandardTerms

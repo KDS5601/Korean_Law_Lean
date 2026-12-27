@@ -54,6 +54,73 @@ inductive Code where
   | sustainableDevelopment | youth | agriculture
   | carbonNeutrality | microEnterprises | artificialIntelligence
   | dataIndustry
+  | boardOfAudit | publicAudit | publicInstitutions
+  | publicFundsRecovery | parliamentaryInspection | electionCommission
+  | politicalParties | localReferendum | residentRecall
+  | antiCorruption | subsidies | localSubsidies
+  | procurement | electronicProcurement | administrativeExecution
+  | administrativeAgents | governmentCommittees | legalInformation
+  | passports | refugees | policeDuties
+  | policeOrganization | minorOffenses | martialLaw
+  | assembly | communicationsPrivacy | habeasCorpus
+  | juryTrial | summaryTrials | juveniles
+  | crimeVictims | crimeReporters | pardons
+  | extradition | criminalAssistance | civilAssistance
+  | stateLitigation | electronicCivilProcedure | electronicCriminalProcedure
+  | barExam | housingLease | commercialLease
+  | rentalFraud | housingSupport | realtors
+  | appraisal | realEstatePrices | realEstateNames
+  | specialRegistration | realEstateDevelopment | buildingSales
+  | developmentGains | landCompensation | provisionalRegistration
+  | movableCollateral | guardianshipRegistry | lostProperty
+  | roadAddresses | sealCertificates | charitableTrusts
+  | financialConsumers | financialNames | depositProtection
+  | electronicFinance | virtualAssets | onlineInvestment
+  | voicePhishing | creditInformation | personalDebtors
+  | lending | insuranceFraud | financialTransactions
+  | standardTerms | electronicCommerce | doorToDoorSales
+  | fairTrade | franchiseTransactions | agencyTransactions
+  | consumerCooperatives | foreignExchange | employmentInsurance
+  | nationalPension | pensionLinkage | retirementBenefits
+  | fixedTermWork | dispatchedWorkers | foreignWorkers
+  | equalEmployment | ageDiscrimination | youthEmployment
+  | jobSeekers | vocationalSkills | technicalQualifications
+  | laborAttorneys | officialsUnions | teachersUnions
+  | laborCouncil | socialEnterprises | emergencyWelfare
+  | longTermCare | domesticViolencePrevention | domesticViolence
+  | stalkingPrevention | stalking | sexualViolencePrevention
+  | sexualViolence | traffickingPrevention | disabilityDiscrimination
+  | multiculturalFamilies | domesticAdoption | internationalAdoption
+  | childCare | childAbuse | missingChildren
+  | youthCarers | familyFriendly | youthWelfare
+  | outOfSchoolYouth | homelessness | lonelyDeaths
+  | cancer | dementia | rareDiseases
+  | aidsPrevention | oralHealth | nutrition
+  | healthFoods | childNutrition | dietaryEducation
+  | drinkingWater | bloodManagement | lifeSustainingTreatment
+  | bioethics | medicalTechnicians | healthWorkforce
+  | localHospitals | healthTechnology | inVitroDiagnostics
+  | cosmetics | crisisPregnancy | earlyEducation
+  | educationOfficials | teachersStatus | schoolViolence
+  | schoolAccidents | schoolMeals | schoolLibraries
+  | schoolEnvironment | basicEducation | alternativeEducation
+  | studentSupport | careerEducation | giftedEducation
+  | academicResearch | artsPromotion | performances
+  | popularCulture | artistWelfare | readingCulture
+  | pressArbitration | electronicSignature | locationInformation
+  | internetAddresses | cloudComputing | informationInfrastructure
+  | informationSecurityIndustry | communicationsConvergence | virtualConvergence
+  | contentIndustry | knowledgeInformation | supercomputing
+  | strategicTechnology | technologyTransfer | industrialTechnologyProtection
+  | industrialInnovation | basicResearch | laboratorySafety
+  | startupSupport | womenEnterprises | disabilityEnterprises
+  | seriousAccidents | childSafety | childProducts
+  | firePrevention | fireFacilities | hazardousMaterials
+  | electricalSafety | disasterRelief | earthquakeDisasters
+  | trafficSafety | accessibleTransport | parking
+  | aviationSecurity | noiseVibration | environmentalHealth
+  | environmentalAssessment | pollutionDamage | circularEconomy
+  | wetlands | groundwater
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -100,7 +167,57 @@ def Code.all : List Code :=
     .publicHealth, .youthProtection,
     .environmentalPolicy, .fireServices, .constructionIndustry, .sustainableDevelopment,
     .youth, .agriculture, .carbonNeutrality, .microEnterprises,
-    .artificialIntelligence, .dataIndustry]
+    .artificialIntelligence, .dataIndustry,
+    .boardOfAudit, .publicAudit, .publicInstitutions, .publicFundsRecovery,
+    .parliamentaryInspection, .electionCommission, .politicalParties, .localReferendum,
+    .residentRecall, .antiCorruption, .subsidies, .localSubsidies,
+    .procurement, .electronicProcurement, .administrativeExecution, .administrativeAgents,
+    .governmentCommittees, .legalInformation, .passports, .refugees,
+    .policeDuties, .policeOrganization, .minorOffenses, .martialLaw,
+    .assembly, .communicationsPrivacy, .habeasCorpus, .juryTrial,
+    .summaryTrials, .juveniles, .crimeVictims, .crimeReporters,
+    .pardons, .extradition, .criminalAssistance, .civilAssistance,
+    .stateLitigation, .electronicCivilProcedure, .electronicCriminalProcedure, .barExam,
+    .housingLease, .commercialLease, .rentalFraud, .housingSupport,
+    .realtors, .appraisal, .realEstatePrices, .realEstateNames,
+    .specialRegistration, .realEstateDevelopment, .buildingSales, .developmentGains,
+    .landCompensation, .provisionalRegistration, .movableCollateral, .guardianshipRegistry,
+    .lostProperty, .roadAddresses, .sealCertificates, .charitableTrusts,
+    .financialConsumers, .financialNames, .depositProtection, .electronicFinance,
+    .virtualAssets, .onlineInvestment, .voicePhishing, .creditInformation,
+    .personalDebtors, .lending, .insuranceFraud, .financialTransactions,
+    .standardTerms, .electronicCommerce, .doorToDoorSales, .fairTrade,
+    .franchiseTransactions, .agencyTransactions, .consumerCooperatives, .foreignExchange,
+    .employmentInsurance, .nationalPension, .pensionLinkage, .retirementBenefits,
+    .fixedTermWork, .dispatchedWorkers, .foreignWorkers, .equalEmployment,
+    .ageDiscrimination, .youthEmployment, .jobSeekers, .vocationalSkills,
+    .technicalQualifications, .laborAttorneys, .officialsUnions, .teachersUnions,
+    .laborCouncil, .socialEnterprises, .emergencyWelfare, .longTermCare,
+    .domesticViolencePrevention, .domesticViolence, .stalkingPrevention, .stalking,
+    .sexualViolencePrevention, .sexualViolence, .traffickingPrevention, .disabilityDiscrimination,
+    .multiculturalFamilies, .domesticAdoption, .internationalAdoption, .childCare,
+    .childAbuse, .missingChildren, .youthCarers, .familyFriendly,
+    .youthWelfare, .outOfSchoolYouth, .homelessness, .lonelyDeaths,
+    .cancer, .dementia, .rareDiseases, .aidsPrevention,
+    .oralHealth, .nutrition, .healthFoods, .childNutrition,
+    .dietaryEducation, .drinkingWater, .bloodManagement, .lifeSustainingTreatment,
+    .bioethics, .medicalTechnicians, .healthWorkforce, .localHospitals,
+    .healthTechnology, .inVitroDiagnostics, .cosmetics, .crisisPregnancy,
+    .earlyEducation, .educationOfficials, .teachersStatus, .schoolViolence,
+    .schoolAccidents, .schoolMeals, .schoolLibraries, .schoolEnvironment,
+    .basicEducation, .alternativeEducation, .studentSupport, .careerEducation,
+    .giftedEducation, .academicResearch, .artsPromotion, .performances,
+    .popularCulture, .artistWelfare, .readingCulture, .pressArbitration,
+    .electronicSignature, .locationInformation, .internetAddresses, .cloudComputing,
+    .informationInfrastructure, .informationSecurityIndustry, .communicationsConvergence, .virtualConvergence,
+    .contentIndustry, .knowledgeInformation, .supercomputing, .strategicTechnology,
+    .technologyTransfer, .industrialTechnologyProtection, .industrialInnovation, .basicResearch,
+    .laboratorySafety, .startupSupport, .womenEnterprises, .disabilityEnterprises,
+    .seriousAccidents, .childSafety, .childProducts, .firePrevention,
+    .fireFacilities, .hazardousMaterials, .electricalSafety, .disasterRelief,
+    .earthquakeDisasters, .trafficSafety, .accessibleTransport, .parking,
+    .aviationSecurity, .noiseVibration, .environmentalHealth, .environmentalAssessment,
+    .pollutionDamage, .circularEconomy, .wetlands, .groundwater]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -250,6 +367,206 @@ def Code.title : Code → String
   | .microEnterprises => "소상공인기본법"
   | .artificialIntelligence => "인공지능 발전과 신뢰 기반 조성 등에 관한 기본법"
   | .dataIndustry => "데이터 산업진흥 및 이용촉진에 관한 기본법"
+  | .boardOfAudit => "감사원법"
+  | .publicAudit => "공공감사에 관한 법률"
+  | .publicInstitutions => "공공기관의 운영에 관한 법률"
+  | .publicFundsRecovery => "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률"
+  | .parliamentaryInspection => "국정감사 및 조사에 관한 법률"
+  | .electionCommission => "선거관리위원회법"
+  | .politicalParties => "정당법"
+  | .localReferendum => "주민투표법"
+  | .residentRecall => "주민소환에 관한 법률"
+  | .antiCorruption => "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률"
+  | .subsidies => "보조금 관리에 관한 법률"
+  | .localSubsidies => "지방자치단체 보조금 관리에 관한 법률"
+  | .procurement => "조달사업에 관한 법률"
+  | .electronicProcurement => "전자조달의 이용 및 촉진에 관한 법률"
+  | .administrativeExecution => "행정대집행법"
+  | .administrativeAgents => "행정사법"
+  | .governmentCommittees => "행정기관 소속 위원회의 설치ㆍ운영에 관한 법률"
+  | .legalInformation => "법령정보의 관리 및 제공에 관한 법률"
+  | .passports => "여권법"
+  | .refugees => "난민법"
+  | .policeDuties => "경찰관 직무집행법"
+  | .policeOrganization => "국가경찰과 자치경찰의 조직 및 운영에 관한 법률"
+  | .minorOffenses => "경범죄 처벌법"
+  | .martialLaw => "계엄법"
+  | .assembly => "집회 및 시위에 관한 법률"
+  | .communicationsPrivacy => "통신비밀보호법"
+  | .habeasCorpus => "인신보호법"
+  | .juryTrial => "국민의 형사재판 참여에 관한 법률"
+  | .summaryTrials => "즉결심판에 관한 절차법"
+  | .juveniles => "소년법"
+  | .crimeVictims => "범죄피해자 보호법"
+  | .crimeReporters => "특정범죄신고자 등 보호법"
+  | .pardons => "사면법"
+  | .extradition => "범죄인 인도법"
+  | .criminalAssistance => "국제형사사법 공조법"
+  | .civilAssistance => "국제민사사법공조법"
+  | .stateLitigation => "국가를 당사자로 하는 소송에 관한 법률"
+  | .electronicCivilProcedure => "민사소송 등에서의 전자문서 이용 등에 관한 법률"
+  | .electronicCriminalProcedure => "형사사법절차에서의 전자문서 이용 등에 관한 법률"
+  | .barExam => "변호사시험법"
+  | .housingLease => "주택임대차보호법"
+  | .commercialLease => "상가건물 임대차보호법"
+  | .rentalFraud => "전세사기피해자 지원 및 주거안정에 관한 특별법"
+  | .housingSupport => "장애인ㆍ고령자 등 주거약자 지원에 관한 법률"
+  | .realtors => "공인중개사법"
+  | .appraisal => "감정평가 및 감정평가사에 관한 법률"
+  | .realEstatePrices => "부동산 가격공시에 관한 법률"
+  | .realEstateNames => "부동산 실권리자명의 등기에 관한 법률"
+  | .specialRegistration => "부동산등기 특별조치법"
+  | .realEstateDevelopment => "부동산개발업의 관리 및 육성에 관한 법률"
+  | .buildingSales => "건축물의 분양에 관한 법률"
+  | .developmentGains => "개발이익 환수에 관한 법률"
+  | .landCompensation => "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률"
+  | .provisionalRegistration => "가등기담보 등에 관한 법률"
+  | .movableCollateral => "동산ㆍ채권 등의 담보에 관한 법률"
+  | .guardianshipRegistry => "후견등기에 관한 법률"
+  | .lostProperty => "유실물법"
+  | .roadAddresses => "도로명주소법"
+  | .sealCertificates => "인감증명법"
+  | .charitableTrusts => "공익신탁법"
+  | .financialConsumers => "금융소비자 보호에 관한 법률"
+  | .financialNames => "금융실명거래 및 비밀보장에 관한 법률"
+  | .depositProtection => "예금자보호법"
+  | .electronicFinance => "전자금융거래법"
+  | .virtualAssets => "가상자산 이용자 보호 등에 관한 법률"
+  | .onlineInvestment => "온라인투자연계금융업 및 이용자 보호에 관한 법률"
+  | .voicePhishing => "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법"
+  | .creditInformation => "신용정보의 이용 및 보호에 관한 법률"
+  | .personalDebtors => "개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률"
+  | .lending => "대부업 등의 등록 및 금융이용자 보호에 관한 법률"
+  | .insuranceFraud => "보험사기방지 특별법"
+  | .financialTransactions => "특정 금융거래정보의 보고 및 이용 등에 관한 법률"
+  | .standardTerms => "약관의 규제에 관한 법률"
+  | .electronicCommerce => "전자상거래 등에서의 소비자보호에 관한 법률"
+  | .doorToDoorSales => "방문판매 등에 관한 법률"
+  | .fairTrade => "독점규제 및 공정거래에 관한 법률"
+  | .franchiseTransactions => "가맹사업거래의 공정화에 관한 법률"
+  | .agencyTransactions => "대리점거래의 공정화에 관한 법률"
+  | .consumerCooperatives => "소비자생활협동조합법"
+  | .foreignExchange => "외국환거래법"
+  | .employmentInsurance => "고용보험법"
+  | .nationalPension => "국민연금법"
+  | .pensionLinkage => "국민연금과 직역연금의 연계에 관한 법률"
+  | .retirementBenefits => "근로자퇴직급여 보장법"
+  | .fixedTermWork => "기간제 및 단시간근로자 보호 등에 관한 법률"
+  | .dispatchedWorkers => "파견근로자 보호 등에 관한 법률"
+  | .foreignWorkers => "외국인근로자의 고용 등에 관한 법률"
+  | .equalEmployment => "남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률"
+  | .ageDiscrimination => "고용상 연령차별금지 및 고령자고용촉진에 관한 법률"
+  | .youthEmployment => "청년고용촉진 특별법"
+  | .jobSeekers => "구직자 취업촉진 및 생활안정지원에 관한 법률"
+  | .vocationalSkills => "국민 평생 직업능력 개발법"
+  | .technicalQualifications => "국가기술자격법"
+  | .laborAttorneys => "공인노무사법"
+  | .officialsUnions => "공무원의 노동조합 설립 및 운영 등에 관한 법률"
+  | .teachersUnions => "교원의 노동조합 설립 및 운영 등에 관한 법률"
+  | .laborCouncil => "경제사회노동위원회법"
+  | .socialEnterprises => "사회적기업 육성법"
+  | .emergencyWelfare => "긴급복지지원법"
+  | .longTermCare => "노인장기요양보험법"
+  | .domesticViolencePrevention => "가정폭력방지 및 피해자보호 등에 관한 법률"
+  | .domesticViolence => "가정폭력범죄의 처벌 등에 관한 특례법"
+  | .stalkingPrevention => "스토킹방지 및 피해자보호 등에 관한 법률"
+  | .stalking => "스토킹범죄의 처벌 등에 관한 법률"
+  | .sexualViolencePrevention => "성폭력방지 및 피해자보호 등에 관한 법률"
+  | .sexualViolence => "성폭력범죄의 처벌 등에 관한 특례법"
+  | .traffickingPrevention => "인신매매등방지 및 피해자보호 등에 관한 법률"
+  | .disabilityDiscrimination => "장애인차별금지 및 권리구제 등에 관한 법률"
+  | .multiculturalFamilies => "다문화가족지원법"
+  | .domesticAdoption => "국내입양에 관한 특별법"
+  | .internationalAdoption => "국제입양에 관한 법률"
+  | .childCare => "아이돌봄 지원법"
+  | .childAbuse => "아동학대범죄의 처벌 등에 관한 특례법"
+  | .missingChildren => "실종아동등의 보호 및 지원에 관한 법률"
+  | .youthCarers => "가족돌봄 등 위기아동ㆍ청년 지원에 관한 법률"
+  | .familyFriendly => "가족친화 사회환경의 조성 촉진에 관한 법률"
+  | .youthWelfare => "청소년복지 지원법"
+  | .outOfSchoolYouth => "학교 밖 청소년 지원에 관한 법률"
+  | .homelessness => "노숙인 등의 복지 및 자립지원에 관한 법률"
+  | .lonelyDeaths => "고독사 예방 및 관리에 관한 법률"
+  | .cancer => "암관리법"
+  | .dementia => "치매관리법"
+  | .rareDiseases => "희귀질환관리법"
+  | .aidsPrevention => "후천성면역결핍증 예방법"
+  | .oralHealth => "구강보건법"
+  | .nutrition => "국민영양관리법"
+  | .healthFoods => "건강기능식품에 관한 법률"
+  | .childNutrition => "어린이 식생활안전관리 특별법"
+  | .dietaryEducation => "식생활교육지원법"
+  | .drinkingWater => "먹는물관리법"
+  | .bloodManagement => "혈액관리법"
+  | .lifeSustainingTreatment => "호스피스ㆍ완화의료 및 임종과정에 있는 환자의 연명의료결정에 관한 법률"
+  | .bioethics => "생명윤리 및 안전에 관한 법률"
+  | .medicalTechnicians => "의료기사 등에 관한 법률"
+  | .healthWorkforce => "보건의료인력지원법"
+  | .localHospitals => "지방의료원의 설립 및 운영에 관한 법률"
+  | .healthTechnology => "보건의료기술 진흥법"
+  | .inVitroDiagnostics => "체외진단의료기기법"
+  | .cosmetics => "화장품법"
+  | .crisisPregnancy => "위기 임신 및 보호출산 지원과 아동 보호에 관한 특별법"
+  | .earlyEducation => "유아교육법"
+  | .educationOfficials => "교육공무원법"
+  | .teachersStatus => "교원의 지위 향상 및 교육활동 보호를 위한 특별법"
+  | .schoolViolence => "학교폭력예방 및 대책에 관한 법률"
+  | .schoolAccidents => "학교안전사고 예방 및 보상에 관한 법률"
+  | .schoolMeals => "학교급식법"
+  | .schoolLibraries => "학교도서관진흥법"
+  | .schoolEnvironment => "교육환경 보호에 관한 법률"
+  | .basicEducation => "기초학력 보장법"
+  | .alternativeEducation => "대안교육기관에 관한 법률"
+  | .studentSupport => "학생맞춤통합지원법"
+  | .careerEducation => "진로교육법"
+  | .giftedEducation => "영재교육 진흥법"
+  | .academicResearch => "학술진흥법"
+  | .artsPromotion => "문화예술진흥법"
+  | .performances => "공연법"
+  | .popularCulture => "대중문화예술산업발전법"
+  | .artistWelfare => "예술인 복지법"
+  | .readingCulture => "독서문화진흥법"
+  | .pressArbitration => "언론중재 및 피해구제 등에 관한 법률"
+  | .electronicSignature => "전자서명법"
+  | .locationInformation => "위치정보의 보호 및 이용 등에 관한 법률"
+  | .internetAddresses => "인터넷주소자원에 관한 법률"
+  | .cloudComputing => "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률"
+  | .informationInfrastructure => "정보통신기반 보호법"
+  | .informationSecurityIndustry => "정보보호산업의 진흥에 관한 법률"
+  | .communicationsConvergence => "정보통신 진흥 및 융합 활성화 등에 관한 특별법"
+  | .virtualConvergence => "가상융합산업 진흥법"
+  | .contentIndustry => "콘텐츠산업 진흥법"
+  | .knowledgeInformation => "국가지식정보 연계 및 활용 촉진에 관한 법률"
+  | .supercomputing => "국가초고성능컴퓨터 활용 및 육성에 관한 법률"
+  | .strategicTechnology => "국가전략기술 육성에 관한 특별법"
+  | .technologyTransfer => "기술의 이전 및 사업화 촉진에 관한 법률"
+  | .industrialTechnologyProtection => "산업기술의 유출방지 및 보호에 관한 법률"
+  | .industrialInnovation => "산업기술혁신 촉진법"
+  | .basicResearch => "기초연구진흥 및 기술개발지원에 관한 법률"
+  | .laboratorySafety => "연구실 안전환경 조성에 관한 법률"
+  | .startupSupport => "중소기업창업 지원법"
+  | .womenEnterprises => "여성기업지원에 관한 법률"
+  | .disabilityEnterprises => "장애인기업활동 촉진법"
+  | .seriousAccidents => "중대재해 처벌 등에 관한 법률"
+  | .childSafety => "어린이안전관리에 관한 법률"
+  | .childProducts => "어린이제품 안전 특별법"
+  | .firePrevention => "화재의 예방 및 안전관리에 관한 법률"
+  | .fireFacilities => "소방시설 설치 및 관리에 관한 법률"
+  | .hazardousMaterials => "위험물안전관리법"
+  | .electricalSafety => "전기안전관리법"
+  | .disasterRelief => "재해구호법"
+  | .earthquakeDisasters => "지진ㆍ화산재해대책법"
+  | .trafficSafety => "교통안전법"
+  | .accessibleTransport => "교통약자의 이동편의 증진법"
+  | .parking => "주차장법"
+  | .aviationSecurity => "항공보안법"
+  | .noiseVibration => "소음ㆍ진동관리법"
+  | .environmentalHealth => "환경보건법"
+  | .environmentalAssessment => "환경영향평가법"
+  | .pollutionDamage => "환경오염피해 배상책임 및 구제에 관한 법률"
+  | .circularEconomy => "순환경제사회 전환 촉진법"
+  | .wetlands => "습지보전법"
+  | .groundwater => "지하수법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

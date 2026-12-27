@@ -145,6 +145,206 @@ import KoreanLaw.Source.CarbonNeutrality
 import KoreanLaw.Source.MicroEnterprises
 import KoreanLaw.Source.ArtificialIntelligence
 import KoreanLaw.Source.DataIndustry
+import KoreanLaw.Source.BoardOfAudit
+import KoreanLaw.Source.PublicAudit
+import KoreanLaw.Source.PublicInstitutions
+import KoreanLaw.Source.PublicFundsRecovery
+import KoreanLaw.Source.ParliamentaryInspection
+import KoreanLaw.Source.ElectionCommission
+import KoreanLaw.Source.PoliticalParties
+import KoreanLaw.Source.LocalReferendum
+import KoreanLaw.Source.ResidentRecall
+import KoreanLaw.Source.AntiCorruption
+import KoreanLaw.Source.Subsidies
+import KoreanLaw.Source.LocalSubsidies
+import KoreanLaw.Source.Procurement
+import KoreanLaw.Source.ElectronicProcurement
+import KoreanLaw.Source.AdministrativeExecution
+import KoreanLaw.Source.AdministrativeAgents
+import KoreanLaw.Source.GovernmentCommittees
+import KoreanLaw.Source.LegalInformation
+import KoreanLaw.Source.Passports
+import KoreanLaw.Source.Refugees
+import KoreanLaw.Source.PoliceDuties
+import KoreanLaw.Source.PoliceOrganization
+import KoreanLaw.Source.MinorOffenses
+import KoreanLaw.Source.MartialLaw
+import KoreanLaw.Source.Assembly
+import KoreanLaw.Source.CommunicationsPrivacy
+import KoreanLaw.Source.HabeasCorpus
+import KoreanLaw.Source.JuryTrial
+import KoreanLaw.Source.SummaryTrials
+import KoreanLaw.Source.Juveniles
+import KoreanLaw.Source.CrimeVictims
+import KoreanLaw.Source.CrimeReporters
+import KoreanLaw.Source.Pardons
+import KoreanLaw.Source.Extradition
+import KoreanLaw.Source.CriminalAssistance
+import KoreanLaw.Source.CivilAssistance
+import KoreanLaw.Source.StateLitigation
+import KoreanLaw.Source.ElectronicCivilProcedure
+import KoreanLaw.Source.ElectronicCriminalProcedure
+import KoreanLaw.Source.BarExam
+import KoreanLaw.Source.HousingLease
+import KoreanLaw.Source.CommercialLease
+import KoreanLaw.Source.RentalFraud
+import KoreanLaw.Source.HousingSupport
+import KoreanLaw.Source.Realtors
+import KoreanLaw.Source.Appraisal
+import KoreanLaw.Source.RealEstatePrices
+import KoreanLaw.Source.RealEstateNames
+import KoreanLaw.Source.SpecialRegistration
+import KoreanLaw.Source.RealEstateDevelopment
+import KoreanLaw.Source.BuildingSales
+import KoreanLaw.Source.DevelopmentGains
+import KoreanLaw.Source.LandCompensation
+import KoreanLaw.Source.ProvisionalRegistration
+import KoreanLaw.Source.MovableCollateral
+import KoreanLaw.Source.GuardianshipRegistry
+import KoreanLaw.Source.LostProperty
+import KoreanLaw.Source.RoadAddresses
+import KoreanLaw.Source.SealCertificates
+import KoreanLaw.Source.CharitableTrusts
+import KoreanLaw.Source.FinancialConsumers
+import KoreanLaw.Source.FinancialNames
+import KoreanLaw.Source.DepositProtection
+import KoreanLaw.Source.ElectronicFinance
+import KoreanLaw.Source.VirtualAssets
+import KoreanLaw.Source.OnlineInvestment
+import KoreanLaw.Source.VoicePhishing
+import KoreanLaw.Source.CreditInformation
+import KoreanLaw.Source.PersonalDebtors
+import KoreanLaw.Source.Lending
+import KoreanLaw.Source.InsuranceFraud
+import KoreanLaw.Source.FinancialTransactions
+import KoreanLaw.Source.StandardTerms
+import KoreanLaw.Source.ElectronicCommerce
+import KoreanLaw.Source.DoorToDoorSales
+import KoreanLaw.Source.FairTrade
+import KoreanLaw.Source.FranchiseTransactions
+import KoreanLaw.Source.AgencyTransactions
+import KoreanLaw.Source.ConsumerCooperatives
+import KoreanLaw.Source.ForeignExchange
+import KoreanLaw.Source.EmploymentInsurance
+import KoreanLaw.Source.NationalPension
+import KoreanLaw.Source.PensionLinkage
+import KoreanLaw.Source.RetirementBenefits
+import KoreanLaw.Source.FixedTermWork
+import KoreanLaw.Source.DispatchedWorkers
+import KoreanLaw.Source.ForeignWorkers
+import KoreanLaw.Source.EqualEmployment
+import KoreanLaw.Source.AgeDiscrimination
+import KoreanLaw.Source.YouthEmployment
+import KoreanLaw.Source.JobSeekers
+import KoreanLaw.Source.VocationalSkills
+import KoreanLaw.Source.TechnicalQualifications
+import KoreanLaw.Source.LaborAttorneys
+import KoreanLaw.Source.OfficialsUnions
+import KoreanLaw.Source.TeachersUnions
+import KoreanLaw.Source.LaborCouncil
+import KoreanLaw.Source.SocialEnterprises
+import KoreanLaw.Source.EmergencyWelfare
+import KoreanLaw.Source.LongTermCare
+import KoreanLaw.Source.DomesticViolencePrevention
+import KoreanLaw.Source.DomesticViolence
+import KoreanLaw.Source.StalkingPrevention
+import KoreanLaw.Source.Stalking
+import KoreanLaw.Source.SexualViolencePrevention
+import KoreanLaw.Source.SexualViolence
+import KoreanLaw.Source.TraffickingPrevention
+import KoreanLaw.Source.DisabilityDiscrimination
+import KoreanLaw.Source.MulticulturalFamilies
+import KoreanLaw.Source.DomesticAdoption
+import KoreanLaw.Source.InternationalAdoption
+import KoreanLaw.Source.ChildCare
+import KoreanLaw.Source.ChildAbuse
+import KoreanLaw.Source.MissingChildren
+import KoreanLaw.Source.YouthCarers
+import KoreanLaw.Source.FamilyFriendly
+import KoreanLaw.Source.YouthWelfare
+import KoreanLaw.Source.OutOfSchoolYouth
+import KoreanLaw.Source.Homelessness
+import KoreanLaw.Source.LonelyDeaths
+import KoreanLaw.Source.Cancer
+import KoreanLaw.Source.Dementia
+import KoreanLaw.Source.RareDiseases
+import KoreanLaw.Source.AidsPrevention
+import KoreanLaw.Source.OralHealth
+import KoreanLaw.Source.Nutrition
+import KoreanLaw.Source.HealthFoods
+import KoreanLaw.Source.ChildNutrition
+import KoreanLaw.Source.DietaryEducation
+import KoreanLaw.Source.DrinkingWater
+import KoreanLaw.Source.BloodManagement
+import KoreanLaw.Source.LifeSustainingTreatment
+import KoreanLaw.Source.Bioethics
+import KoreanLaw.Source.MedicalTechnicians
+import KoreanLaw.Source.HealthWorkforce
+import KoreanLaw.Source.LocalHospitals
+import KoreanLaw.Source.HealthTechnology
+import KoreanLaw.Source.InVitroDiagnostics
+import KoreanLaw.Source.Cosmetics
+import KoreanLaw.Source.CrisisPregnancy
+import KoreanLaw.Source.EarlyEducation
+import KoreanLaw.Source.EducationOfficials
+import KoreanLaw.Source.TeachersStatus
+import KoreanLaw.Source.SchoolViolence
+import KoreanLaw.Source.SchoolAccidents
+import KoreanLaw.Source.SchoolMeals
+import KoreanLaw.Source.SchoolLibraries
+import KoreanLaw.Source.SchoolEnvironment
+import KoreanLaw.Source.BasicEducation
+import KoreanLaw.Source.AlternativeEducation
+import KoreanLaw.Source.StudentSupport
+import KoreanLaw.Source.CareerEducation
+import KoreanLaw.Source.GiftedEducation
+import KoreanLaw.Source.AcademicResearch
+import KoreanLaw.Source.ArtsPromotion
+import KoreanLaw.Source.Performances
+import KoreanLaw.Source.PopularCulture
+import KoreanLaw.Source.ArtistWelfare
+import KoreanLaw.Source.ReadingCulture
+import KoreanLaw.Source.PressArbitration
+import KoreanLaw.Source.ElectronicSignature
+import KoreanLaw.Source.LocationInformation
+import KoreanLaw.Source.InternetAddresses
+import KoreanLaw.Source.CloudComputing
+import KoreanLaw.Source.InformationInfrastructure
+import KoreanLaw.Source.InformationSecurityIndustry
+import KoreanLaw.Source.CommunicationsConvergence
+import KoreanLaw.Source.VirtualConvergence
+import KoreanLaw.Source.ContentIndustry
+import KoreanLaw.Source.KnowledgeInformation
+import KoreanLaw.Source.Supercomputing
+import KoreanLaw.Source.StrategicTechnology
+import KoreanLaw.Source.TechnologyTransfer
+import KoreanLaw.Source.IndustrialTechnologyProtection
+import KoreanLaw.Source.IndustrialInnovation
+import KoreanLaw.Source.BasicResearch
+import KoreanLaw.Source.LaboratorySafety
+import KoreanLaw.Source.StartupSupport
+import KoreanLaw.Source.WomenEnterprises
+import KoreanLaw.Source.DisabilityEnterprises
+import KoreanLaw.Source.SeriousAccidents
+import KoreanLaw.Source.ChildSafety
+import KoreanLaw.Source.ChildProducts
+import KoreanLaw.Source.FirePrevention
+import KoreanLaw.Source.FireFacilities
+import KoreanLaw.Source.HazardousMaterials
+import KoreanLaw.Source.ElectricalSafety
+import KoreanLaw.Source.DisasterRelief
+import KoreanLaw.Source.EarthquakeDisasters
+import KoreanLaw.Source.TrafficSafety
+import KoreanLaw.Source.AccessibleTransport
+import KoreanLaw.Source.Parking
+import KoreanLaw.Source.AviationSecurity
+import KoreanLaw.Source.NoiseVibration
+import KoreanLaw.Source.EnvironmentalHealth
+import KoreanLaw.Source.EnvironmentalAssessment
+import KoreanLaw.Source.PollutionDamage
+import KoreanLaw.Source.CircularEconomy
+import KoreanLaw.Source.Wetlands
+import KoreanLaw.Source.Groundwater
 
 namespace KoreanLaw
 
@@ -296,6 +496,206 @@ def edition : Code → Edition
   | .microEnterprises => Source.MicroEnterprises.edition
   | .artificialIntelligence => Source.ArtificialIntelligence.edition
   | .dataIndustry => Source.DataIndustry.edition
+  | .boardOfAudit => Source.BoardOfAudit.edition
+  | .publicAudit => Source.PublicAudit.edition
+  | .publicInstitutions => Source.PublicInstitutions.edition
+  | .publicFundsRecovery => Source.PublicFundsRecovery.edition
+  | .parliamentaryInspection => Source.ParliamentaryInspection.edition
+  | .electionCommission => Source.ElectionCommission.edition
+  | .politicalParties => Source.PoliticalParties.edition
+  | .localReferendum => Source.LocalReferendum.edition
+  | .residentRecall => Source.ResidentRecall.edition
+  | .antiCorruption => Source.AntiCorruption.edition
+  | .subsidies => Source.Subsidies.edition
+  | .localSubsidies => Source.LocalSubsidies.edition
+  | .procurement => Source.Procurement.edition
+  | .electronicProcurement => Source.ElectronicProcurement.edition
+  | .administrativeExecution => Source.AdministrativeExecution.edition
+  | .administrativeAgents => Source.AdministrativeAgents.edition
+  | .governmentCommittees => Source.GovernmentCommittees.edition
+  | .legalInformation => Source.LegalInformation.edition
+  | .passports => Source.Passports.edition
+  | .refugees => Source.Refugees.edition
+  | .policeDuties => Source.PoliceDuties.edition
+  | .policeOrganization => Source.PoliceOrganization.edition
+  | .minorOffenses => Source.MinorOffenses.edition
+  | .martialLaw => Source.MartialLaw.edition
+  | .assembly => Source.Assembly.edition
+  | .communicationsPrivacy => Source.CommunicationsPrivacy.edition
+  | .habeasCorpus => Source.HabeasCorpus.edition
+  | .juryTrial => Source.JuryTrial.edition
+  | .summaryTrials => Source.SummaryTrials.edition
+  | .juveniles => Source.Juveniles.edition
+  | .crimeVictims => Source.CrimeVictims.edition
+  | .crimeReporters => Source.CrimeReporters.edition
+  | .pardons => Source.Pardons.edition
+  | .extradition => Source.Extradition.edition
+  | .criminalAssistance => Source.CriminalAssistance.edition
+  | .civilAssistance => Source.CivilAssistance.edition
+  | .stateLitigation => Source.StateLitigation.edition
+  | .electronicCivilProcedure => Source.ElectronicCivilProcedure.edition
+  | .electronicCriminalProcedure => Source.ElectronicCriminalProcedure.edition
+  | .barExam => Source.BarExam.edition
+  | .housingLease => Source.HousingLease.edition
+  | .commercialLease => Source.CommercialLease.edition
+  | .rentalFraud => Source.RentalFraud.edition
+  | .housingSupport => Source.HousingSupport.edition
+  | .realtors => Source.Realtors.edition
+  | .appraisal => Source.Appraisal.edition
+  | .realEstatePrices => Source.RealEstatePrices.edition
+  | .realEstateNames => Source.RealEstateNames.edition
+  | .specialRegistration => Source.SpecialRegistration.edition
+  | .realEstateDevelopment => Source.RealEstateDevelopment.edition
+  | .buildingSales => Source.BuildingSales.edition
+  | .developmentGains => Source.DevelopmentGains.edition
+  | .landCompensation => Source.LandCompensation.edition
+  | .provisionalRegistration => Source.ProvisionalRegistration.edition
+  | .movableCollateral => Source.MovableCollateral.edition
+  | .guardianshipRegistry => Source.GuardianshipRegistry.edition
+  | .lostProperty => Source.LostProperty.edition
+  | .roadAddresses => Source.RoadAddresses.edition
+  | .sealCertificates => Source.SealCertificates.edition
+  | .charitableTrusts => Source.CharitableTrusts.edition
+  | .financialConsumers => Source.FinancialConsumers.edition
+  | .financialNames => Source.FinancialNames.edition
+  | .depositProtection => Source.DepositProtection.edition
+  | .electronicFinance => Source.ElectronicFinance.edition
+  | .virtualAssets => Source.VirtualAssets.edition
+  | .onlineInvestment => Source.OnlineInvestment.edition
+  | .voicePhishing => Source.VoicePhishing.edition
+  | .creditInformation => Source.CreditInformation.edition
+  | .personalDebtors => Source.PersonalDebtors.edition
+  | .lending => Source.Lending.edition
+  | .insuranceFraud => Source.InsuranceFraud.edition
+  | .financialTransactions => Source.FinancialTransactions.edition
+  | .standardTerms => Source.StandardTerms.edition
+  | .electronicCommerce => Source.ElectronicCommerce.edition
+  | .doorToDoorSales => Source.DoorToDoorSales.edition
+  | .fairTrade => Source.FairTrade.edition
+  | .franchiseTransactions => Source.FranchiseTransactions.edition
+  | .agencyTransactions => Source.AgencyTransactions.edition
+  | .consumerCooperatives => Source.ConsumerCooperatives.edition
+  | .foreignExchange => Source.ForeignExchange.edition
+  | .employmentInsurance => Source.EmploymentInsurance.edition
+  | .nationalPension => Source.NationalPension.edition
+  | .pensionLinkage => Source.PensionLinkage.edition
+  | .retirementBenefits => Source.RetirementBenefits.edition
+  | .fixedTermWork => Source.FixedTermWork.edition
+  | .dispatchedWorkers => Source.DispatchedWorkers.edition
+  | .foreignWorkers => Source.ForeignWorkers.edition
+  | .equalEmployment => Source.EqualEmployment.edition
+  | .ageDiscrimination => Source.AgeDiscrimination.edition
+  | .youthEmployment => Source.YouthEmployment.edition
+  | .jobSeekers => Source.JobSeekers.edition
+  | .vocationalSkills => Source.VocationalSkills.edition
+  | .technicalQualifications => Source.TechnicalQualifications.edition
+  | .laborAttorneys => Source.LaborAttorneys.edition
+  | .officialsUnions => Source.OfficialsUnions.edition
+  | .teachersUnions => Source.TeachersUnions.edition
+  | .laborCouncil => Source.LaborCouncil.edition
+  | .socialEnterprises => Source.SocialEnterprises.edition
+  | .emergencyWelfare => Source.EmergencyWelfare.edition
+  | .longTermCare => Source.LongTermCare.edition
+  | .domesticViolencePrevention => Source.DomesticViolencePrevention.edition
+  | .domesticViolence => Source.DomesticViolence.edition
+  | .stalkingPrevention => Source.StalkingPrevention.edition
+  | .stalking => Source.Stalking.edition
+  | .sexualViolencePrevention => Source.SexualViolencePrevention.edition
+  | .sexualViolence => Source.SexualViolence.edition
+  | .traffickingPrevention => Source.TraffickingPrevention.edition
+  | .disabilityDiscrimination => Source.DisabilityDiscrimination.edition
+  | .multiculturalFamilies => Source.MulticulturalFamilies.edition
+  | .domesticAdoption => Source.DomesticAdoption.edition
+  | .internationalAdoption => Source.InternationalAdoption.edition
+  | .childCare => Source.ChildCare.edition
+  | .childAbuse => Source.ChildAbuse.edition
+  | .missingChildren => Source.MissingChildren.edition
+  | .youthCarers => Source.YouthCarers.edition
+  | .familyFriendly => Source.FamilyFriendly.edition
+  | .youthWelfare => Source.YouthWelfare.edition
+  | .outOfSchoolYouth => Source.OutOfSchoolYouth.edition
+  | .homelessness => Source.Homelessness.edition
+  | .lonelyDeaths => Source.LonelyDeaths.edition
+  | .cancer => Source.Cancer.edition
+  | .dementia => Source.Dementia.edition
+  | .rareDiseases => Source.RareDiseases.edition
+  | .aidsPrevention => Source.AidsPrevention.edition
+  | .oralHealth => Source.OralHealth.edition
+  | .nutrition => Source.Nutrition.edition
+  | .healthFoods => Source.HealthFoods.edition
+  | .childNutrition => Source.ChildNutrition.edition
+  | .dietaryEducation => Source.DietaryEducation.edition
+  | .drinkingWater => Source.DrinkingWater.edition
+  | .bloodManagement => Source.BloodManagement.edition
+  | .lifeSustainingTreatment => Source.LifeSustainingTreatment.edition
+  | .bioethics => Source.Bioethics.edition
+  | .medicalTechnicians => Source.MedicalTechnicians.edition
+  | .healthWorkforce => Source.HealthWorkforce.edition
+  | .localHospitals => Source.LocalHospitals.edition
+  | .healthTechnology => Source.HealthTechnology.edition
+  | .inVitroDiagnostics => Source.InVitroDiagnostics.edition
+  | .cosmetics => Source.Cosmetics.edition
+  | .crisisPregnancy => Source.CrisisPregnancy.edition
+  | .earlyEducation => Source.EarlyEducation.edition
+  | .educationOfficials => Source.EducationOfficials.edition
+  | .teachersStatus => Source.TeachersStatus.edition
+  | .schoolViolence => Source.SchoolViolence.edition
+  | .schoolAccidents => Source.SchoolAccidents.edition
+  | .schoolMeals => Source.SchoolMeals.edition
+  | .schoolLibraries => Source.SchoolLibraries.edition
+  | .schoolEnvironment => Source.SchoolEnvironment.edition
+  | .basicEducation => Source.BasicEducation.edition
+  | .alternativeEducation => Source.AlternativeEducation.edition
+  | .studentSupport => Source.StudentSupport.edition
+  | .careerEducation => Source.CareerEducation.edition
+  | .giftedEducation => Source.GiftedEducation.edition
+  | .academicResearch => Source.AcademicResearch.edition
+  | .artsPromotion => Source.ArtsPromotion.edition
+  | .performances => Source.Performances.edition
+  | .popularCulture => Source.PopularCulture.edition
+  | .artistWelfare => Source.ArtistWelfare.edition
+  | .readingCulture => Source.ReadingCulture.edition
+  | .pressArbitration => Source.PressArbitration.edition
+  | .electronicSignature => Source.ElectronicSignature.edition
+  | .locationInformation => Source.LocationInformation.edition
+  | .internetAddresses => Source.InternetAddresses.edition
+  | .cloudComputing => Source.CloudComputing.edition
+  | .informationInfrastructure => Source.InformationInfrastructure.edition
+  | .informationSecurityIndustry => Source.InformationSecurityIndustry.edition
+  | .communicationsConvergence => Source.CommunicationsConvergence.edition
+  | .virtualConvergence => Source.VirtualConvergence.edition
+  | .contentIndustry => Source.ContentIndustry.edition
+  | .knowledgeInformation => Source.KnowledgeInformation.edition
+  | .supercomputing => Source.Supercomputing.edition
+  | .strategicTechnology => Source.StrategicTechnology.edition
+  | .technologyTransfer => Source.TechnologyTransfer.edition
+  | .industrialTechnologyProtection => Source.IndustrialTechnologyProtection.edition
+  | .industrialInnovation => Source.IndustrialInnovation.edition
+  | .basicResearch => Source.BasicResearch.edition
+  | .laboratorySafety => Source.LaboratorySafety.edition
+  | .startupSupport => Source.StartupSupport.edition
+  | .womenEnterprises => Source.WomenEnterprises.edition
+  | .disabilityEnterprises => Source.DisabilityEnterprises.edition
+  | .seriousAccidents => Source.SeriousAccidents.edition
+  | .childSafety => Source.ChildSafety.edition
+  | .childProducts => Source.ChildProducts.edition
+  | .firePrevention => Source.FirePrevention.edition
+  | .fireFacilities => Source.FireFacilities.edition
+  | .hazardousMaterials => Source.HazardousMaterials.edition
+  | .electricalSafety => Source.ElectricalSafety.edition
+  | .disasterRelief => Source.DisasterRelief.edition
+  | .earthquakeDisasters => Source.EarthquakeDisasters.edition
+  | .trafficSafety => Source.TrafficSafety.edition
+  | .accessibleTransport => Source.AccessibleTransport.edition
+  | .parking => Source.Parking.edition
+  | .aviationSecurity => Source.AviationSecurity.edition
+  | .noiseVibration => Source.NoiseVibration.edition
+  | .environmentalHealth => Source.EnvironmentalHealth.edition
+  | .environmentalAssessment => Source.EnvironmentalAssessment.edition
+  | .pollutionDamage => Source.PollutionDamage.edition
+  | .circularEconomy => Source.CircularEconomy.edition
+  | .wetlands => Source.Wetlands.edition
+  | .groundwater => Source.Groundwater.edition
 
 def article? (code : Code) (main : Nat) (sub : Nat := 0) : Option Article :=
   (edition code).find? main sub

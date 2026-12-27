@@ -1,0 +1,173 @@
+import KoreanLaw.Core
+
+/-! 개인금융채권의 관리 및 개인금융채무자의 보호에 관한 법률 -/
+
+namespace KoreanLaw.PersonalDebtors
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제3조제2항. 적용범위 중 ‘5천만원 이상’(원 단위). -/
+abbrev amount3p2 (won : Nat) : Prop :=
+  won ≥ 50000000
+
+/-- 제3조제3항. 적용범위 중 ‘3천만원 이상’(원 단위). -/
+abbrev amount3p3 (won : Nat) : Prop :=
+  won ≥ 30000000
+
+/-- 제6조제3항. 기한의 이익 상실 예정의 통지 중 ‘2회 이상’. -/
+abbrev bound6p3 (times : Nat) : Prop :=
+  times ≥ 2
+
+/-- 제8조제2항. 주택 경매 예정의 통지 중 ‘1개월 이상’. -/
+abbrev bound8p2 (months : Nat) : Prop :=
+  months ≥ 1
+
+/-- 제8조제5항. 주택 경매 예정의 통지 중 ‘2회 이상’. -/
+abbrev bound8p5 (times : Nat) : Prop :=
+  times ≥ 2
+
+/-- 제11조제3항. 양도 예정의 통지 중 ‘2회 이상’. -/
+abbrev bound11p3 (times : Nat) : Prop :=
+  times ≥ 2
+
+/-- 제12조제1항. 양수인에 대한 평가 중 ‘1개월 이상’. -/
+abbrev bound12p1 (months : Nat) : Prop :=
+  months ≥ 1
+
+/-- 제13조제2항. 채권양도내부기준 중 각 호의 결합(모두). -/
+abbrev allItems13p2 (item1 item2 item3 item4 item5 item6 item7 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5 ∧ item6 ∧ item7
+
+/-- 제14조제1호. 추심의 제한 중 ‘2회 이상’. -/
+abbrev bound14i1 (times : Nat) : Prop :=
+  times ≥ 2
+
+/-- 제17조. 추심연락의 유예 중 각 호의 결합(어느 하나). -/
+abbrev anyItem17 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제20조제2항. 채권추심내부기준 중 각 호의 결합(모두). -/
+abbrev allItems20p2 (item1 item2 item3 item4 item5 item6 item7 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5 ∧ item6 ∧ item7
+
+/-- 제21조제2항. 채권추심회사의 이용자보호기준 및 보호감시인 중 ‘1명 이상’. -/
+abbrev bound21p2 (people : Nat) : Prop :=
+  people ≥ 1
+
+/-- 제21조제3항. 채권추심회사의 이용자보호기준 및 보호감시인 중 각 호의 결합(모두). -/
+abbrev allItems21p3 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4
+
+/-- 제22조제2항. 대부채권매입추심업자의 이용자보호기준 및 보호감시인 중 ‘1명 이상’. -/
+abbrev bound22p2 (people : Nat) : Prop :=
+  people ≥ 1
+
+/-- 제23조제1항. 등록취소 등에 따른 추심의 종결 중 각 호의 결합(어느 하나). -/
+abbrev anyItem23p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제23조제3항. 등록취소 등에 따른 추심의 종결 중 ‘6개월 이내’. -/
+abbrev bound23p3 (months : Nat) : Prop :=
+  months ≤ 6
+
+/-- 제24조제1항. 담보조달비율 중 ‘100분의 75 이하’. -/
+abbrev ratio24p1 (part base : Nat) : Prop :=
+  0 < base ∧ 100 * part ≤ 75 * base
+
+/-- 제28조. 추심 위탁 계약서 중 각 호의 결합(모두). -/
+abbrev allItems28 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5 ∧ item6
+
+/-- 제34조제2항. 채무조정내부기준 중 각 호의 결합(모두). -/
+abbrev allItems34p2 (item1 item2 item3 item4 item5 item6 item7 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5 ∧ item6 ∧ item7
+
+/-- 제35조제1항제1호. 채무조정의 요청 중 ‘1개월 이상’. -/
+abbrev bound35p1i1 (months : Nat) : Prop :=
+  months ≥ 1
+
+/-- 제36조제1항제2호. 채무조정의 거절 중 ‘3회 이상’. -/
+abbrev bound36p1i2 (times : Nat) : Prop :=
+  times ≥ 3
+
+/-- 제41조제4항. 감독ㆍ검사 등 중 특별한 사유가 없는 경우의 요청 이행. -/
+abbrev cooperation41p4 (requested excused complied : Prop) : Prop :=
+  requested ∧ ¬excused → complied
+
+/-- 제42조제2항. 채권금융회사등에 대한 조치 등 중 ‘6개월 이내’. -/
+abbrev bound42p2 (months : Nat) : Prop :=
+  months ≤ 6
+
+/-- 제42조제4항. 채권금융회사등에 대한 조치 등 중 ‘6개월 이내’. -/
+abbrev bound42p4 (months : Nat) : Prop :=
+  months ≤ 6
+
+/-- 제44조제1항. 법정손해배상의 청구 중 ‘300만원 이하’(원 단위). -/
+abbrev amount44p1 (won : Nat) : Prop :=
+  won ≤ 3000000
+
+/-- 제45조제1항. 손해배상의 보장 중 각 호의 결합(어느 하나). -/
+abbrev anyItem45p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제46조. 행정처분 등의 공표 중 ‘5년 이내’. -/
+abbrev bound46 (years : Nat) : Prop :=
+  years ≤ 5
+
+/-- 제48조. 벌칙 중 ‘5년 이하’. -/
+abbrev bound48 (years : Nat) : Prop :=
+  years ≤ 5
+
+/-- 제48조. 벌칙 중 ‘5천만원 이하’(원 단위). -/
+abbrev amount48 (won : Nat) : Prop :=
+  won ≤ 50000000
+
+/-- 제49조. 벌칙 중 각 호의 결합(어느 하나). -/
+abbrev anyItem49 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제49조. 벌칙 중 ‘3년 이하’. -/
+abbrev bound49 (years : Nat) : Prop :=
+  years ≤ 3
+
+/-- 제49조. 벌칙 중 ‘3천만원 이하’(원 단위). -/
+abbrev amount49 (won : Nat) : Prop :=
+  won ≤ 30000000
+
+/-- 제51조. 양벌규정 중 위반 방지를 위한 상당한 주의ㆍ감독의 예외. -/
+abbrev dueCare51 (diligentCare diligentSupervision : Prop) : Prop :=
+  diligentCare ∧ diligentSupervision
+
+/-- 제52조제1항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem52p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제52조제1항. 과태료 중 ‘5천만원 이하’(원 단위). -/
+abbrev amount52p1 (won : Nat) : Prop :=
+  won ≤ 50000000
+
+/-- 제52조제2항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem52p2 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제52조제2항. 과태료 중 ‘3천만원 이하’(원 단위). -/
+abbrev amount52p2 (won : Nat) : Prop :=
+  won ≤ 30000000
+
+/-- 제52조제3항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem52p3 (item1 item2 item3 item4 item5 item6 item7 item8 item9 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7 ∨ item8 ∨ item9
+
+/-- 제52조제3항. 과태료 중 ‘2천만원 이하’(원 단위). -/
+abbrev amount52p3 (won : Nat) : Prop :=
+  won ≤ 20000000
+
+/-- 제52조제4항. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem52p4 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제52조제4항. 과태료 중 ‘1천만원 이하’(원 단위). -/
+abbrev amount52p4 (won : Nat) : Prop :=
+  won ≤ 10000000
+
+end KoreanLaw.PersonalDebtors

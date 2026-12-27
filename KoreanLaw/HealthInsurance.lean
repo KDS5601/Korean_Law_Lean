@@ -273,6 +273,15 @@ abbrev anyItem75p2
     : Prop :=
   item1 ∨ item2
 
+/-- 제78조의2제1항. 직장가입자 자격이 없는 사람을 거짓 신고한 경우의 가산금 산식.
+제1호와 제2호의 차액에 대한 40%를 반올림 없이 대조한다. -/
+abbrev surcharge (regional assessed amount : Nat) : Prop :=
+  assessed ≤ regional ∧ 100 * amount = 40 * (regional - assessed)
+
+/-- 제78조의2제2항. 대통령령에서 정한 경우의 가산금 징수 생략 권한. -/
+abbrev waiver (prescribedCase mayForgoCollection : Prop) : Prop :=
+  prescribedCase → mayForgoCollection
+
 /-- 제79조제4항. 보험료등의 납입 고지의 수치 요건 ‘2명 이상’. -/
 abbrev bound79p4n1 (persons : Nat) : Prop := persons ≥ 2
 
@@ -388,8 +397,9 @@ abbrev anyItem104p1
     (item2 : Prop) -- 속임수나 그 밖의 부당한 방법으로 다른 사람이 보험급여를 받도록 한 자
     (item3 : Prop) -- 속임수나 그 밖의 부당한 방법으로 보험급여 비용을 받은 요양기관 또는 보험급여를 받은 준요양기관 및 보조기기 판매업자
     (item4 : Prop) -- 제57조에 따라 징수금을 납부하여야 하는 자의 은닉재산
+    (item5 : Prop) -- 제78조의2제1항에 따른 직장가입자 자격이 없는 사람을 거짓으로 신고한 사용자
     : Prop :=
-  item1 ∨ item2 ∨ item3 ∨ item4
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
 
 /-- 제104조제3항. 포상금 등의 지급 중 열거된 호 중 하나 이상에 해당하는 조건. -/
 abbrev anyItem104p3

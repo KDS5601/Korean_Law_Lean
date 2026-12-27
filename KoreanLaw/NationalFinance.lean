@@ -70,8 +70,8 @@ abbrev grossBudget (receipts payments revenue expenditure : Nat) : Prop :=
   revenue = receipts ∧ expenditure = payments
 
 /-- 제17조제2항. 예산총계주의의 예외. -/
-abbrev inclusion (article53 revenueIncluded spendingIncluded : Prop) : Prop :=
-  ¬ article53 → revenueIncluded ∧ spendingIncluded
+abbrev inclusion (article53 article90p1 article90p6 revenueIncluded spendingIncluded : Prop) : Prop :=
+  ¬(article53 ∨ article90p1 ∨ article90p6) → revenueIncluded ∧ spendingIncluded
 
 /-- 제19조. 예산의 구성. -/
 inductive BudgetPart where
@@ -192,8 +192,13 @@ abbrev anyItem70p3
     (item4 : Prop) -- 다음 각 목의 어느 하나에 해당하는 지출금액
     (item5 : Prop) -- 기존 국채를 새로운 국채로 대체하기 위한 국채 원리금 상환
     (item6 : Prop) -- 일반회계 예산의 세입 부족을 보전하기 위한 목적으로 해당 연도에 이미 발행한 국채의 금액 범위에서 해당 연도에 예상되는 초과 조세수입을 이용한 국채 원리금 상환
+    (item7 : Prop) -- 일반회계 예산의 세입 부족을 보전하거나 국채를 상환하기 위한 미래대응기금의 일반회계로의 전출금
     : Prop :=
-  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7
+
+/-- 제70조제3항제7호. 미래대응기금의 일반회계 전출 목적. -/
+abbrev futureFund (toGeneralAccount coverShortfall repayNationalBonds : Prop) : Prop :=
+  toGeneralAccount ∧ (coverShortfall ∨ repayNationalBonds)
 
 /-- 제73조의4제2항. 중장기 기금재정관리계획 등 중 열거된 호의 요건을 모두 갖추는 조건. -/
 abbrev allItems73a4p2

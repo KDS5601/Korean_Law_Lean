@@ -151,9 +151,71 @@ private def checkGeneralLaws : IO Unit := do
   check (decide (DataIndustry.deemedRejection none ∧ ¬ DataIndustry.deemedRejection (some 15) ∧
     DataIndustry.deemedRejection (some 16))) "조정안 미응답과 거부 간주"
 
+private def checkRevisions : IO Unit := do
+  check ((article? .nationalFinance 70).any (·.text.contains "미래대응기금의 일반회계로의 전출금"))
+    "국가재정법 제70조제3항제7호"
+  check (decide (NationalFinance.inclusion False True False False False ∧
+    NationalFinance.inclusion False False True False False ∧
+    ¬ NationalFinance.inclusion False False False True False ∧
+    NationalFinance.anyItem70p3 False False False False False False True))
+    "예산총계주의 예외 및 기금운용계획 변경"
+  check ((article? .healthInsurance 104).any (·.text.contains "직장가입자로 신고한 사용자"))
+    "국민건강보험법 제104조제1항제5호"
+  check (decide (HealthInsurance.anyItem104p1 False False False False True ∧
+    HealthInsurance.surcharge 200 150 20 ∧ ¬ HealthInsurance.surcharge 200 150 21))
+    "허위 직장가입 신고와 가산금"
+  check ((edition .higherEducation).addenda.any (·.contains "2027학년도 대학수학능력시험 시행일 이후"))
+    "고등교육법 응시자격 정지 적용례"
+  check (decide (HigherEducation.sanction .serious True 10 ∧
+    HigherEducation.sanction .otherDesignated True 1 ∧ HigherEducation.sanction .exempt True 0 ∧
+    ¬ HigherEducation.sanction .exempt False 0)) "응시정지 면제 시에도 시험 무효"
+  check (decide (¬ HigherEducation.suspended 2026 10 2026 ∧
+    HigherEducation.admissionBar True 2026 10 2026 ∧ HigherEducation.suspended 2026 10 2036 ∧
+    ¬ HigherEducation.suspended 2026 10 2037)) "시험 연도와 응시정지 기간"
+
+private def checkAdditionalLaws : IO Unit := do
+  check (decide (LocalReferendum.eligible 18 True False True True True False ∧
+    ¬ LocalReferendum.eligible 17 True True False False False False ∧
+    ¬ LocalReferendum.eligible 18 True True False False False True)) "주민투표권과 결격"
+  check (decide (LocalReferendum.wins 100 25 20 11 ∧ ¬ LocalReferendum.wins 101 25 20 11 ∧
+    ¬ LocalReferendum.wins 100 25 20 10 ∧ LocalReferendum.neither 100 25 10 10))
+    "주민투표율 4분의 1과 유효투표수 과반수"
+  check (decide (AdministrativeExecution.urgent False True True True ∧
+    ¬ AdministrativeExecution.urgent False True True False)) "대집행 절차 생략 요건"
+  check (decide (Assembly.filingWindow 48 ∧ Assembly.filingWindow 720 ∧
+    ¬ Assembly.filingWindow 47 ∧ ¬ Assembly.filingWindow 721)) "옥외집회 신고 시간"
+  check (decide (Juveniles.bound4p1i2 10 ∧ Juveniles.bound4p1i2 13 ∧
+    ¬ Juveniles.bound4p1i2 14 ∧ ¬ Juveniles.bound4p1i2 9)) "촉법소년 연령 양쪽 경계"
+  check (HousingLease.termMonths none false == 24 && CommercialLease.termMonths none false == 12 &&
+    HousingLease.termMonths (some 6) true == 6 && CommercialLease.termMonths (some 6) false == 12 &&
+    HousingLease.termMonths (some 30) false == 30) "주택ㆍ상가 임대차와 단기 약정"
+  check (decide (HousingLease.opposable True False True 1 ∧
+    ¬ HousingLease.opposable True True False 0 ∧ ¬ HousingLease.opposable False True True 1))
+    "전입신고의 효력과 주택 인도"
+  check (decide (ProvisionalRegistration.voidAgreement True True True True ∧
+    ¬ ProvisionalRegistration.voidAgreement True True True False)) "청산기간 후 특약의 예외"
+  check (decide (VirtualAssets.amount17p1 4000000000 ∧ ¬ VirtualAssets.amount17p1 4000000001))
+    "과징금 억원 단위 환산"
+  check (decide (RetirementBenefits.planRequired True 3600 ∧
+    ¬ RetirementBenefits.planRequired True 3599 ∧ ¬ RetirementBenefits.planRequired False 3600))
+    "계속근로기간 및 4주 평균 주당 15시간"
+  check (decide (DisabilityDiscrimination.anyItem4p3 False True ∧
+    ¬ DisabilityDiscrimination.anyItem4p3 False False)) "장애인 차별의 정당한 사유"
+  check (decide (Cancer.allItems5p2 True True True True True ∧
+    ¬ Cancer.allItems5p2 True True True False True ∧ StandardTerms.anyItem6p2 False False True))
+    "계획의 필수 사항과 불공정 추정 사유 결합"
+  check (decide (SchoolViolence.bullying 2 True False True True False True ∧
+    ¬ SchoolViolence.bullying 1 True False True True False True)) "따돌림에 참여한 학생 수"
+  check (decide (¬ ElectronicSignature.signatureEffect False True False ∧
+    ¬ ElectronicSignature.nonDiscrimination True True)) "전자서명의 효력"
+  check (decide (SeriousAccidents.excluded 4 True False ∧ ¬ SeriousAccidents.excluded 5 True False))
+    "중대산업재해 적용 제외"
+
 def main : IO Unit := do
   Synthetic.checks
   checkGeneralLaws
+  checkRevisions
+  checkAdditionalLaws
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none
@@ -163,7 +225,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 147) "수록 법령 수"
+  check (Code.all.length == 347) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"
