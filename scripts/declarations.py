@@ -1,6 +1,7 @@
 """Generate law-scoped Lean symbols. Only explicit naming or establishment creates a symbol."""
 from collections import Counter
 from dataclasses import dataclass
+from itertools import chain
 import json
 import re
 
@@ -21,8 +22,25 @@ COMMITTEE = re.compile(
     r'(?P<verb>둔다|두어야 한다|둘 수 있다|설치(?:ㆍ운영)?'
     r'(?:한다|할 수 있다|하여야 한다|해야 한다|하고|하며)|두고|두며|두되)(?=[., ]|$)(?! 있)')
 PAIRED = re.compile(NAMED + r'(?:와 | 및 | 또는 )$')
+COUNCIL = re.compile(
+    r'(?P<name>[가-힣ㆍ·]+(?:심의회|협의회))(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
+    r'(?:를 |는 [^.,()]{1,60} 단위로 )(?P<verb>둔다|둘 수 있다|구성하여야 한다|설치하여야 한다)\.')
+BODY = re.compile(
+    r'(?P<name>[가-힣ㆍ·]+(?:재단|공사|진흥원|평가원|지원단|감독원|연구원|안전원|공단|조사처|정책처|공제회|센터|교육원))'
+    r'(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
+    r'(?P<verb>[을를] 설립한다|는 국회의장(?:\(이하 "의장"이라 한다\))? 소속하에 둔다)\.')
 ALLOCATED = re.compile(r'두는 ([가-힣]+위원회)에서 심리ㆍ재결한다\.')
 OLD = re.compile(r'^(?:본법에서 |본장에서 )?([가-힣 ]+?)이?(?:라 함은|란) ')
+# Full names printed in installation clauses but abbreviated or absent in headings.
+FULL_NAMES = (
+    "대규모유통업거래 분쟁조정협의회", "분담금 관리위원회", "중요지표 관리위원회",
+    "정보보호산업 분쟁조정위원회", "건축물관리점검 평가위원회", "남북방송통신교류 추진위원회",
+    "고위감사공무원단 적격심사위원회", "공립대학교육공무원 고충심사위원회",
+    "공립대학교육공무원 보통고충심사위원회", "상습체불건설사업자명단 공표심의위원회",
+    "보조금부정수급자명단 공표심의위원회", "결과보고서 작성 준수사항 위반자 명단 공표심의위원회",
+    "피해자 지원 분과위원회", "희생자 추모사업 분과위원회",
+    "예술인 권리보장 분과위원회", "예술인 성희롱ㆍ성폭력 피해구제 분과위원회",
+)
 
 
 @dataclass(frozen=True)
@@ -65,7 +83,7 @@ def defined_names(label, text):
     return []
 
 
-def committee_names(label, head, match):
+def institution_names(label, head, match):
     """Keep a multi-word title when the heading and the actual installation agree."""
     stem = match["name"]
     before = head[:match.start()]
@@ -77,6 +95,9 @@ def committee_names(label, head, match):
             if (before + stem).endswith(candidate):
                 name = candidate
                 break
+    for full in FULL_NAMES:
+        if len(full) > len(name) and (before + stem).endswith(full):
+            name = full
     prefix = (before + stem).removesuffix(name)
     # 중앙/지방 공동주택관리 분쟁조정위원회 등은 같은 항에도 따로 설치된다.
     if m := re.search(r'(?:^| )(중앙|지방|시ㆍ도|시ㆍ군ㆍ구|교육공무원|공립대학) $', prefix):
@@ -87,7 +108,7 @@ def committee_names(label, head, match):
     if name and name != "위원회":
         yield name
     if other := PAIRED.search(prefix):
-        yield from committee_names(label, prefix, other)
+        yield from institution_names(label, prefix, other)
 
 
 def symbols(clauses):
@@ -120,13 +141,20 @@ def symbols(clauses):
             wording = "\n".join([head, *(s.split(" <")[0] for _, s in lines[1:])])
             modes = {}
             normalized = head.translate(CLEAN)
-            for match in COMMITTEE.finditer(normalized):
-                for name in committee_names(label, normalized, match):
+            for match in chain(COMMITTEE.finditer(normalized), COUNCIL.finditer(normalized),
+                               BODY.finditer(normalized)):
+                for name in institution_names(label, normalized, match):
                     mode = "optional" if "수 있다" in match["verb"] else "required"
                     if ("다만," in head or "필요한 경우에" in match[0]
                             or name in modes and modes[name] != mode):
                         mode = "qualified"
                     modes[name] = mode
+            if normalized.endswith("에 대응하여 각각 설치한다."):
+                for name in re.findall(r"(?:^|, )([가-힣]+청)은 ", normalized):
+                    modes[name] = "required"
+            if branch := re.search(r'이에 대응하여 ([가-힣]+청 지청)(?:\([一-龥]+\))?'
+                                   r'(?:\(이하 "지청"이라 한다\))?을 둘 수 있다\.', normalized):
+                modes[branch[1]] = "optional"
             for name, mode in modes.items():
                 yield Symbol(ref, name, mode, wording)
             if m := ALLOCATED.search(head):

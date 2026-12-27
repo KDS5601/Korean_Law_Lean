@@ -76,7 +76,8 @@ def replacement(module, title, seq, date, directory):
     bodies = soup.select("#conScroll > div.pgroup div.lawcon input[name=joNoList]")
     entries = [b["value"] for b in bodies if not b["value"].startswith("0:")]
     spec = [module, title, seq, date, int(entries[-1].split(":")[0]), len(entries),
-            len(soup.select('input[id^="delJo"]')), len(soup.select("#arDivArea > div.pgroup"))]
+            sum(laws.marked_deleted(body) for body in soup.select("#conScroll > div.pgroup div.lawcon")),
+            len(soup.select("#arDivArea > div.pgroup"))]
     # convert also checks title, ID, date, article sequence and unsupported images.
     return spec + ["html"], laws.convert(raw, *spec)
 

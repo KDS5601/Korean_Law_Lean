@@ -141,11 +141,16 @@ private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Ar
     out := out.push { c with context := { terms, committee }, declarations }
     -- 소위원회의 신설만으로 이 조의 ‘위원장’ 등을 하위 기관에 귀속시키지 않는다.
     let inferred := ix.advance a p prior
-    prior := match (declarations.filter (·.installation.isSome)).toList with
+    let councils := declarations.filter fun d =>
+      d.installation.isSome && ["위원회", "심의회", "협의회"].any (d.name.endsWith ·)
+    prior := match councils.toList with
       | [d] =>
         let subordinate := ["소위원회", "분과위원회", "전문위원회"].any (d.name.endsWith ·)
+        -- 제목이 ‘분쟁조정협의회’처럼 짧아도 설치항의 정식 명칭을 유지한다.
+        let shortName : String := (d.name.splitOn " ").getLast?.getD d.name
+        let shortTitle : Bool := decide (3 < shortName.length) && a.heading.contains shortName
         if subordinate && !a.heading.contains d.name then prior
-        else if a.heading.contains d.name || inferred.any (fun x =>
+        else if a.heading.contains d.name || shortTitle || inferred.any (fun x =>
             x.source.number == p.number && x.source.line == p.line && d.name.endsWith x.name)
           then some ⟨d.name, p⟩
         else inferred

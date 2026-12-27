@@ -26,6 +26,10 @@ def attach_definitions(law):
             a["logicLine"] = a["code"].count("\n") + 3
         a["code"] = (a.get("code", "") + "\n\n" + block[0]).strip()
     for a in articles.values():
+        if not a["deleted"] and not a["clauses"]:
+            if len(a["lines"]) != 1 or "로 이동 <" not in a["lines"][0] or a.get("code"):
+                raise ValueError((module, a["num"], "unexplained empty article"))
+            a["relocated"] = True
         declarations = [d for c in a["clauses"] for d in c.get("declarations", [])]
         if (len(declarations) != a.get("declarationCount", 0) or
                 any(f'⟨"{d["name"]}", "{d["ref"]}"' not in a["code"] for d in declarations)):

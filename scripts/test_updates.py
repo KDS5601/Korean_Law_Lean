@@ -86,6 +86,22 @@ class EditionTest(unittest.TestCase):
 
 
 class ArticleTest(unittest.TestCase):
+    def test_only_a_transfer_note_remains(self):
+        body = BeautifulSoup("""
+            <p class="pty1_p4"><label>제13조의2</label></p>
+            <p class="pty1_de2">[제14조로 이동 &lt;2007. 12. 27.&gt;]</p>""", "lxml")
+        article = laws.split_article(body, laws.lines(body))
+        self.assertIn('⟨.note, "[제14조로 이동 <2007. 12. 27.>]"⟩', article)
+        self.assertNotIn(".body", article)
+        with self.assertRaises(ValueError):
+            laws.split_article(body, "제13조의2\n[잘린 문장]")
+
+    def test_deletion_in_plain_text(self):
+        def marked(text):
+            return laws.marked_deleted(BeautifulSoup("<p>" + text + "</p>", "lxml"))
+        self.assertTrue(marked("제24조 삭제 &lt;1997ㆍ12ㆍ24&gt;"))
+        self.assertFalse(marked("제24조(삭제 요청) 개인정보를 삭제하여야 한다."))
+
     def test_detail_numbers_preserve_original_parentheses(self):
         body = BeautifulSoup("""
             <p class="pty1_p4"><label>제2조</label> 다음과 같다.</p>
@@ -97,6 +113,17 @@ class ArticleTest(unittest.TestCase):
 
 
 class RuleTest(unittest.TestCase):
+    def test_council_and_institutions(self):
+        clauses = [
+            ("제1조", "", "설치", [("body", "총무처 소속으로 자문협의회를 둘 수 있다.")]),
+            ("제2조", "", "설립", [("body", "자료진흥원(이하 “진흥원”이라 한다)을 설립한다.")]),
+            ("제3조", "", "설치", [("body", "가청은 가원에, 나청은 나원에 대응하여 각각 설치한다.")]),
+            ("제4조", "", "보고", [("body", "자문협의회에 보고하고 자료진흥원에 통지한다.")]),
+        ]
+        self.assertCountEqual([(x.name, x.kind) for x in rules.declarations.symbols(clauses)],
+                              [("자문협의회", "optional"), ("자료진흥원", "required"),
+                               ("가청", "required"), ("나청", "required")])
+
     def test_declarations_without_partial_rules(self):
         manual = "namespace KoreanLaw.Sample\n\ndef manual : Nat := 7\n\nend KoreanLaw.Sample\n"
         source = '''  ⟨⟨2, 0⟩, false, "", "제2조(정의)", #[

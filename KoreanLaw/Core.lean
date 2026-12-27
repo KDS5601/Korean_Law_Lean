@@ -155,6 +155,40 @@ inductive Code where
   | forestProtection | pedestrians | trafficAccidents
   | playgrounds | indoorAir | publicVenues
   | animalProtection
+  | entrustedElections | officialTraining | publicWorkforce
+  | publicInterestCorporations | nationalSecurityCouncil | localAllocationTax
+  | assemblyBudget | legislativeResearch | centralLocalCooperation
+  | localEnterprises | prosecutorDiscipline | prosecutionService
+  | civilFilingFees | civilCosts | smallClaims
+  | securitiesClassActions | enforcementOfficers | criminalCompensation
+  | criminalCosts | criminalRecords | buildingAct
+  | publicProperty | farmland | housingRedevelopment
+  | developmentProjects | propertyReports | realEstateInvestment
+  | capitalRegion | housingAct | cadastralResurvey
+  | financialBenchmarks | financialServicesCommission | financialInnovation
+  | financialGovernance | insuranceBusiness | communityCredit
+  | creditUnions | securitization | externalAudit
+  | installmentSales | insurancePremiums | officialCouncils
+  | basicLivelihood | laborParticipation | laborRelationsSupport
+  | seniorJobs | communityChest | disabilityEmployment
+  | disabilityPension | employmentServices | marriageBrokers
+  | separatedFamilies | interKoreanFamilies | defectorSettlement
+  | northKoreanRights | prostitutionPrevention | childPoverty
+  | womenCareers | childCareAct | singleParentFamilies
+  | tuberculosis | publicHealthCare | publicHygiene
+  | universityHospitals | maternalHealth | foodDonations
+  | foodLabeling | foodSanitation | medicalDevices
+  | medicalService | educationFacilities | universityLibraries
+  | culturalDiversity | artsEducation | lawSchools
+  | sportsForAll | artistsRights | smallLibraries
+  | schoolHealth | schoolSports | designProtection
+  | chipLayouts | mediaCommission | broadcasting
+  | industrialDesign | trademarks | copyright
+  | telecomBusiness | radioWaves | communicationsWorks
+  | cleanAir | publicTransport | fireInvestigation
+  | waterSupply | autoLiability | disasterSafety
+  | consumerProductSafety | sewerage | chemicals
+  | environmentDisputes
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -276,7 +310,32 @@ def Code.all : List Code :=
     .digitalIndustry, .inventions, .unfairCompetition, .ventureBusinesses,
     .ventureInvestment, .industryDigital, .facilitySafety, .disasterInsurance,
     .natureParks, .forestProtection, .pedestrians, .trafficAccidents,
-    .playgrounds, .indoorAir, .publicVenues, .animalProtection]
+    .playgrounds, .indoorAir, .publicVenues, .animalProtection,
+    .entrustedElections, .officialTraining, .publicWorkforce, .publicInterestCorporations,
+    .nationalSecurityCouncil, .localAllocationTax, .assemblyBudget, .legislativeResearch,
+    .centralLocalCooperation, .localEnterprises, .prosecutorDiscipline, .prosecutionService,
+    .civilFilingFees, .civilCosts, .smallClaims, .securitiesClassActions,
+    .enforcementOfficers, .criminalCompensation, .criminalCosts, .criminalRecords,
+    .buildingAct, .publicProperty, .farmland, .housingRedevelopment,
+    .developmentProjects, .propertyReports, .realEstateInvestment, .capitalRegion,
+    .housingAct, .cadastralResurvey, .financialBenchmarks, .financialServicesCommission,
+    .financialInnovation, .financialGovernance, .insuranceBusiness, .communityCredit,
+    .creditUnions, .securitization, .externalAudit, .installmentSales,
+    .insurancePremiums, .officialCouncils, .basicLivelihood, .laborParticipation,
+    .laborRelationsSupport, .seniorJobs, .communityChest, .disabilityEmployment,
+    .disabilityPension, .employmentServices, .marriageBrokers, .separatedFamilies,
+    .interKoreanFamilies, .defectorSettlement, .northKoreanRights, .prostitutionPrevention,
+    .childPoverty, .womenCareers, .childCareAct, .singleParentFamilies,
+    .tuberculosis, .publicHealthCare, .publicHygiene, .universityHospitals,
+    .maternalHealth, .foodDonations, .foodLabeling, .foodSanitation,
+    .medicalDevices, .medicalService, .educationFacilities, .universityLibraries,
+    .culturalDiversity, .artsEducation, .lawSchools, .sportsForAll,
+    .artistsRights, .smallLibraries, .schoolHealth, .schoolSports,
+    .designProtection, .chipLayouts, .mediaCommission, .broadcasting,
+    .industrialDesign, .trademarks, .copyright, .telecomBusiness,
+    .radioWaves, .communicationsWorks, .cleanAir, .publicTransport,
+    .fireInvestigation, .waterSupply, .autoLiability, .disasterSafety,
+    .consumerProductSafety, .sewerage, .chemicals, .environmentDisputes]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -726,6 +785,106 @@ def Code.title : Code → String
   | .indoorAir => "실내공기질 관리법"
   | .publicVenues => "다중이용업소의 안전관리에 관한 특별법"
   | .animalProtection => "동물보호법"
+  | .entrustedElections => "공공단체등 위탁선거에 관한 법률"
+  | .officialTraining => "공무원 인재개발법"
+  | .publicWorkforce => "공무직위원회 설치 및 운영에 관한 법률"
+  | .publicInterestCorporations => "공익법인의 설립ㆍ운영에 관한 법률"
+  | .nationalSecurityCouncil => "국가안전보장회의법"
+  | .localAllocationTax => "지방교부세법"
+  | .assemblyBudget => "국회예산정책처법"
+  | .legislativeResearch => "국회입법조사처법"
+  | .centralLocalCooperation => "중앙지방협력회의의 구성 및 운영에 관한 법률"
+  | .localEnterprises => "지방공기업법"
+  | .prosecutorDiscipline => "검사징계법"
+  | .prosecutionService => "공소청법"
+  | .civilFilingFees => "민사소송 등 인지법"
+  | .civilCosts => "민사소송비용법"
+  | .smallClaims => "소액사건심판법"
+  | .securitiesClassActions => "증권관련 집단소송법"
+  | .enforcementOfficers => "집행관법"
+  | .criminalCompensation => "형사보상 및 명예회복에 관한 법률"
+  | .criminalCosts => "형사소송비용 등에 관한 법률"
+  | .criminalRecords => "형의 실효 등에 관한 법률"
+  | .buildingAct => "건축법"
+  | .publicProperty => "공유재산 및 물품 관리법"
+  | .farmland => "농지법"
+  | .housingRedevelopment => "도시 및 주거환경정비법"
+  | .developmentProjects => "부동산개발사업 관리 등에 관한 법률"
+  | .propertyReports => "부동산 거래신고 등에 관한 법률"
+  | .realEstateInvestment => "부동산투자회사법"
+  | .capitalRegion => "수도권정비계획법"
+  | .housingAct => "주택법"
+  | .cadastralResurvey => "지적재조사에 관한 특별법"
+  | .financialBenchmarks => "금융거래지표의 관리에 관한 법률"
+  | .financialServicesCommission => "금융위원회의 설치 등에 관한 법률"
+  | .financialInnovation => "금융혁신지원 특별법"
+  | .financialGovernance => "금융회사의 지배구조에 관한 법률"
+  | .insuranceBusiness => "보험업법"
+  | .communityCredit => "새마을금고법"
+  | .creditUnions => "신용협동조합법"
+  | .securitization => "자산유동화에 관한 법률"
+  | .externalAudit => "주식회사 등의 외부감사에 관한 법률"
+  | .installmentSales => "할부거래에 관한 법률"
+  | .insurancePremiums => "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률"
+  | .officialCouncils => "공무원직장협의회의 설립ㆍ운영에 관한 법률"
+  | .basicLivelihood => "국민기초생활 보장법"
+  | .laborParticipation => "근로자참여 및 협력증진에 관한 법률"
+  | .laborRelationsSupport => "노사관계 발전 지원에 관한 법률"
+  | .seniorJobs => "노인 일자리 및 사회활동 지원에 관한 법률"
+  | .communityChest => "사회복지공동모금회법"
+  | .disabilityEmployment => "장애인고용촉진 및 직업재활법"
+  | .disabilityPension => "장애인연금법"
+  | .employmentServices => "직업안정법"
+  | .marriageBrokers => "결혼중개업의 관리에 관한 법률"
+  | .separatedFamilies => "남북 이산가족 생사확인 및 교류 촉진에 관한 법률"
+  | .interKoreanFamilies => "남북 주민 사이의 가족관계와 상속 등에 관한 특례법"
+  | .defectorSettlement => "북한이탈주민의 보호 및 정착지원에 관한 법률"
+  | .northKoreanRights => "북한인권법"
+  | .prostitutionPrevention => "성매매방지 및 피해자보호 등에 관한 법률"
+  | .childPoverty => "아동의 빈곤예방 및 지원 등에 관한 법률"
+  | .womenCareers => "여성의 경제활동 촉진과 경력단절 예방법"
+  | .childCareAct => "영유아보육법"
+  | .singleParentFamilies => "한부모가족지원법"
+  | .tuberculosis => "결핵예방법"
+  | .publicHealthCare => "공공보건의료에 관한 법률"
+  | .publicHygiene => "공중위생관리법"
+  | .universityHospitals => "국립대학병원 설치법"
+  | .maternalHealth => "모자보건법"
+  | .foodDonations => "식품등 기부 활성화에 관한 법률"
+  | .foodLabeling => "식품 등의 표시ㆍ광고에 관한 법률"
+  | .foodSanitation => "식품위생법"
+  | .medicalDevices => "의료기기법"
+  | .medicalService => "의료법"
+  | .educationFacilities => "교육시설 등의 안전 및 유지관리 등에 관한 법률"
+  | .universityLibraries => "대학도서관진흥법"
+  | .culturalDiversity => "문화다양성의 보호와 증진에 관한 법률"
+  | .artsEducation => "문화예술교육 지원법"
+  | .lawSchools => "법학전문대학원 설치ㆍ운영에 관한 법률"
+  | .sportsForAll => "생활체육진흥법"
+  | .artistsRights => "예술인의 지위와 권리의 보장에 관한 법률"
+  | .smallLibraries => "작은도서관 진흥법"
+  | .schoolHealth => "학교보건법"
+  | .schoolSports => "학교체육 진흥법"
+  | .designProtection => "디자인보호법"
+  | .chipLayouts => "반도체집적회로의 배치설계에 관한 법률"
+  | .mediaCommission => "방송미디어통신위원회의 설치 및 운영에 관한 법률"
+  | .broadcasting => "방송법"
+  | .industrialDesign => "산업디자인진흥법"
+  | .trademarks => "상표법"
+  | .copyright => "저작권법"
+  | .telecomBusiness => "전기통신사업법"
+  | .radioWaves => "전파법"
+  | .communicationsWorks => "정보통신공사업법"
+  | .cleanAir => "대기환경보전법"
+  | .publicTransport => "대중교통의 육성 및 이용촉진에 관한 법률"
+  | .fireInvestigation => "소방의 화재조사에 관한 법률"
+  | .waterSupply => "수도법"
+  | .autoLiability => "자동차손해배상 보장법"
+  | .disasterSafety => "재난 및 안전관리 기본법"
+  | .consumerProductSafety => "전기용품 및 생활용품 안전관리법"
+  | .sewerage => "하수도법"
+  | .chemicals => "화학물질관리법"
+  | .environmentDisputes => "환경분쟁 조정 및 환경피해 구제 등에 관한 법률"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

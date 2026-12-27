@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 과학기술기본법 -/
 
 namespace KoreanLaw.ScienceTechnology
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제20조제1항. 설치 선언. -/
+def «설치».«한국과학기술기획평가원» : Institution .scienceTechnology :=
+  ⟨"한국과학기술기획평가원", "제20조제1항", .required, "과학기술정책의 수립ㆍ조정 및 국가연구개발사업의 평가 등을 지원하기 위하여 한국과학기술기획평가원(이하 \"기획평가원\"이라 한다)을 설립한다."⟩
+
+/-- 제30조의2제1항. 설치 선언. -/
+def «설치».«한국과학창의재단» : Institution .scienceTechnology :=
+  ⟨"한국과학창의재단", "제30조의2제1항", .required, "과학기술정보통신부장관은 과학기술문화의 창달과 창의적 인재육성 체제의 구축을 지원하기 위하여 한국과학창의재단(이하 \"재단\"이라 한다)을 설립한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조제1항. 국가의 종합시책 수립과 추진. -/
 abbrev statePolicy (state planned promoted : Prop) : Prop := state → planned ∧ promoted

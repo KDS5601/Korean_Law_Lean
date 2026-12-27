@@ -32,6 +32,25 @@ for rows in GROUPS.values():
 EDITIONS = HTML_EDITIONS + ARCHIVE_EDITIONS
 
 TABLES = {
+    # 부칙이 인용한 법률명과 본문에 이미지로 끼워 넣은 한자.
+    "33920973": ("嬰幼兒保育法",),
+    "37964601": ("嬰幼兒",),
+    "40058321": ("嬰幼兒",),
+    "55701391": ("重症 後遺障礙人",),
+    "99676289": ("畫",),
+    # 한부모가족지원법 부칙. 오른쪽 열의 병합된 셀을 각 행에 반복한다.
+    "40707155": (
+        "모자보호시설 | 모자가족복지시설",
+        "모자자립시설 | 모자가족복지시설",
+        "모자 공동생활가정 | 모자가족복지시설",
+        "부자보호시설 | 부자가족복지시설",
+        "부자자립시설 | 부자가족복지시설",
+        "부자 공동생활가정 | 부자가족복지시설",
+        "미혼모자시설 | 미혼모자가족복지시설",
+        "미혼모자 공동생활가정 | 미혼모자가족복지시설",
+        "미혼모 공동생활가정 | 미혼모자가족복지시설",
+        "일시보호시설 | 일시지원복지시설",
+    ),
     # 환경정책기본법 부칙에서 개정한 토지이용규제 기본법 별표 연번 235의 근거 법률란.
     "6186609": ("「환경정책기본법」 제38조",),
     # Rows 245 and 246 in two images, retained in their historical wording.
@@ -217,6 +236,12 @@ def lines(node):
 def split_article(body, text):
     """Use the source layout, not punctuation inside a legal sentence."""
     heading = " ".join(body.select_one("label").text.split())
+    # A transferred provision may have only a number and an editorial note.
+    # Preserve the number without making the transfer into a new legal rule.
+    if re.fullmatch(r'제\d+조(?:의\d+)?', heading) and text.startswith(heading + "\n"):
+        note = text[len(heading) + 1:]
+        if re.fullmatch(r'\[(?:종전 제\d+조(?:의\d+)?는 )?제\d+조(?:의\d+)?로 이동 <[\d. ]+>\]', note):
+            return quoted(heading) + ", #[\n    ⟨.note, " + quoted(note) + "⟩]"
     result, rendered = [], []
     for tag in body.select("p"):
         part = "\n".join(s for line in tag.text.split("\n") if (s := " ".join(line.split())))
@@ -252,6 +277,15 @@ def split_article(body, text):
     return quoted(heading) + ", #[\n" + ",\n".join(result) + "]"
 
 
+def marked_deleted(body):
+    # Some older deletions have a normal checkbox and only a dated deletion in the text.
+    if body.select_one('input[id^="delJo"]'):
+        return True
+    first = body.select_one("p")
+    return bool(first and re.fullmatch(r"제\d+조(?:의\d+)?\s*삭제\s*<\d{4}ㆍ\d{1,2}ㆍ\d{1,2}>",
+                                      " ".join(first.text.split())))
+
+
 def convert(html, module, title, seq, effective, last, count, deleted_count, supplements):
     soup = BeautifulSoup(html, "lxml")
     for key, expected in [("lsNm", title), ("lsiSeq", str(seq)), ("efYd", effective)]:
@@ -262,6 +296,10 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
             continue
         key = image["src"].split("flSeq=")[-1]
         alt = image.get("alt", "")
+        if key == "155609083" and alt == r"각교섭단체별추천인수 = 6 \times 해당교섭단체의석수 \div 각교섭단체의석수의합계":
+            # 방송법의 산식은 별도 LATEX 태그 없이 alt에 있다.
+            image.replace_with("\n" + alt + "\n")
+            continue
         if alt.startswith("@@LATEX@@"):
             # Preserve the official accessible formula and the definitions of its variables.
             formula, end, definitions = alt.removeprefix("@@LATEX@@").partition("@@/LATEX@@")
@@ -297,7 +335,7 @@ def convert(html, module, title, seq, effective, last, count, deleted_count, sup
         if not text.startswith(number) or len(text) <= len(number):
             raise ValueError(f"Check {number}: {text[:50]}")
         numbers.append((n, sub))
-        removed = bool(body.select_one('input[id^="delJo"]'))
+        removed = marked_deleted(body)
         if removed != text[len(number):].strip().startswith("삭제"):
             raise ValueError(f"Check deletion marker: {text[:50]}")
         deleted += removed

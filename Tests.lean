@@ -455,6 +455,63 @@ private def checkAgeRules : IO Unit := do
     ¬ Games.agePermitted .fifteen 14 False ∧ Games.agePermitted .fifteen 15 False))
     "아동복지법ㆍ아동청소년성보호법ㆍ게임산업법의 서로 다른 연령 기준"
 
+private def checkScopedRules : IO Unit := do
+  let care := ((edition .childCareAct).translate? 27).getD #[]
+  let health := ((edition .maternalHealth).translate? 1).getD #[]
+  check (care[0]!.context.terms.any (·.refersTo ChildCareAct.«정의».«영유아») &&
+    !care[0]!.context.terms.any (·.refersTo MaternalHealth.«정의».«영유아») &&
+    health[0]!.context.terms.any (·.refersTo MaternalHealth.«정의».«영유아»))
+    "영유아보육법과 모자보건법이 정한 영유아의 범위"
+  check (decide (ChildCareAct.youngChild 7 True ∧ ¬ChildCareAct.youngChild 7 False ∧
+    ¬MaternalHealth.bound2i3 6 ∧ ¬ChildCareAct.youngChild 12 True ∧
+    ChildCareAct.nurseryCare 12 False True True True ∧
+    ¬ChildCareAct.nurseryCare 13 False True True True)) "용어 정의와 원장의 보육 연장 구분"
+  let devices := ((edition .medicalDevices).translate? 5).getD #[]
+  let treatment := ((edition .medicalService).translate? 54).getD #[]
+  check (devices[4]!.context.committee.any (·.name == "의료기기위원회") &&
+    treatment[3]!.context.committee.any (·.name == "신의료기술평가위원회"))
+    "의료기기위원회와 신의료기술평가위원회 소속"
+  check (decide (MedicalDevices.memberTerm false 0 24 ∧
+    MedicalService.memberTerm false 0 36 ∧ MedicalService.memberTerm true 15 15))
+    "위원 임기와 재임기간 예외"
+  check ((ProsecutionService.correspondingOffice .high).name == "광역공소청" &&
+    ProsecutionService.correspondingOffice .family == ProsecutionService.«설치».«지방공소청» &&
+    (ProsecutionService.branchOption false).isNone &&
+    (ProsecutionService.branchOption true).any (·.mode == .optional)) "공소청의 설치와 지청 재량"
+  check (PublicWorkforce.«설치».«공무직위원회».mode == .required &&
+    PublicWorkforce.«설치».«실무위원회».mode == .optional &&
+    LaborParticipation.«설치».«노사협의회».mode == .qualified) "설치 의무ㆍ재량ㆍ예외"
+  let retail := ((edition .largeRetail).translate? 20).getD #[]
+  check (retail[5]!.context.committee.any (·.name == "대규모유통업거래 분쟁조정협의회"))
+    "짧은 조 제목 대신 제1항에 있는 정식 명칭을 위원 임기에 연결"
+  check (decide (LaborParticipation.councilRequired True 30 ∧
+    ¬LaborParticipation.councilRequired True 29 ∧ ¬LaborParticipation.councilRequired False 30 ∧
+    LaborParticipation.grievanceOfficerRequired 30)) "노사협의회와 고충처리위원의 요건"
+  check (Farmland.durationYears false none false false == 3 &&
+    Farmland.durationYears true (some 2) false false == 5 &&
+    Farmland.durationYears true (some 2) true false == 2 &&
+    Farmland.durationYears false (some 2) false true == 2 &&
+    Farmland.durationYears true (some 7) false false == 7) "농지 임대차 원칙과 예외"
+  check (decide (HousingRedevelopment.approval 9 5 100 9 ∧
+    ¬HousingRedevelopment.approval 9 5 100 10 ∧ HousingRedevelopment.approval 9 6 100 10 ∧
+    ¬CommunicationsWorks.mayResubcontract 100 50 True ∧
+    CommunicationsWorks.mayResubcontract 100 49 True)) "정비사업비 증가와 재하도급 수치 경계"
+  check (decide (SmallClaims.lateObjection True false 14 ∧
+    ¬SmallClaims.lateObjection True false 15 ∧ SmallClaims.lateObjection True true 30 ∧
+    ¬SmallClaims.lateObjection True true 31 ∧
+    DisabilityPension.objection True True 91 60 ∧ ¬DisabilityPension.objection True True 91 61))
+    "기산점과 예외 기한"
+  check (decide (FinancialInnovation.replyInTime 45 15 ∧ ¬FinancialInnovation.replyInTime 45 14 ∧
+    LawSchools.admissions 10 4 4 ∧ ¬LawSchools.admissions 10 3 4 ∧
+    SchoolSports.competition True True True True ∧
+    ¬SchoolSports.competition True True False True)) "회신기간ㆍ입학 비율ㆍ학생선수 예외"
+  check (Broadcasting.nominations [0, 0] == none &&
+    Broadcasting.nominations [1, 1, 1, 1] == some [2, 2, 1, 1] &&
+    Broadcasting.nominations [2, 3, 5] == some [1, 2, 3]) "방송법 추천인 수와 동률 추첨 순서"
+  check ((article? .medicalService 88 3).any (fun a =>
+    !a.deleted && a.clauses.isEmpty && a.text.contains "제88조의2로 이동") &&
+    (article? .employmentServices 24).any (·.deleted)) "조문 이동 기록과 삭제 표시 구분"
+
 def main : IO Unit := do
   Declarations.checks
   Synthetic.checks
@@ -463,6 +520,7 @@ def main : IO Unit := do
   checkAdditionalLaws
   checkDeadlinesAndExceptions
   checkAgeRules
+  checkScopedRules
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none
@@ -472,7 +530,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 447) "수록 법령 수"
+  check (Code.all.length == 547) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"
@@ -512,7 +570,8 @@ def main : IO Unit := do
     for a in (edition law).articles do
       let clauses := a.clauses
       let key := s!"{law.title} {a.number.label}"
-      check (clauses.isEmpty == a.deleted) key
+      let moved := a.lines.size == 1 && a.lines[0]!.part == .note && a.lines[0]!.text.contains "로 이동 <"
+      check (clauses.isEmpty == (a.deleted || moved)) key
       let items := a.lines.filter fun l => match l.part with
         | .note | .body | .paragraph _ => false
         | _ => true

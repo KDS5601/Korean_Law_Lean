@@ -37,7 +37,7 @@ for (const l of laws) {
     const href='#read/'+l.seq+'/'+j
     const info={l,a,j,href}
     searchIndex.push({...info,term:plain(l.name+a.title+' '+a.lines.join(' ')+' '+(a.code||''))})
-    if(!a.deleted && !a.code) missing.push(info)
+    if(!a.deleted && !a.relocated && !a.code) missing.push(info)
     for(const c of a.clauses) {
       c.effect ??= a.lines[c.i]
       c.reasons=reasons.filter(key=>c.unsplit[key])
@@ -124,7 +124,7 @@ function structure(c,l,focus) {
 }
 const sourcePath=l=>'https://github.com/KDS5601/Korean_Law_Lean/blob/main/KoreanLaw/'+l.module+'.lean'
 function leanSource(l,a){
-  if (a.deleted) return ''
+  if (a.deleted || a.relocated) return ''
   if (a.code) return a.code
   const code=l.module[0].toLowerCase()+l.module.slice(1)
   const num=a.num.match(/\d+/g).join(' ')
@@ -136,7 +136,7 @@ function renderRead(l,j,focus){
   crumbs([l.group,l.name,...path])
   const nav=(k,dir,title)=>'<button class="step" data-step="'+k+'" aria-label="'+title+'" title="'+title+'" '+(l.articles[j+k]?'':'disabled')+'>'+icon(dir)+'</button>'
   const code=leanSource(l,a)
-  const noCode='삭제 표시가 있는 조문입니다.'
+  const noCode=a.relocated?'조문 이동 기록만 남아 있습니다.':'삭제 표시가 있는 조문입니다.'
   const declared=a.clauses.flatMap(c=>c.declarations||[])
   const badge=declared.length?(declared.every(d=>d.kind==='용어 정의')?'용어 선언 ':declared.every(d=>d.kind!=='용어 정의')?'설치 선언 ':'선언 ')+declared.length+'개':a.code?'개별 정의':'구조 조회'
   const count=a.clauses.filter(c=>c.reasons.length).length
@@ -152,7 +152,7 @@ function renderRead(l,j,focus){
     (code?'<button class="utility" data-copy="code" aria-label="Lean 코드 복사" title="Lean 코드 복사">'+icon('copy')+'</button>':'')+'</div>'+
     (code?'<pre><code>'+leanHTML(code)+'</code></pre><div class="codeLink">'+link(a.code?sourcePath(l)+'#L'+a.line:sourcePath({module:'Translation'}))+escapeHTML(a.code?l.module:'Translation')+'.lean '+icon('external')+'</a></div>':
     '<div class="noCode">'+icon('code')+'<strong>'+noCode+'</strong>'+'</div>')+'</section></div>'+
-    (a.deleted?'':'<div class="secHead"><h2>'+icon('tree')+'문장별 구조</h2>'+(count?'<a class="flag" href="#review/'+l.seq+'">이 법령의 미분리 문장 '+icon('arrow')+'</a>':'')+
+    (a.deleted||a.relocated?'':'<div class="secHead"><h2>'+icon('tree')+'문장별 구조</h2>'+(count?'<a class="flag" href="#review/'+l.seq+'">이 법령의 미분리 문장 '+icon('arrow')+'</a>':'')+
       '<button class="help" data-more="method">'+icon('info')+' 표시 기준</button></div><div class="structs">'+a.clauses.map(c=>structure(c,l,focus)).join('')+'</div>')+
     '<footer>선언은 용어와 기관을 참조하기 위한 Lean 코드입니다. 개별 정의는 조문의 일부만 다룰 수 있습니다. 미분리 표시는 Lean의 번역 상태를 뜻합니다. 법문 수정을 권고하지 않습니다.</footer>'
   $('jump').onclick=()=>openSearch(true)
@@ -304,7 +304,7 @@ function showMore(type){
     '<p><strong>미분리 문장</strong>은 Lean이 문장 구조를 나눌 때 조건·단서나 다음 문장을 효과에 남긴 경우입니다. 여러 유형이 겹쳐도 한 항은 한 번만 셉니다. 이 표시는 법문의 적절성이나 법률 간 모순을 판단하지 않습니다.</p>'+
     reasons.map(k=>'<p>'+chip(k)+' '+criteria[k].why+'</p>').join('')+
     '<p>‘정당한 사유’ 같은 표현, 준용·위임 문구, 개별 정의의 유무는 선정 기준에서 제외합니다.</p>'+
-    '<p>개별 정의 없는 조문은 삭제 표시를 제외한 별도 목록에서 볼 수 있습니다. 전문과 부칙은 미분리 문장 집계에서 제외합니다.</p>':
+    '<p>개별 정의 없는 조문은 삭제 표시와 이동 기록만 남은 조문을 제외한 별도 목록에서 볼 수 있습니다. 전문과 부칙은 미분리 문장 집계에서 제외합니다.</p>':
     (type==='preamble'?[l.preamble]:l.addenda).map(t=>'<p class="extra">'+escapeHTML(t)+'</p>').join('')
   $('more').showModal()
   $('moreBody').scrollTop=0

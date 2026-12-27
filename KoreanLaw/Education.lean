@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 교육기본법 -/
 
 namespace KoreanLaw.Education
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제17조의2제4항. 설치 선언. -/
+def «설치».«양성평등교육심의회» : Institution .education :=
+  ⟨"양성평등교육심의회", "제17조의2제4항", .required, "학교교육에서 양성평등을 증진하기 위한 학교교육과정의 기준과 내용 등 대통령령으로 정하는 사항에 관한 교육부장관의 자문에 응하기 위하여 양성평등교육심의회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조. 평생학습과 능력ㆍ적성에 따른 교육을 받을 권리. -/
 abbrev learningRights (citizen lifelongLearningRight educationByAbilityAndAptitude : Prop) : Prop :=

@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국가배상법 -/
 
 namespace KoreanLaw.StateCompensation
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제10조제1항. 설치 선언. -/
+def «설치».«본부심의회» : Institution .stateCompensation :=
+  ⟨"본부심의회", "제10조제1항", .qualified, "국가나 지방자치단체에 대한 배상신청사건을 심의하기 위하여 법무부에 본부심의회를 둔다. 다만, 군인이나 군무원이 타인에게 입힌 손해에 대한 배상신청사건을 심의하기 위하여 국방부에 특별심의회를 둔다."⟩
+
+/-- 제10조제1항. 설치 선언. -/
+def «설치».«특별심의회» : Institution .stateCompensation :=
+  ⟨"특별심의회", "제10조제1항", .qualified, "국가나 지방자치단체에 대한 배상신청사건을 심의하기 위하여 법무부에 본부심의회를 둔다. 다만, 군인이나 군무원이 타인에게 입힌 손해에 대한 배상신청사건을 심의하기 위하여 국방부에 특별심의회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조제1항. 국가 또는 지방자치단체의 배상책임 본문 중 손해 발생 사유. -/
 abbrev liabilityGround (officialDuty intent negligence unlawful causedDamage vehicleLiability : Prop) : Prop :=
