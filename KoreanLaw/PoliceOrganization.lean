@@ -1,0 +1,81 @@
+import KoreanLaw.Core
+
+/-! 국가경찰과 자치경찰의 조직 및 운영에 관한 법률 -/
+
+namespace KoreanLaw.PoliceOrganization
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제8조제5항. 국가경찰위원회 위원의 임명 및 결격사유 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem8p5 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제11조제2항. 국가경찰위원회의 운영 등 중 재적위원 과반수 출석과 출석위원 과반수 찬성. -/
+abbrev passes11p2 (v : Vote) : Prop :=
+  v.valid ∧ majority v.present v.total ∧ majority v.yes v.present
+
+/-- 제16조제6항제2호. 국가수사본부장 중 ‘10년 이상’. -/
+abbrev bound16p6i2 (years : Nat) : Prop :=
+  years ≥ 10
+
+/-- 제16조제6항제3호. 국가수사본부장 중 ‘10년 이상’. -/
+abbrev bound16p6i3 (years : Nat) : Prop :=
+  years ≥ 10
+
+/-- 제16조제6항제4호. 국가수사본부장 중 ‘10년 이상’. -/
+abbrev bound16p6i4 (years : Nat) : Prop :=
+  years ≥ 10
+
+/-- 제16조제6항제5호. 국가수사본부장 중 ‘15년 이상’. -/
+abbrev bound16p6i5 (years : Nat) : Prop :=
+  years ≥ 15
+
+/-- 제16조제7항. 국가수사본부장 중 각 호의 결합(어느 하나). -/
+abbrev anyItem16p7 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제20조제2항. 시ㆍ도자치경찰위원회 위원의 임명 및 결격사유 중 각 호의 결합(어느 하나). -/
+abbrev anyItem20p2 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제20조제2항제1호. 시ㆍ도자치경찰위원회 위원의 임명 및 결격사유 중 ‘5년 이상’. -/
+abbrev bound20p2i1 (years : Nat) : Prop :=
+  years ≥ 5
+
+/-- 제20조제2항제2호. 시ㆍ도자치경찰위원회 위원의 임명 및 결격사유 중 ‘5년 이상’. -/
+abbrev bound20p2i2 (years : Nat) : Prop :=
+  years ≥ 5
+
+/-- 제20조제2항제3호. 시ㆍ도자치경찰위원회 위원의 임명 및 결격사유 중 ‘5년 이상’. -/
+abbrev bound20p2i3 (years : Nat) : Prop :=
+  years ≥ 5
+
+/-- 제20조제7항. 시ㆍ도자치경찰위원회 위원의 임명 및 결격사유 중 각 호의 결합(어느 하나). -/
+abbrev anyItem20p7 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제23조제2항. 시ㆍ도자치경찰위원회 위원의 임기 및 신분보장 중 ‘1년 미만’. -/
+abbrev bound23p2 (years : Nat) : Prop :=
+  years < 1
+
+/-- 제25조제2항. 시ㆍ도자치경찰위원회의 심의ㆍ의결사항 등 중 재적위원 과반수 출석과 출석위원 과반수 찬성. -/
+abbrev passes25p2 (v : Vote) : Prop :=
+  v.valid ∧ majority v.present v.total ∧ majority v.yes v.present
+
+/-- 제25조제5항. 시ㆍ도자치경찰위원회의 심의ㆍ의결사항 등 중 ‘7일 이내’. -/
+abbrev bound25p5 (days : Nat) : Prop :=
+  days ≤ 7
+
+/-- 제25조제5항. 시ㆍ도자치경찰위원회의 심의ㆍ의결사항 등 중 ‘3분의 2 이상’. -/
+abbrev ratio25p5 (part base : Nat) : Prop :=
+  0 < base ∧ 3 * part ≥ 2 * base
+
+/-- 제26조제1항. 시ㆍ도자치경찰위원회의 운영 등 중 ‘2명 이상’. -/
+abbrev bound26p1 (people : Nat) : Prop :=
+  people ≥ 2
+
+/-- 제33조제2항. 치안에 필요한 연구개발의 지원 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem33p2 (item1 item2 item3 item4 item5 item6 item7 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7
+
+end KoreanLaw.PoliceOrganization

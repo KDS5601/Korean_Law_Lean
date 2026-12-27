@@ -33,6 +33,10 @@ def attach_definitions(law):
 core = (ROOT / "KoreanLaw/Core.lean").read_text(encoding="utf-8")
 TITLES = {key[0].upper() + key[1:]: value for key, value in
           re.findall(r'^  \| \.(\w+) => "(.+)"$', core, re.M)}
+groups = json.loads(Path(__file__).with_name("editions.json").read_text(encoding="utf-8"))
+catalog = {row[0]: (group, row) for group, rows in groups.items() for row in rows}
+if len(catalog) != sum(map(len, groups.values())) or set(catalog) != set(TITLES):
+    raise ValueError("Check editions.json and Code.title")
 subprocess.run(["lake", "build", "KoreanLaw.Checked"], cwd=ROOT, check=True)
 export = subprocess.check_output(["lake", "env", "lean", "--run", "scripts/Export.lean"],
                                  cwd=ROOT, encoding="utf-8")
@@ -40,7 +44,13 @@ laws = [json.loads(line) for line in export.splitlines()]
 report = laws.pop()
 for law in laws:
     attach_definitions(law)
-if len(laws) != len(TITLES):
+    group, row = catalog[law["module"]]
+    law["group"] = group
+    actual = [law["name"], law["seq"], law["date"], len(law["articles"]),
+              sum(a["deleted"] for a in law["articles"]), len(law["addenda"])]
+    if actual != row[1:4] + row[5:8]:
+        raise ValueError(f'{law["module"]}: check edition, article or addendum counts')
+if len(laws) != len(TITLES) or len({law["module"] for law in laws}) != len(laws):
     raise ValueError("Check Code.all")
 articles = [a for law in laws for a in law["articles"]]
 if report["articles"] != sum(not a["deleted"] for a in articles) or not report["definitions"]:
@@ -50,7 +60,9 @@ for finding in report["findings"]:
     for ref in [finding["first"], finding["second"]]:
         if ref and (ref["seq"], ref["num"]) not in refs:
             raise ValueError("Unresolved Lean consistency report location")
-payload = json.dumps(laws, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+# Use the catalog's display order without relying on fixed index ranges in Code.all.
+by_module = {law["module"]: law for law in laws}
+payload = json.dumps([by_module[m] for m in catalog], ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 diagnostics = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 page = (WEB / "index.html").read_text(encoding="utf-8")
 for token, file in [("/*STYLE*/", "style.css"), ("/*APP*/", "app.js")]:

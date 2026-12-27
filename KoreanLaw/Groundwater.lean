@@ -1,0 +1,265 @@
+import KoreanLaw.Core
+
+/-! 지하수법 -/
+
+namespace KoreanLaw.Groundwater
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제5조제2항. 지하수의 조사 중 ‘10년마다’. -/
+abbrev cycle5p2 (years : Nat) : Prop :=
+  years = 10
+
+/-- 제6조제2항. 지하수관리기본계획의 수립 중 ‘5년마다’. -/
+abbrev cycle6p2 (years : Nat) : Prop :=
+  years = 5
+
+/-- 제7조제3항. 지하수개발ㆍ이용의 허가 중 각 호의 결합(어느 하나). -/
+abbrev anyItem7p3 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제8조제1항. 지하수개발ㆍ이용의 신고 중 각 호의 결합(어느 하나). -/
+abbrev anyItem8p1 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제8조의2. 신고의 효력 상실 중 각 호의 결합(어느 하나). -/
+abbrev anyItem8s2 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제8조의2제2호. 신고의 효력 상실 중 ‘3개월 이내’. -/
+abbrev bound8s2i2 (months : Nat) : Prop :=
+  months ≤ 3
+
+/-- 제8조의2제2호. 신고의 효력 상실 중 ‘3개월 이상’. -/
+abbrev bound8s2i2n2 (months : Nat) : Prop :=
+  months ≥ 3
+
+/-- 제9조의2제5항. 유출지하수의 이용 등 중 ‘매년’의 주기. -/
+abbrev annual9s2p5 (years : Nat) : Prop :=
+  years = 1
+
+/-- 제9조의4제1항. 지하수에 영향을 미치는 굴착행위의 신고 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem9s4p1 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제9조의6제1항. 지하수자원확보시설의 설치 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem9s6p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제10조제1항. 허가의 취소 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem10p1 (item1 item2 item3 item4 item5 item6 item7 item8 item8s2 item9 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7 ∨ item8 ∨ item8s2 ∨ item9
+
+/-- 제10조제1항제4호. 허가의 취소 등 중 ‘3개월 이내’. -/
+abbrev bound10p1i4 (months : Nat) : Prop :=
+  months ≤ 3
+
+/-- 제10조제1항제4호. 허가의 취소 등 중 ‘3개월 이상’. -/
+abbrev bound10p1i4n2 (months : Nat) : Prop :=
+  months ≥ 3
+
+/-- 제11조제1항. 권리ㆍ의무의 승계 등 중 ‘30일 이내’. -/
+abbrev bound11p1 (days : Nat) : Prop :=
+  days ≤ 30
+
+/-- 제11조제2항. 권리ㆍ의무의 승계 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem11p2 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제11조제2항. 권리ㆍ의무의 승계 등 중 ‘30일 이내’. -/
+abbrev bound11p2 (days : Nat) : Prop :=
+  days ≤ 30
+
+/-- 제12조제1항. 지하수보전구역의 지정 중 각 호의 결합(어느 하나). -/
+abbrev anyItem12p1 (item1 item2 item3 item4 item5 item6 item7 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7
+
+/-- 제12조제7항. 지하수보전구역의 지정 중 각 호의 결합(어느 하나). -/
+abbrev anyItem12p7 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제13조제1항. 지하수보전구역에서의 행위 제한 중 각 호의 결합(어느 하나). -/
+abbrev anyItem13p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제15조제1항. 원상복구 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem15p1 (item1 item2 item3 item4 item5 item6 item7 item8 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7 ∨ item8
+
+/-- 제15조제3항. 원상복구 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem15p3 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제15조제4항. 원상복구 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem15p4 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제16조의2제1항. 지하수오염유발시설의 오염방지 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem16s2p1 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제21조제1항. 출입조사 등 중 ‘1개월 이내’. -/
+abbrev bound21p1 (months : Nat) : Prop :=
+  months ≤ 1
+
+/-- 제21조제2항. 출입조사 등 중 ‘1개월 이내’. -/
+abbrev bound21p2 (months : Nat) : Prop :=
+  months ≤ 1
+
+/-- 제23조. 결격사유 중 각 호의 결합(어느 하나). -/
+abbrev anyItem23 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제24조제1항. 지하수개발ㆍ이용시공업의 양도ㆍ양수 중 ‘1개월 이내’. -/
+abbrev bound24p1 (months : Nat) : Prop :=
+  months ≤ 1
+
+/-- 제24조제2항. 지하수개발ㆍ이용시공업의 양도ㆍ양수 중 ‘3개월 이내’. -/
+abbrev bound24p2 (months : Nat) : Prop :=
+  months ≤ 3
+
+/-- 제24조제4항. 지하수개발ㆍ이용시공업의 양도ㆍ양수 중 ‘7일 이내’. -/
+abbrev bound24p4 (days : Nat) : Prop :=
+  days ≤ 7
+
+/-- 제25조제1항. 등록의 취소 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem25p1 (item1 item2 item3 item4 item5 item6 item7 item8 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7 ∨ item8
+
+/-- 제25조제1항제4호. 등록의 취소 등 중 ‘3개월 이내’. -/
+abbrev bound25p1i4 (months : Nat) : Prop :=
+  months ≤ 3
+
+/-- 제25조제1항제6호. 등록의 취소 등 중 ‘2년 이상’. -/
+abbrev bound25p1i6 (years : Nat) : Prop :=
+  years ≥ 2
+
+/-- 제26조의2제3항. 사업자단체의 설립 중 ‘10인 이상’. -/
+abbrev bound26s2p3 (people : Nat) : Prop :=
+  people ≥ 10
+
+/-- 제28조. 지하수영향조사기관의 결격사유 중 각 호의 결합(어느 하나). -/
+abbrev anyItem28 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제29조제1항. 지하수영향조사기관의 등록취소 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem29p1 (item1 item2 item3 item4 item5 item6 item7 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7
+
+/-- 제29조제1항제4호. 지하수영향조사기관의 등록취소 등 중 ‘3개월 이내’. -/
+abbrev bound29p1i4 (months : Nat) : Prop :=
+  months ≤ 3
+
+/-- 제30조의2제6항. 지하수관리특별회계의 설치 등 중 ‘매년’의 주기. -/
+abbrev annual30s2p6 (years : Nat) : Prop :=
+  years = 1
+
+/-- 제30조의3제2항. 지하수이용부담금의 부과ㆍ징수 중 각 호의 결합(어느 하나). -/
+abbrev anyItem30s3p2 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제30조의4제1항. 지하수이용부담금에 대한 이의신청 특례 중 ‘30일 이내’. -/
+abbrev bound30s4p1 (days : Nat) : Prop :=
+  days ≤ 30
+
+/-- 제30조의4제2항. 지하수이용부담금에 대한 이의신청 특례 중 ‘15일 이내’. -/
+abbrev bound30s4p2 (days : Nat) : Prop :=
+  days ≤ 15
+
+/-- 제30조의5제1항. 지하수이용부담금의 징수유예와 분할납부 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem30s5p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제30조의5제3항. 지하수이용부담금의 징수유예와 분할납부 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem30s5p3 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제33조제1항. 수수료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem33p1 (item1 item2 item3 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제33조제2항. 수수료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem33p2 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제34조제1항. 보고ㆍ조사 등 중 ‘1개월 이내’. -/
+abbrev bound34p1 (months : Nat) : Prop :=
+  months ≤ 1
+
+/-- 제34조의3제1항. 영업실적 등의 보고 중 각 호의 결합(어느 하나). -/
+abbrev anyItem34s3p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제34조의3제1항. 영업실적 등의 보고 중 ‘2년마다’. -/
+abbrev cycle34s3p1 (years : Nat) : Prop :=
+  years = 2
+
+/-- 제35조. 청문 중 각 호의 결합(어느 하나). -/
+abbrev anyItem35 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제37조. 벌칙 중 각 호의 결합(어느 하나). -/
+abbrev anyItem37 (item1 item2 item3 item3s2 item4 item5 item6 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item3s2 ∨ item4 ∨ item5 ∨ item6
+
+/-- 제37조. 벌칙 중 ‘3년 이하’. -/
+abbrev bound37 (years : Nat) : Prop :=
+  years ≤ 3
+
+/-- 제37조. 벌칙 중 ‘3천만원 이하’(원 단위). -/
+abbrev amount37 (won : Nat) : Prop :=
+  won ≤ 30000000
+
+/-- 제37조의2. 벌칙 중 각 호의 결합(어느 하나). -/
+abbrev anyItem37s2 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제37조의2. 벌칙 중 ‘2년 이하’. -/
+abbrev bound37s2 (years : Nat) : Prop :=
+  years ≤ 2
+
+/-- 제37조의2. 벌칙 중 ‘2천만원 이하’(원 단위). -/
+abbrev amount37s2 (won : Nat) : Prop :=
+  won ≤ 20000000
+
+/-- 제37조의3. 벌칙 중 각 호의 결합(어느 하나). -/
+abbrev anyItem37s3 (item1 item2 item3 item4 item5 item5s2 item6 item7 item8 item9 item10 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item5s2 ∨ item6 ∨ item7 ∨ item8 ∨ item9 ∨ item10
+
+/-- 제37조의3. 벌칙 중 ‘1년 이하’. -/
+abbrev bound37s3 (years : Nat) : Prop :=
+  years ≤ 1
+
+/-- 제37조의3. 벌칙 중 ‘1천만원 이하’(원 단위). -/
+abbrev amount37s3 (won : Nat) : Prop :=
+  won ≤ 10000000
+
+/-- 제38조. 양벌규정 중 위반 방지를 위한 상당한 주의ㆍ감독의 예외. -/
+abbrev dueCare38 (diligentCare diligentSupervision : Prop) : Prop :=
+  diligentCare ∧ diligentSupervision
+
+/-- 제39조. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem39 (item1 item2 item3 item4 item5 item6 item7 item8 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7 ∨ item8
+
+/-- 제39조. 과태료 중 ‘500만원 이하’(원 단위). -/
+abbrev amount39 (won : Nat) : Prop :=
+  won ≤ 5000000
+
+/-- 제40조. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem40 (item1 item2 item3 item4 item5 item6 item7 item8 item9 item10 item11 item12 item13 item14 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5 ∨ item6 ∨ item7 ∨ item8 ∨ item9 ∨ item10 ∨ item11 ∨ item12 ∨ item13 ∨ item14
+
+/-- 제40조. 과태료 중 ‘300만원 이하’(원 단위). -/
+abbrev amount40 (won : Nat) : Prop :=
+  won ≤ 3000000
+
+/-- 제40조의2. 과태료 중 각 호의 결합(어느 하나). -/
+abbrev anyItem40s2 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제40조의2. 과태료 중 ‘30만원 이하’(원 단위). -/
+abbrev amount40s2 (won : Nat) : Prop :=
+  won ≤ 300000
+
+end KoreanLaw.Groundwater

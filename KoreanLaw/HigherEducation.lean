@@ -70,6 +70,10 @@ abbrev discipline (educationalNeed withinLaw withinSchoolRules headMayDiscipline
 abbrev dueProcess (intendsToDiscipline opportunityToSpeak appropriateProcess : Prop) : Prop :=
   intendsToDiscipline → opportunityToSpeak ∧ appropriateProcess
 
+/-- 제13조제3항. 명단 확인 당시 재학생에 대한 학칙상 절차와 징계 의무. -/
+abbrev mandatoryDiscipline (identifiedUnder34p18 enrolledAtCheck procedureFollowed disciplined : Prop) : Prop :=
+  identifiedUnder34p18 ∧ enrolledAtCheck → procedureFollowed ∧ disciplined
+
 /-- 제14조제1항. 각종학교를 제외한 학교의 장. -/
 abbrev schoolHead (school miscellaneousSchool president dean : Prop) : Prop :=
   school ∧ ¬miscellaneousSchool → president ∨ dean
@@ -135,8 +139,33 @@ abbrev anyItem23a4
     : Prop :=
   item1 ∨ item2 ∨ item3 ∨ item4
 
+/-- 제34조제5항제1호. 중대한 부정행위의 네 가지 유형. -/
+abbrev seriousMisconduct (deviceMisuse impersonation leakedExam comparableDesignatedAct : Prop) : Prop :=
+  deviceMisuse ∨ impersonation ∨ leakedExam ∨ comparableDesignatedAct
+
+/-- 제34조제5항. 법률 제22139호 부칙 제2조 적용 대상인 부정행위자의 시험 무효 및 응시정지.
+단서의 정지 면제, 제1호와 제2호의 분류를 입력으로 받는다. -/
+inductive Misconduct where
+  | exempt | serious | otherDesignated
+  deriving DecidableEq, Repr
+
+/-- 제34조제5항. 부정행위 유형에 따른 시험 무효와 정지 연수. -/
+abbrev sanction (kind : Misconduct) (examInvalid : Prop) (years : Nat) : Prop :=
+  examInvalid ∧ years = (match kind with
+    | .exempt => 0
+    | .serious => 10
+    | .otherDesignated => 1)
+
+/-- 제34조제6항. 제5항의 정지기간은 시험 시행일이 속한 연도의 다음 연도부터 센다. -/
+abbrev suspended (examYear years targetYear : Nat) : Prop :=
+  examYear < targetYear ∧ targetYear ≤ examYear + years
+
 /-- 제34조제7항. 학생의 선발방법 등의 수치 요건 ‘20시간 이내’. -/
 abbrev bound34p7 (hours : Nat) : Prop := hours ≤ 20
+
+/-- 제34조제17항. 정지 대상자의 입학전형 응시 및 입학 금지에는 시험 연도도 포함된다. -/
+abbrev admissionBar (listedAndSuspended : Prop) (examYear years targetYear : Nat) : Prop :=
+  listedAndSuspended ∧ (targetYear = examYear ∨ suspended examYear years targetYear)
 
 /-- 제34조의5제1항. 대학입학 전형계획의 공표 중 열거된 호 중 하나 이상에 해당하는 조건. -/
 abbrev anyItem34a5p1

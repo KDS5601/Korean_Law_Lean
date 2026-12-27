@@ -1,0 +1,57 @@
+import KoreanLaw.Core
+
+/-! 여성기업지원에 관한 법률 -/
+
+namespace KoreanLaw.WomenEnterprises
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제4조제2항. 차별적 관행의 시정 중 ‘90일 이내’. -/
+abbrev bound4p2 (days : Nat) : Prop :=
+  days ≤ 90
+
+/-- 제4조제3항. 차별적 관행의 시정 중 ‘90일 이내’. -/
+abbrev bound4p3 (days : Nat) : Prop :=
+  days ≤ 90
+
+/-- 제5조제1항. 여성기업활동 촉진에 관한 기본계획 중 ‘5년마다’. -/
+abbrev cycle5p1 (years : Nat) : Prop :=
+  years = 5
+
+/-- 제5조제2항. 여성기업활동 촉진에 관한 기본계획 중 각 호의 결합(모두). -/
+abbrev allItems5p2 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5
+
+/-- 제7조제1항. 실태 조사 및 통계 작성 중 ‘매년’의 주기. -/
+abbrev annual7p1 (years : Nat) : Prop :=
+  years = 1
+
+/-- 제20조의2제3항. 여성기업의 확인 등 중 각 호의 결합(어느 하나). -/
+abbrev anyItem20s2p3 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제20조의3제1항. 여성기업의 확인 취소 중 각 호의 결합(어느 하나). -/
+abbrev anyItem20s3p1 (item1 item2 item3 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3
+
+/-- 제20조의6. 벌칙 중 ‘3년 이하’. -/
+abbrev bound20s6 (years : Nat) : Prop :=
+  years ≤ 3
+
+/-- 제20조의6. 벌칙 중 ‘3천만원 이하’(원 단위). -/
+abbrev amount20s6 (won : Nat) : Prop :=
+  won ≤ 30000000
+
+/-- 제20조의7. 양벌규정 중 위반 방지를 위한 상당한 주의ㆍ감독의 예외. -/
+abbrev dueCare20s7 (diligentCare diligentSupervision : Prop) : Prop :=
+  diligentCare ∧ diligentSupervision
+
+/-- 제21조제1항. 과태료 중 ‘300만원 이하’(원 단위). -/
+abbrev amount21p1 (won : Nat) : Prop :=
+  won ≤ 3000000
+
+/-- 제21조제2항. 과태료 중 ‘100만원 이하’(원 단위). -/
+abbrev amount21p2 (won : Nat) : Prop :=
+  won ≤ 1000000
+
+end KoreanLaw.WomenEnterprises

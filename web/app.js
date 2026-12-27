@@ -20,10 +20,9 @@ const paths = {
 }
 const icon = n => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
-const data = JSON.parse($('source').textContent)
+const laws = JSON.parse($('source').textContent)
 const report = JSON.parse($('report').textContent)
-const groups = [['기본 법전',data.slice(0,7)],['일반법',data.slice(17)],['기타 법률',data.slice(7,17)]]
-const laws=groups.flatMap(([name,ls])=>ls.map(l=>Object.assign(l,{group:name})))
+const groups = Array.from(new Set(laws.map(l=>l.group)),name=>[name,laws.filter(l=>l.group===name)])
 const criteria = {
   connective: {label:'조건·단서 미분리', why:'Lean이 조건이나 단서를 효과와 분리하지 못했습니다.'},
   sentence: {label:'여러 문장 미분리', why:'Lean이 여러 문장을 하나의 효과로 옮겼습니다.'}
