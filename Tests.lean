@@ -348,10 +348,6 @@ private def checkDrafts : IO Unit := do
   check (decide (HousingLease.ineffectiveTerm True True ∧ ¬ HousingLease.ineffectiveTerm True False ∧
     ¬ HousingLease.ineffectiveTerm False True ∧ ¬ Civil.partyAutonomy True True False))
     "임차인에게 불리한 위반 약정 및 임의규정"
-  let q := Review.ordinance.answer (some true) |>.answer (some true)
-  let .ask _ _ _ _ := q.answer none | throw (IO.userError "미확인 사실은 보류")
-  let .result heading _ _ := q.answer (some false) | throw (IO.userError "위임 부재")
-  check (heading == "법률 위임 근거 필요") "조례안 검토의 위임 누락 안내"
   check (decide (AdministrativeAppeals.meetingComposition True false 6 5 ∧
     AdministrativeAppeals.meetingComposition True true 6 4 ∧
     ¬ AdministrativeAppeals.meetingComposition True false 6 4 ∧

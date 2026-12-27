@@ -26,6 +26,8 @@ jobs:
           auto-config: 'false'
           build: 'false'
           test: 'true'
+      - name: Compile draft translations and test their bounds
+        run: node --test scripts/test_draft.mjs
       - name: Build the standalone reader
         run: |
           python3 scripts/translate_rules.py

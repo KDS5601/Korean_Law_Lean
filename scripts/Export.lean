@@ -73,15 +73,6 @@ private def priorityJson (p : Consistency.Priority) : Json :=
   Json.mkObj [("kind", toJson p.kind.label), ("source", refJson p.source),
     ("target", (p.target.map refJson).getD Json.null), ("basis", toJson p.basis)]
 
-private def stepJson : Review.Step → Json
-  | .result heading detail refs => Json.mkObj [("title", toJson heading), ("detail", toJson detail),
-      ("refs", Json.arr (refs.toArray.map refJson))]
-  | .ask question refs yes no => Json.mkObj [("title", toJson question),
-      ("refs", Json.arr (refs.toArray.map refJson)), ("yes", stepJson yes), ("no", stepJson no)]
-
-private def guideJson (guide : String × Review.Step) : Json :=
-  Json.mkObj [("label", toJson guide.1), ("start", stepJson guide.2)]
-
 private def effectJson (e : Review.Effect) : Json :=
   Json.mkObj [("basis", refJson e.basis), ("force", toJson e.force.label), ("scope", toJson e.scope)]
 
@@ -90,7 +81,6 @@ private def reportJson (r : Consistency.Report) : Json :=
     ("rules", toJson r.rules), ("pairs", toJson r.pairs), ("definitions", toJson r.definitions),
     ("priorities", Json.arr (r.priorities.map priorityJson)),
     ("preferred", Json.arr (r.preferred.map fun (a, b) => Json.arr #[refJson a, refJson b])),
-    ("guides", Json.arr (Review.guides.toArray.map guideJson)),
     ("effects", Json.arr (Review.reviewed.toArray.map effectJson)),
     ("findings", Json.arr (r.findings.map findingJson))]
 

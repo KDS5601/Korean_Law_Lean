@@ -8,6 +8,7 @@ const paths = {
   menu:'M3 6H21M3 12H21M3 18H21',search:'M17 17L22 22M18 10.5A7.5 7.5 0 1 1 3 10.5A7.5 7.5 0 1 1 18 10.5Z',
   arrow:'M9 6L15 12L9 18',back:'M15 6L9 12L15 18', down:'M6 9L12 15L18 9', x:'M6 6L18 18M18 6L6 18',
   external:'M14 4H20V10M20 4L10 14M10 5H4V20H19V14',
+  download:'M12 3V15M7 10L12 15L17 10M4 16V21H20V16',
   copy:'M8 8H20V21H8ZM15 5V3H4V16H5',
   file:'M5 3H14L20 9V21H5ZM14 3V9H20M9 13H16M9 17H15',
   code:'M7 7L2 12L7 17M17 7L22 12L17 17M14 4L10 20',
@@ -20,6 +21,89 @@ const paths = {
 }
 const icon = n => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
+// The draft editor has no dependency on the statute index. Keep private text
+// in this tab only and do not replace the editor when the reader finishes loading.
+let draftText = '', toastTimer
+function renderDraft() {
+  if ($('draftText')) return
+  document.title='초안 번역 · 한국법 Lean'
+  crumbs(['초안 번역','Lean 4'])
+  $('draftTab').classList.add('selected')
+  $('main').innerHTML=`
+    <h1>초안 번역</h1>
+    <p class="sub">조례·규칙·계약 문안을 입력하면 문장별로 Lean 4 코드를 만듭니다.</p>
+    <div class="pair translator">
+      <section class="box draftInput">
+        <div class="boxHead">${icon('file')}<label for="draftText">한국어 초안</label>
+          <button id="exampleDraft">예시 넣기</button><button id="clearDraft">지우기</button>
+        </div>
+        <textarea id="draftText" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="제3조(자료 제출)&#10;모든 주민은 매월 소득자료를 시장에게 제출하여야 한다."></textarea>
+        <div class="draftFoot"><span>이 탭에서만 처리합니다.</span><span id="draftCount"></span></div>
+      </section>
+      <section class="box lean" aria-label="Lean 번역 결과">
+        <div class="boxHead">${icon('code')}Lean 4
+          <button id="copyDraft">${icon('copy')}코드 복사</button>
+          <button id="saveDraft">${icon('download')}.lean 저장</button>
+        </div>
+        <div class="noCode" id="draftEmpty">${icon('code')}<strong>입력하면 여기에 코드가 표시됩니다.</strong></div>
+        <pre id="draftOutput" tabindex="0" hidden><code id="draftCode"></code></pre>
+        <div class="draftFoot" id="draftStatus" role="status"></div>
+      </section>
+    </div>
+    <footer>규칙 기반 번역입니다. 해석하지 못한 문장은 원문으로 남깁니다. 브라우저에서 Lean 컴파일이나 법적 판단을 수행하지 않습니다. 새로고침하면 초안이 사라집니다.</footer>`
+  const input=$('draftText'), output=$('draftOutput'), code=$('draftCode')
+  const copy=$('copyDraft'), save=$('saveDraft'), clear=$('clearDraft'), example=$('exampleDraft')
+  const status=$('draftStatus'), count=$('draftCount'), empty=$('draftEmpty')
+  let timer, result
+  function update() {
+    clearTimeout(timer)
+    result=translateDraft(input.value)
+    copy.disabled=save.disabled=!result.code
+    code.innerHTML=result.code?leanHTML(result.code):''
+    empty.hidden=!!result.code
+    output.hidden=!result.code
+    const pending=result.rows.length-result.translated
+    status.textContent=!result.code?'입력 대기':`명제 ${fmt(result.translated)}개`+
+      (pending?` · 원문 유지 ${fmt(pending)}개 (pending)`:result.rows.length?'':' · 원문만 저장')
+  }
+  function changed(immediate) {
+    draftText=input.value
+    count.textContent=fmt(draftText.length)+'자'
+    clear.disabled=!draftText
+    example.disabled=!!draftText.trim()
+    clearTimeout(timer)
+    if (immediate || !draftText) update()
+    else timer=setTimeout(update,140)
+  }
+  input.value=draftText
+  input.oninput=()=>changed(false)
+  example.onclick=()=>{
+    input.value='제3조(자료 제출)\n① 모든 주민은 매월 소득자료를 시장에게 제출하여야 한다. 다만, 재난이 발생한 경우에는 그러하지 아니하다.\n② 시장은 자료를 공개하여서는 아니 된다.'
+    changed(true)
+    input.focus()
+  }
+  clear.onclick=()=>{input.value='';changed(true);input.focus()}
+  copy.onclick=()=>{update();if(result.code)copyValue(result.code)}
+  save.onclick=()=>{
+    update()
+    if (!result.code) return
+    const url=URL.createObjectURL(new Blob([result.code],{type:'text/plain;charset=utf-8'}))
+    const a=document.createElement('a')
+    a.href=url
+    a.download='Draft.lean'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+  changed(true)
+}
+
+$('laws').textContent='법령을 불러오는 중입니다.'
+$('openSearch').disabled=true
+$('toggle').onclick=()=>document.body.classList.toggle('menuOpen')
+$('shade').onclick=()=>document.body.classList.remove('menuOpen')
+if (location.hash==='#apply') renderDraft()
+
 // Decode one batch at a time, also when opened directly from disk.
 function decodeBatch(batch) {
   if (Uint8Array.fromBase64) return Uint8Array.fromBase64(batch)
@@ -57,7 +141,8 @@ const clean=s=>s.replace(/<[^>]+>/g,'').trim()
 const plain=s=>s.toLowerCase().replace(/\s/g,'').replace(/[·ㆍ]/g,'.')
 const searchIndex=[], review=[], missing=[]
 function numberLabel(c){return c.n?'제'+c.n+'항':'본문'}
-for (const l of laws) {
+for (const [i,l] of laws.entries()) {
+  if(i%40===0 && $('draftText'))await new Promise(r=>setTimeout(r,0))
   for (const [j,a] of l.articles.entries()) {
     const href='#read/'+l.seq+'/'+j
     const info={l,a,j,href}
@@ -71,7 +156,7 @@ for (const l of laws) {
     }
   }
 }
-let current={l:laws[0],j:0}, guideMode=false, reviewMode=false, checksMode=false, jump=false, toastTimer
+let current={l:laws[0],j:0}, draftMode=false, reviewMode=false, checksMode=false, jump=false
 const filters={law:'',reason:'',page:0,onlyMissing:false,q:''}
 const checks={law:'',scope:'all',page:0}
 function locate(r){
@@ -99,7 +184,7 @@ function refLink(ref,role='',excerpt=false){
   return '<a class="issueSource" href="'+r.href+'"><strong>'+escapeHTML(role+r.label)+icon('arrowRight')+'</strong>'+
     (excerpt?'<span>'+escapeHTML(clean(r.text))+'</span>':'')+'</a>'
 }
-function relations(l,a,inGuide=false){
+function relations(l,a){
   const key=l.seq+'/'+a.num
   const links=priorityIndex.get(key)||[]
   const effects=report.effects.filter(e=>articleKey(e.basis)===key)
@@ -113,86 +198,9 @@ function relations(l,a,inGuide=false){
       (own&&other?' → '+link(locate(other).href,false)+escapeHTML(locate(other).label)+'</a>':'')+
       '<p>'+escapeHTML(clean(source.text))+'</p>'+(p.kind==='사안별 특칙'?'<p>'+escapeHTML(p.basis)+'</p>':'')+'</li>'
   }).join('')
-  const note=inGuide&&draft.topic>=3&&!effects.length?'<p>약정의 효력은 미분류입니다. 합의로 변경할 수 있는지는 별도로 확인하세요.</p>':''
-  return effect+note+(links.length?'<details class="relations" '+(inGuide&&links.length<4?'open':'')+'><summary>특례와 적용 순서 · '+fmt(links.length)+'건</summary>'+
+  return effect+(links.length?'<details class="relations"><summary>특례와 적용 순서 · '+fmt(links.length)+'건</summary>'+
     '<p>링크는 적용 근거를 찾기 위한 단서입니다. 해당 사안의 대상·조건·예외가 일치하는지 확인하세요.</p><ul>'+items+'</ul></details>':'')
 }
-const draft={topic:0,answers:[],text:'',held:false,source:null}
-function suggestedTopic(l,a){
-  if(l.module==='HousingLease'&&a.num==='제4조')return 4
-  if(['CommercialLease','HousingLease','LaborStandards','Civil'].includes(l.module))return 3
-  if(l.module==='Administrative'||(l.module==='Constitution'&&['제75조','제95조'].includes(a.num)))return 2
-  if(l.module==='LocalAutonomy')return a.num==='제29조'?1:0
-  return draft.topic
-}
-function renderGuide(){
-  const guide=report.guides[draft.topic]
-  document.title='초안 검토 · 한국법 Lean'
-  crumbs(['초안 검토',guide.label])
-  const history=[]
-  let node=guide.start
-  for(const answer of draft.answers){
-    history.push({node,answer})
-    node=node[answer]
-  }
-  const sel=draft.source
-  const questions=history.map(({node,answer},i)=>'<button class="answered" data-back="'+i+'"><span>'+escapeHTML(node.title)+'</span><b>'+(answer==='yes'?'예':'아니요')+' · 수정</b></button>').join('')
-  const question=!!node.yes
-  const extra=draft.held?'판단을 보류했습니다. 아래 근거와 개별 법률의 적용 요건을 먼저 확인하세요.':node.detail
-  const choices=question?'<div class="choices">'+[['yes','예'],['no','아니요'],['hold','확인 필요']].map(([k,t])=>'<button data-answer="'+k+'">'+t+'</button>').join('')+'</div>':''
-  const summary=()=>{
-    const sources=[...history.map(h=>h.node),node].flatMap(step=>step.refs)
-    const citations=new Set(sources.map(ref=>{
-      const r=locate(ref)
-      return r.label+' · 시행 '+r.l.date+' · '+r.l.url
-    }))
-    return [guide.label+' 검토 메모',draft.text,sel?sel.l.name+' '+sel.a.title+' · '+sel.l.url:'',
-      ...history.map(h=>h.node.title+'  '+(h.answer==='yes'?'예':'아니요')),node.title,extra||'검토 중',
-      '검토 근거',...citations,'위임 범위·개별법·시행일을 별도로 확인하세요.'].filter(Boolean).join('\n')
-  }
-  $('main').innerHTML='<div class="reviewHead"><h1>초안 검토</h1><button class="help" id="resetGuide">답변 초기화</button></div>'+
-    '<p class="sub">검토할 문안과 관련 조문을 놓고 질문에 답하세요. 답변에 따라 확인할 법적 쟁점과 근거가 달라집니다.</p>'+
-    '<div class="modes topics">'+report.guides.map((g,i)=>'<button data-topic="'+i+'" class="'+(draft.topic===i?'active':'')+'" aria-pressed="'+(draft.topic===i)+'">'+escapeHTML(g.label)+'</button>').join('')+'</div>'+
-    '<div class="guideGrid"><div><section class="guideCard"><label for="draftText">검토할 문안</label>'+
-    '<textarea id="draftText" autocomplete="off" spellcheck="false" rows="5" placeholder="검토할 조항을 메모하세요."></textarea>'+
-    '<div class="memoInfo"><span>문안은 현재 탭에서만 보관하고 자동 분석하거나 전송하지 않습니다. 새로고침하면 사라집니다.</span><button id="eraseMemo">지우기</button></div></section>'+
-    '<section class="guideCard"><div class="reviewHead"><h2>관련 조문</h2><button id="pickLaw">'+icon('search')+'조문 찾기</button></div>'+
-    (sel?'<div class="picked">'+link(sel.href,false)+escapeHTML(sel.l.name+' '+sel.a.title)+icon('arrowRight')+'</a>'+
-      '<div class="excerpt">'+sel.a.lines.map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+'</div>'+relations(sel.l,sel.a,true)+
-      '<button id="clearPicked">선택 해제</button></div>':'<p>법령명·조 번호나 핵심 문구로 찾으세요. 선택한 조문에 연결된 특례와 약정의 효력을 함께 볼 수 있습니다.</p>')+'</section></div>'+
-    '<section class="guideCard decision"><div class="memoInfo"><b>'+escapeHTML(guide.label)+'</b><button id="copyMemo">'+icon('copy')+'검토 메모 복사</button></div>'+
-    questions+'<div aria-live="polite" id="decisionBody" tabindex="-1"><p class="stepLabel">'+(question?'질문 '+(history.length+1):'검토할 쟁점')+'</p>'+
-    '<h2>'+escapeHTML(node.title)+'</h2>'+choices+(extra?'<p class="explanation">'+escapeHTML(extra)+'</p>':'')+'</div>'+
-    '<h3>근거 조문</h3>'+node.refs.map(r=>refLink(r,'',true)).join('')+'</section></div>'+
-    '<footer>입력한 답변에 따른 1차 검토입니다. 수록되지 않은 하위법령·자치법규와 판례, 사건 당시 시행본도 확인하세요.</footer>'
-  const memo=$('draftText')
-  memo.value=draft.text
-  memo.oninput=()=>draft.text=memo.value
-  $('eraseMemo').onclick=()=>{draft.text=memo.value='';memo.focus()}
-  $('copyMemo').onclick=async()=>{
-    try{await navigator.clipboard.writeText(summary());toast('검토 메모를 복사했습니다.')}
-    catch{$('moreTitle').textContent='검토 메모';$('moreBody').innerHTML='<pre>'+escapeHTML(summary())+'</pre>';$('more').showModal()}
-  }
-  $('pickLaw').onclick=()=>openSearch(false)
-  if(sel)$('clearPicked').onclick=()=>{draft.source=null;location.hash='apply'}
-  $('resetGuide').onclick=()=>{draft.answers=[];draft.held=false;renderGuide()}
-  $('main').onclick=e=>{
-    if(!guideMode)return
-    const ds=e.target.closest('button')?.dataset
-    if(!ds)return
-    if(ds.answer){
-      draft.held=ds.answer==='hold'
-      if(!draft.held)draft.answers.push(ds.answer)
-    }else if(ds.back!==undefined){
-      draft.answers.length=Number(ds.back);draft.held=false
-    }else if(ds.topic!==undefined){
-      draft.topic=Number(ds.topic);draft.answers=[];draft.held=false
-    }else return
-    renderGuide()
-    if(ds.topic===undefined)$('decisionBody').focus()
-  }
-}
-
 const link=(s,external=true)=>'<a href="'+escapeHTML(s)+'"'+(external?' target="_blank" rel="noopener"':'')+'>'
 function lawList(){
   const q=plain($('filter').value)
@@ -200,8 +208,8 @@ function lawList(){
     const found=ls.filter(l=>plain(l.name).includes(q))
     if(!found.length)return ''
     return '<h3>'+name+'</h3>'+found.map(l=>{
-      const active = guideMode ? l===draft.source?.l : checksMode ? checks.law===String(l.seq) : reviewMode ? filters.law===String(l.seq) : l===current.l
-      const href=guideMode?'#apply/'+l.seq+'/0':checksMode?'#checks/'+l.seq:reviewMode?'#review/'+l.seq:'#read/'+l.seq+'/0'
+      const active = draftMode ? false : checksMode ? checks.law===String(l.seq) : reviewMode ? filters.law===String(l.seq) : l===current.l
+      const href=checksMode?'#checks/'+l.seq:reviewMode?'#review/'+l.seq:'#read/'+l.seq+'/0'
       return '<a href="'+href+'" '+(active?'aria-current="page"':'')+'><span>'+escapeHTML(l.name)+'</span><small>'+fmt(l.articles.length)+'</small></a>'
     }).join('')
   }).join('')||'<p class="noLaw">일치하는 법령이 없습니다.</p>'
@@ -220,9 +228,10 @@ function leanHTML(code) {
     if(line.startsWith('/--'))inComment=true
     const comment=inComment||line.startsWith('--')
     if(line.includes('-/'))inComment=false
-    const body=comment?'<em>'+escapeHTML(line)+'</em>':escapeHTML(line)
+    const body=comment?'<em>'+escapeHTML(line)+'</em>':
+      line.split(/("(?:[^"\\]|\\.)*")/g).map((token,j)=>j%2?escapeHTML(token):escapeHTML(token)
       .replace(/\b(def|abbrev|structure|inductive|where|deriving|if|then|else|match|with|variable|namespace|end|fun|let|some|none|do|return)\b|\b(Prop|Type|Nat|Bool|Int|Rat|List|String|Option|Array|Vote|Number|Repr|DecidableEq|LegalTerm|Institution)\b|\b\d+\b|[∀∃→∨∧↔≤≥¬]/g,
-      (s,k,t)=>'<b class="'+(k?'key':t?'type':'val')+'">'+s+'</b>')
+      (s,k,t)=>'<b class="'+(k?'key':t?'type':'val')+'">'+s+'</b>')).join('')
     return '<span class="line" data-no="'+(i+1)+'">'+(body||' ')+'</span>'
   }).join('')
 }
@@ -287,7 +296,7 @@ function renderRead(l,j,focus){
   $('main').innerHTML='<div class="headline"><div><h1>'+escapeHTML(l.name)+'</h1><div class="meta">'+icon('calendar')+escapeHTML(l.description.replaceAll('] [','   ·   ').replace(/[\[\]]/g,''))+'</div></div>'+
     '<div class="jump">'+nav(-1,'back','이전 조문')+'<button id="jump" title="조문 이동">'+escapeHTML(a.num)+icon('down')+'</button>'+nav(1,'arrow','다음 조문')+'</div></div>'+
     '<div class="topTools">'+(l.preamble?'<button data-more="preamble">전문</button>':'')+'<button data-more="addenda">부칙 <small>'+l.addenda.length+'</small></button>'+
-    '<a class="applyLink" href="#apply/'+l.seq+'/'+j+'">초안 검토'+icon('arrowRight')+'</a>'+
+    '<a class="applyLink" href="#apply">초안 번역'+icon('arrowRight')+'</a>'+
     link(l.url)+'국가법령정보센터 '+icon('external')+'</a></div>'+
     relations(l,a)+
     '<div class="pair"><section class="original box"><div class="boxHead">'+icon('book')+'법령 원문<button class="utility" data-copy="law" aria-label="원문 복사" title="원문 복사">'+icon('copy')+'</button></div>'+
@@ -432,7 +441,6 @@ function find(){
   const visible=results.slice(0,jump?results.length:80)
   $('found').innerHTML='<p>'+(jump?'조문 이동':!q?'법령 바로가기':fmt(results.length)+'건'+(visible.length<results.length?' · 상위 80건 표시':''))+'</p>'+
     (visible.map(({l,a,href})=>{
-      if(guideMode)href=href.replace('#read/','#apply/')
       const line=q&&a.lines.find(s=>plain(s).includes(q))
       return '<a href="'+href+'"><strong>'+(!jump?escapeHTML(l.name)+' ':'')+escapeHTML(a.title)+'</strong><small>'+escapeHTML((line||a.lines[0]).slice(0,110))+'</small></a>'
     }).join('')||'<div class="empty">검색 결과가 없습니다.</div>')
@@ -468,6 +476,9 @@ function showMore(type){
 async function copyText(source) {
   const a=current.l.articles[current.j]
   const value=source==='code'?leanSource(current.l,a):a.title+'\n'+a.lines.join('\n')
+  return copyValue(value)
+}
+async function copyValue(value){
   let ok=false
   try{await navigator.clipboard.writeText(value);ok=true}
   catch{
@@ -491,19 +502,13 @@ function step(n){
 }
 function render(){
   const [route,seq,index,focus]=location.hash.slice(1).split('/')
-  guideMode=route==='apply'
-  $('main').onclick=null
+  draftMode=route==='apply'
   reviewMode=route==='review'
   checksMode=route==='checks'
   document.body.classList.remove('menuOpen')
   document.querySelectorAll('dialog[open]').forEach(d=>d.close())
-  if(guideMode){
-    const l=laws.find(l=>l.seq==seq)
-    const a=l?.articles[+index]
-    if(a&&!draft.source&&!draft.answers.length&&!draft.held&&!draft.text&&!$('guideTab').classList.contains('selected'))draft.topic=suggestedTopic(l,a)
-    draft.source=a?{l,a,href:'#read/'+l.seq+'/'+index}:null
-    $('guideTab').href=a?location.hash:'#apply'
-    renderGuide()
+  if(draftMode){
+    renderDraft()
   }else if(checksMode){
     const law=laws.find(l=>l.seq==seq)?seq:''
     if(checks.law!==law)checks.page=0
@@ -521,13 +526,13 @@ function render(){
     renderRead(l,j,Number(focus))
     $('readTab').href='#read/'+l.seq+'/'+j
   }
-  $('guideTab').classList.toggle('selected',guideMode)
-  $('readTab').classList.toggle('selected',!guideMode&&!reviewMode&&!checksMode)
+  $('draftTab').classList.toggle('selected',draftMode)
+  $('readTab').classList.toggle('selected',!draftMode&&!reviewMode&&!checksMode)
   $('checksTab').classList.toggle('selected',checksMode)
   $('reviewTab').classList.toggle('selected',reviewMode)
   lawList()
   $('laws').querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
-  window.scrollTo(0,0)
+  if(!draftMode || document.activeElement!==$('draftText'))window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button,a,dialog')
@@ -555,8 +560,7 @@ document.addEventListener('click',e=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()
   }
 })
-$('toggle').onclick=()=>document.body.classList.toggle('menuOpen')
-$('shade').onclick=()=>document.body.classList.remove('menuOpen')
+$('openSearch').disabled=false
 $('openSearch').onclick=()=>openSearch(false)
 $('query').oninput=find
 $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('found').querySelector('a')?.click()}}
@@ -564,7 +568,7 @@ document.onkeydown=e=>{
   if(e.key==='Escape')document.body.classList.remove('menuOpen')
   if(document.querySelector('dialog[open]')||e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return
   if(e.key==='/'){e.preventDefault();openSearch(false)}
-  if(!guideMode&&!reviewMode&&!checksMode&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)
+  if(!draftMode&&!reviewMode&&!checksMode&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)
 }
 window.addEventListener('hashchange',render)
 render()

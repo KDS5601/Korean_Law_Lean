@@ -114,16 +114,6 @@ def check_ref(ref):
         raise ValueError(("Unresolved Lean location", ref))
 
 
-def check_step(step):
-    for ref in step["refs"]:
-        check_ref(ref)
-    if "yes" in step:
-        check_step(step["yes"])
-        check_step(step["no"])
-
-
-for guide in report["guides"]:
-    check_step(guide["start"])
 for effect in report["effects"]:
     check_ref(effect["basis"])
 for entry in report["priorities"]:
@@ -147,7 +137,7 @@ ordered = [by_module[m] for m in catalog]
 payload = "\n".join(pack(ordered[i:i + 16]) for i in range(0, len(ordered), 16))
 diagnostics = json.dumps(report, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 page = (WEB / "index.html").read_text(encoding="utf-8")
-for token, file in [("/*STYLE*/", "style.css"), ("/*APP*/", "app.js")]:
+for token, file in [("/*STYLE*/", "style.css"), ("/*DRAFT*/", "draft.mjs"), ("/*APP*/", "app.js")]:
     page = page.replace(token, (WEB / file).read_text(encoding="utf-8"))
 DIST.mkdir(exist_ok=True)
 (DIST / "index.html").write_text(page.replace("/*REPORT*/", diagnostics).replace("/*DATA*/", payload),
