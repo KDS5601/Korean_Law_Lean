@@ -78,7 +78,7 @@ open KoreanLaw
 
 ### 분야별 일반법
 
-국적과 국가기관, 지방자치, 공무원, 청원, 정보공개와 개인정보 보호, 행정절차와 행정쟁송, 민사집행과 비송사건, 법원 조직, 조세·재정, 노동·복지, 교육·문화, 경제·과학기술, 국토·물관리, 안전·보건, 청년·고령자 정책 등 각 분야에서 공통 기준이 되는 법률을 모았습니다. 이 분류는 열람을 위한 것이며 개별 사건에서의 우선순위를 정하지 않습니다.
+국적과 국가기관, 지방자치, 공무원, 청원, 정보공개와 개인정보 보호, 행정절차와 행정쟁송, 민사집행과 비송사건, 법원 조직, 조세·재정, 노동·복지, 교육·문화, 경제·과학기술, 국토·물관리, 안전·보건, 청소년·청년·고령자 정책, 환경·기후, 건설·농업, 인공지능·데이터 등 각 분야에서 공통 기준이 되는 법률을 모았습니다. 이 분류는 열람을 위한 것이며 개별 사건에서의 우선순위를 정하지 않습니다.
 
 | 법령 | 시행일 | 본문 | 삭제 표시 | Lean 정의 |
 |---|---|---:|---:|---:|
@@ -202,6 +202,16 @@ open KoreanLaw
 | [노인복지법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290133&efYd=20261002) | 2026-10-02 | [107](KoreanLaw/Source/OlderPersons.lean) | 23 | [26](KoreanLaw/OlderPersons.lean) |
 | [국민건강증진법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285763&efYd=20260430) | 2026-04-30 | [64](KoreanLaw/Source/PublicHealth.lean) | 2 | [14](KoreanLaw/PublicHealth.lean) |
 | [청소년 보호법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285397&efYd=20261008) | 2026-10-08 | [67](KoreanLaw/Source/YouthProtection.lean) | 1 | [31](KoreanLaw/YouthProtection.lean) |
+| [환경정책기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276839&efYd=20260102) | 2026-01-02 | [71](KoreanLaw/Source/EnvironmentalPolicy.lean) | 1 | [19](KoreanLaw/EnvironmentalPolicy.lean) |
+| [소방기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286459&efYd=20260903) | 2026-09-03 | [90](KoreanLaw/Source/FireServices.lean) | 19 | [24](KoreanLaw/FireServices.lean) |
+| [건설산업기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=273435&efYd=20251127) | 2025-11-27 | [148](KoreanLaw/Source/ConstructionIndustry.lean) | 7 | [31](KoreanLaw/ConstructionIndustry.lean) |
+| [지속가능발전 기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=238845&efYd=20220705) | 2022-07-05 | [32](KoreanLaw/Source/SustainableDevelopment.lean) | 0 | [15](KoreanLaw/SustainableDevelopment.lean) |
+| [청소년 기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285387&efYd=20261208) | 2026-12-08 | [91](KoreanLaw/Source/Youth.lean) | 27 | [19](KoreanLaw/Youth.lean) |
+| [농업ㆍ농촌 및 식품산업 기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281879&efYd=20260701) | 2026-07-01 | [81](KoreanLaw/Source/Agriculture.lean) | 0 | [19](KoreanLaw/Agriculture.lean) |
+| [기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279771&efYd=20261112) | 2026-11-12 | [89](KoreanLaw/Source/CarbonNeutrality.lean) | 0 | [24](KoreanLaw/CarbonNeutrality.lean) |
+| [소상공인기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280155&efYd=20260603) | 2026-06-03 | [37](KoreanLaw/Source/MicroEnterprises.lean) | 0 | [15](KoreanLaw/MicroEnterprises.lean) |
+| [인공지능 발전과 신뢰 기반 조성 등에 관한 기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282791&efYd=20260721) | 2026-07-21 | [46](KoreanLaw/Source/ArtificialIntelligence.lean) | 0 | [18](KoreanLaw/ArtificialIntelligence.lean) |
+| [데이터 산업진흥 및 이용촉진에 관한 기본법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283739&efYd=20260828) | 2026-08-28 | [48](KoreanLaw/Source/DataIndustry.lean) | 0 | [18](KoreanLaw/DataIndustry.lean) |
 
 ### 기타 법률
 
@@ -220,7 +230,7 @@ open KoreanLaw
 | [1인 창조기업 육성에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281977&efYd=20260331) | 2026-03-31 | [24](KoreanLaw/Source/SoloEnterprise.lean) | 0 | [24](KoreanLaw/SoloEnterprise.lean) |
 | [2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) | 2024-10-22 | [99](KoreanLaw/Source/PyeongChang2018.lean) | 0 | [17](KoreanLaw/PyeongChang2018.lean) |
 
-총 **137개 법령**의 본문 12,280개 조문(삭제 표시 614개 포함)과 헌법 전문, 부칙 2,611건을 수록했습니다. 삭제 표시가 없는 11,666개 조문 중 2,185개에 개별 Lean 정의가 있습니다.
+총 **147개 법령**의 본문 13,013개 조문(삭제 표시 668개 포함)과 헌법 전문, 부칙 2,843건을 수록했습니다. 삭제 표시가 없는 12,345개 조문 중 2,387개에 개별 Lean 정의가 있습니다.
 
 ## 실행
 
@@ -231,6 +241,7 @@ lake build
 lake test
 lake exe law 헌법 49
 lake exe law 국세기본법 27
+lake exe law "청소년 기본법" 제52조의2
 lake exe law 형사소송법 제275조의2
 lake exe law "1인 창조기업 육성에 관한 법률" 2
 lake exe law 검색 "무죄로 추정"
@@ -242,12 +253,15 @@ open KoreanLaw
 
 #eval (article? .civil 4).map (·.text)
 #check Constitution.ordinary
+#eval decide (Youth.youth 24)
+#eval decide (MicroEnterprises.qualifies True 10 True)
 ```
 
 ## 출처와 한계
 
 - [국가법령정보센터](https://www.law.go.kr/) 본문에서 줄바꿈과 공백을 정리하고 조 번호, 개정 주석, 삭제 표시를 유지합니다. 헌법 전문과 부칙은 별도 텍스트로 둡니다.
 - 「법령 등 공포에 관한 법률」부터 「청소년 보호법」까지 100개 법률은 [legalize-kr 법령 원문 보관본](https://github.com/legalize-kr/legalize-kr/tree/325ccb98a77793892148cff3916654fc328e0219/kr)을 사용했습니다. 보관본에서 시행일이 2026년 12월 12일을 넘지 않는 판을 골랐습니다. 센터의 최신 시행본과 직접 대조하지 못했습니다. 본문과 부칙을 수록했으며 별도 첨부된 별표·서식은 제외했습니다.
+- 「환경정책기본법」부터 「데이터 산업진흥 및 이용촉진에 관한 기본법」까지 10개 법률은 국가법령정보센터에서 기준일에 시행 중인 판의 본문과 부칙을 가져왔습니다. 환경정책기본법 부칙에서 토지이용규제 기본법 별표 연번 235의 근거 법률란을 개정하는 [이미지](https://www.law.go.kr/LSW/flDownload.do?flSeq=6186609)는 “「환경정책기본법」 제38조”로 옮겼습니다.
 - 정부조직법과 평창 특별법 부칙에 이미지로 실린 표는 각각 17개와 2개로, 각 행을 읽어 당시의 법령명과 문구대로 옮겼습니다. 국세기본법과 지방세기본법의 산식 5개에는 원문 이미지의 LaTeX 대체 텍스트와 변수 설명을 사용했습니다. Lean 산식은 반올림 전 값을 유리수로 표현합니다.
 - 현행 법률에도 유효기간이 지난 조문이 남아 있을 수 있습니다. 예를 들어 [평창 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) 제정 부칙 제2조는 제5조 등 일부 조문의 유효기간을 2019년 3월 31일까지로 정했습니다.
 - [변환 스크립트](scripts/import_laws.py)는 시행본 번호와 시행일을 고정합니다. 보관본은 파일을 가져올 커밋도 고정합니다. 원문 대조에는 Python 3.10 이상과 `beautifulsoup4`, `lxml`이 필요합니다. `python scripts/import_laws.py --check`로 다시 대조할 수 있습니다.

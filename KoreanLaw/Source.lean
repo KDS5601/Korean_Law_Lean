@@ -135,6 +135,16 @@ import KoreanLaw.Source.Disability
 import KoreanLaw.Source.OlderPersons
 import KoreanLaw.Source.PublicHealth
 import KoreanLaw.Source.YouthProtection
+import KoreanLaw.Source.EnvironmentalPolicy
+import KoreanLaw.Source.FireServices
+import KoreanLaw.Source.ConstructionIndustry
+import KoreanLaw.Source.SustainableDevelopment
+import KoreanLaw.Source.Youth
+import KoreanLaw.Source.Agriculture
+import KoreanLaw.Source.CarbonNeutrality
+import KoreanLaw.Source.MicroEnterprises
+import KoreanLaw.Source.ArtificialIntelligence
+import KoreanLaw.Source.DataIndustry
 
 namespace KoreanLaw
 
@@ -276,6 +286,16 @@ def edition : Code → Edition
   | .olderPersons => Source.OlderPersons.edition
   | .publicHealth => Source.PublicHealth.edition
   | .youthProtection => Source.YouthProtection.edition
+  | .environmentalPolicy => Source.EnvironmentalPolicy.edition
+  | .fireServices => Source.FireServices.edition
+  | .constructionIndustry => Source.ConstructionIndustry.edition
+  | .sustainableDevelopment => Source.SustainableDevelopment.edition
+  | .youth => Source.Youth.edition
+  | .agriculture => Source.Agriculture.edition
+  | .carbonNeutrality => Source.CarbonNeutrality.edition
+  | .microEnterprises => Source.MicroEnterprises.edition
+  | .artificialIntelligence => Source.ArtificialIntelligence.edition
+  | .dataIndustry => Source.DataIndustry.edition
 
 def article? (code : Code) (main : Nat) (sub : Nat := 0) : Option Article :=
   (edition code).find? main sub

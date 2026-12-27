@@ -95,8 +95,65 @@ private def checkEdition (code : Code) : IO Unit := do
   check (e.addenda.all (fun x => !x.isEmpty)) code.title
   IO.println s!"{code.title}  본문 {e.articles.size}  삭제 표시 {(e.articles.filter (·.deleted)).size}  부칙 {e.addenda.size}"
 
+private def checkGeneralLaws : IO Unit := do
+  check ((edition .environmentalPolicy).addenda.any
+    (·.contains "별표 연번 235의 근거 법률란을 다음과 같이 한다.\n「환경정책기본법」 제38조"))
+    "환경정책기본법 부칙 이미지의 인용 조문"
+  check (decide (EnvironmentalPolicy.beneficiaryCharge True True 50 80 50 ∧
+    ¬ EnvironmentalPolicy.beneficiaryCharge True True 50 80 51 ∧
+    ¬ EnvironmentalPolicy.beneficiaryCharge True True 80 50 51)) "수익자 부담의 두 한도"
+  check (decide (FireServices.examBar False True 1 ∧ ¬ FireServices.examBar True False 2 ∧
+    ¬ FireServices.reimbursable True False True False)) "소방안전교육사 응시 제한과 비용 지급 제외"
+  check (decide (ConstructionIndustry.directWorkRequired 10000000000 10000000001 False False ∧
+    ¬ ConstructionIndustry.directWorkRequired 10000000000 10000000000 False False ∧
+    ¬ ConstructionIndustry.directWorkRequired 10000000001 10000000002 False False ∧
+    ¬ ConstructionIndustry.directWorkRequired 90 100 True True)) "직접시공의 이하ㆍ미만과 예외"
+  check (decide (ConstructionIndustry.mediation 120 60 True True True ∧
+    ¬ ConstructionIndustry.mediation 121 60 True True True ∧
+    ¬ ConstructionIndustry.mediation 61 1 True False True)) "조정안 작성 기간 연장과 의결"
+  check (decide (SustainableDevelopment.nationalReview True True False False ∧
+    ¬ SustainableDevelopment.nationalReview True False True True ∧
+    ¬ SustainableDevelopment.nationalReview False True True False)) "경미한 변경에도 남는 국가위원회 심의"
+  check ((article? .youth 52 2).any (·.text.contains "「노동감독관 직무집행법」")) "청소년 기본법 신고처"
+  check (decide (Youth.youth 9 ∧ Youth.youth 24 ∧ ¬ Youth.youth 8 ∧ ¬ Youth.youth 25))
+    "청소년 기본법의 연령 경계"
+  check (decide (Youth.committee 1 30 6 6 ∧ ¬ Youth.committee 1 30 5 7 ∧
+    ¬ Youth.committee 1 26 6 5)) "위촉 구분별 5분의 1과 나눗셈 내림 방지"
+  check (decide (Agriculture.substituteSurcharge True False True 10000000 ∧
+    ¬ Agriculture.substituteSurcharge True True False 10000001 ∧
+    ¬ Agriculture.substituteSurcharge True False False 100)) "농식품이용권 전담기관 과징금"
+  check ((article? .carbonNeutrality 72 2).any (·.text.contains "평가 결과를 국회에 보고"))
+    "기후대응기금 평가 보고"
+  check (CarbonNeutrality.fundTransfer 1 == (7 : Rat) / 100) "기금 전입액의 소수 부분 보존"
+  check (decide (CarbonNeutrality.transferReport 15 False False True ∧
+    ¬ CarbonNeutrality.transferReport 15 True False True ∧
+    ¬ CarbonNeutrality.transferReport 16 False False True)) "관리업체 이전 보고 주체와 기한"
+  check (decide (MicroEnterprises.qualifies True 9 True ∧ ¬ MicroEnterprises.qualifies True 10 True ∧
+    ¬ MicroEnterprises.qualifies True 9 False)) "소상공인 인원과 업종별 기준"
+  check (decide (¬ MicroEnterprises.deemed True False False 2026 2026 ∧
+    MicroEnterprises.deemed True False False 2026 2027 ∧
+    MicroEnterprises.deemed True False False 2026 2029 ∧
+    ¬ MicroEnterprises.deemed True False False 2026 2030 ∧
+    ¬ MicroEnterprises.deemed True True False 2026 2027)) "소상공인 간주 기간과 합병 예외"
+  check (decide (ArtificialIntelligence.passes ⟨60, 31, 16⟩ ∧
+    ¬ ArtificialIntelligence.passes ⟨60, 30, 30⟩ ∧
+    ¬ ArtificialIntelligence.passes ⟨60, 32, 16⟩)) "국가인공지능전략위원회의 두 과반수"
+  check (decide (¬ ArtificialIntelligence.priorNotice True False True False False ∧
+    ArtificialIntelligence.priorNotice True False True True False ∧
+    ¬ ArtificialIntelligence.syntheticMedia True False False False)) "인공지능 사전고지와 결과물 표시"
+  check (decide (DataIndustry.panel 3 1 ∧ ¬ DataIndustry.panel 3 0 ∧ ¬ DataIndustry.panel 4 1))
+    "데이터 분쟁조정부 구성"
+  check (decide (DataIndustry.recommendation 45 False False none ∧
+    ¬ DataIndustry.recommendation 46 True True none ∧
+    ¬ DataIndustry.recommendation 46 True False (some 50) ∧
+    DataIndustry.recommendation 50 True True (some 50) ∧
+    ¬ DataIndustry.recommendation 51 True True (some 50))) "조정안 권고 기한과 통지한 연장 기한"
+  check (decide (DataIndustry.deemedRejection none ∧ ¬ DataIndustry.deemedRejection (some 15) ∧
+    DataIndustry.deemedRejection (some 16))) "조정안 미응답과 거부 간주"
+
 def main : IO Unit := do
   Synthetic.checks
+  checkGeneralLaws
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none
@@ -106,7 +163,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 137) "수록 법령 수"
+  check (Code.all.length == 147) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"
