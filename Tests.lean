@@ -211,11 +211,76 @@ private def checkAdditionalLaws : IO Unit := do
   check (decide (SeriousAccidents.excluded 4 True False ∧ ¬ SeriousAccidents.excluded 5 True False))
     "중대산업재해 적용 제외"
 
+private def checkDeadlinesAndExceptions : IO Unit := do
+  check (decide (LocalInitiatives.eligible 18 True True False False False False ∧
+    LocalInitiatives.eligible 18 True False True True True False ∧
+    ¬ LocalInitiatives.eligible 18 True False True False True False ∧
+    ¬ LocalInitiatives.eligible 18 True True False False False True))
+    "주민조례청구권의 등록ㆍ영주기간과 결격"
+  check (decide (AssemblyTestimony.oathBarred 15 True ∧ AssemblyTestimony.oathBarred 16 False ∧
+    ¬ AssemblyTestimony.oathBarred 16 True)) "국회 증인 선서 금지"
+  check (decide (EconomicCrimes.middleBand 500000000 5 ∧
+    ¬ EconomicCrimes.middleBand 500000000 4 ∧ ¬ EconomicCrimes.middleBand 5000000000 5))
+    "재산국외도피 가중처벌의 5억원과 50억원 경계"
+  check (FidelityGuarantee.termMonths none == 24 && FidelityGuarantee.termMonths (some 12) == 12 &&
+    FidelityGuarantee.termMonths (some 36) == 24) "신원보증의 약정기간 상한"
+  check (decide (GuarantorProtection.noticeDue 1 True False ∧
+    ¬ GuarantorProtection.noticeDue 2 False False ∧ GuarantorProtection.noticeDue 3 False False ∧
+    GuarantorProtection.noticeDue 0 False True)) "보증인 통지의 금융기관 특례와 이행불능의 사전 인지"
+  check (InterestLimit.principalCredit 90 100 == 0 && InterestLimit.principalCredit 120 100 == 20)
+    "선이자 공제액 중 최고이자액 초과분"
+  check (Subcontracting.dueDay none true == 0 && Subcontracting.dueDay (some 40) false == 40 &&
+    Subcontracting.dueDay (some 61) false == 60 && Subcontracting.dueDay (some 61) true == 61)
+    "하도급 대금 지급기일 미약정과 예외"
+  check (decide (BankOfKorea.passes ⟨7, 5, 3⟩ ∧ ¬ BankOfKorea.passes ⟨7, 4, 4⟩ ∧
+    ¬ BankOfKorea.passes ⟨7, 6, 3⟩)) "금융통화위원회 일반 의결"
+  check (decide (HiringProcedures.covered 30 False False ∧ ¬ HiringProcedures.covered 29 False False ∧
+    ¬ HiringProcedures.covered 30 True True)) "채용절차법 적용 범위"
+  check (decide (DomesticWorkers.weeklyMinimum 900 False False ∧
+    ¬ DomesticWorkers.weeklyMinimum 899 False False ∧ DomesticWorkers.weeklyMinimum 899 True False))
+    "가사근로자의 주당 최소근로시간"
+  check (decide (WorkersCompensation.dailyBenefit 4 101 (707 / 10) ∧
+    ¬ WorkersCompensation.dailyBenefit 3 101 (707 / 10))) "휴업급여 일액과 3일 이내 제외"
+  check (decide (MedicalDisputes.decisionInTime 90 0 0 False False ∧
+    MedicalDisputes.decisionInTime 120 1 30 True True ∧
+    ¬ MedicalDisputes.decisionInTime 121 1 30 True True ∧
+    ¬ MedicalDisputes.decisionInTime 100 2 10 True True ∧
+    ¬ MedicalDisputes.decisionInTime 100 1 10 True False)) "의료분쟁 조정의 기한ㆍ연장ㆍ통지"
+  check (decide (Publishing.ordinarySale 10000 1000 500 ∧
+    ¬ Publishing.ordinarySale 10000 1001 0 ∧ ¬ Publishing.ordinarySale 10000 1000 501 ∧
+    Publishing.publicSale 10000 1000 0 ∧ ¬ Publishing.publicSale 10000 500 1)) "도서정가제 할인과 이익"
+  check ((article? .ventureBusinesses 2 2).any fun a =>
+    ["1)", "(1)"].all fun s => a.lines.any fun l => l.part == .detail 1 && l.text.startsWith s)
+    "벤처기업 요건의 두 세부 번호 표기"
+  check (decide (VentureBusinesses.ventureCriteria True False True False ∧
+    ¬ VentureBusinesses.ventureCriteria False True True True ∧
+    ¬ VentureBusinesses.ventureCriteria True False False False)) "벤처기업 공통 요건과 대체 요건"
+  check (decide (AnimalProtection.reporting True True 10 30 ∧
+    ¬ AnimalProtection.reporting True False 11 0 ∧ ¬ AnimalProtection.reporting False True 0 31))
+    "등록동물의 분실과 변경 신고 기한"
+
+private def checkAgeRules : IO Unit := do
+  check ((edition .childAllowance).addenda.any fun a =>
+    a.contains "제21489호" && a.contains "2017년도에 출생한 아동" && a.contains "2029년: 12세")
+    "아동수당 연령 특례 부칙"
+  check ([2025, 2026, 2027, 2028, 2029, 2030].map ChildAllowance.ageLimit ==
+    [none, some 9, some 10, some 11, some 12, some 13]) "아동수당 연도별 지급 연령"
+  check (ChildAllowance.ageEligible 2017 1 2026 12 && ChildAllowance.ageEligible 2017 6 2029 12 &&
+    !ChildAllowance.ageEligible 2016 12 2026 1 && ChildAllowance.ageEligible 2017 6 2030 5 &&
+    !ChildAllowance.ageEligible 2017 6 2030 6 && !ChildAllowance.ageEligible 2026 4 2026 3 &&
+    !ChildAllowance.ageEligible 2017 1 2029 13) "2017년생 특례 종료와 생일이 있는 달"
+  check (decide (¬ ChildWelfare.child 18 ∧ ChildSexProtection.childOrYouth 18 ∧
+    ¬ Games.agePermitted .adultsOnly 18 False ∧ Games.agePermitted .adultsOnly 18 True ∧
+    ¬ Games.agePermitted .fifteen 14 False ∧ Games.agePermitted .fifteen 15 False))
+    "아동복지법ㆍ아동청소년성보호법ㆍ게임산업법의 서로 다른 연령 기준"
+
 def main : IO Unit := do
   Synthetic.checks
   checkGeneralLaws
   checkRevisions
   checkAdditionalLaws
+  checkDeadlinesAndExceptions
+  checkAgeRules
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none
@@ -225,7 +290,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 347) "수록 법령 수"
+  check (Code.all.length == 447) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"

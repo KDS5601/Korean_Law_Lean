@@ -64,7 +64,7 @@ open KoreanLaw
 
 ## 수록 범위
 
-2026년 12월 27일에 [국가법령정보센터 현행 법률 목록](https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=15&tabMenuId=81&lsCls=AA1&efCheck=N&outmax=2000&pg=1)과 시행본 번호 및 시행일을 대조했습니다. 현행 법률 1,736개 중 346개와 대한민국헌법을 수록했습니다. 법령명을 누르면 해당 시행본이 열립니다.
+2026년 12월 27일에 [국가법령정보센터 현행 법률 목록](https://www.law.go.kr/LSW/lsSc.do?menuId=1&subMenuId=15&tabMenuId=81&lsCls=AA1&efCheck=N&outmax=2000&pg=1)과 시행본 번호 및 시행일을 대조했습니다. 현행 법률 1,736개 중 446개와 대한민국헌법을 수록했습니다. 법령명을 누르면 해당 시행본이 열립니다.
 
 본문 수에는 가지번호와 삭제 표시가 포함됩니다. 정의 수는 조문의 일부라도 별도 정의로 옮긴 **조 번호의 수**입니다.
 개별 정의에는 기한·인원 같은 수치 조건이나 각 호의 결합 방식만 옮긴 경우도 있습니다. 한 조의 모든 항과 예외를 형식화했다는 뜻은 아닙니다.
@@ -220,7 +220,7 @@ open KoreanLaw
 
 ### 분야별 추가 법률
 
-10개 분야에 각 20개 법률을 수록했습니다. 아래에서 분야를 펼치면 시행일과 조문별 정의 수를 볼 수 있습니다.
+10개 분야에 각 30개 법률을 수록했습니다. 아래에서 분야를 펼치면 시행일과 조문별 정의 수를 볼 수 있습니다.
 
 <details>
 <summary>국가기관·행정</summary>
@@ -247,6 +247,16 @@ open KoreanLaw
 | [법령정보의 관리 및 제공에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285949&efYd=20261113) | 2026-11-13 | [13](KoreanLaw/Source/LegalInformation.lean) | 0 | [3](KoreanLaw/LegalInformation.lean) |
 | [여권법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283681&efYd=20260828) | 2026-08-28 | [33](KoreanLaw/Source/Passports.lean) | 0 | [17](KoreanLaw/Passports.lean) |
 | [난민법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=188376&efYd=20161220) | 2016-12-20 | [48](KoreanLaw/Source/Refugees.lean) | 0 | [10](KoreanLaw/Refugees.lean) |
+| [공직자윤리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290747&efYd=20261002) | 2026-10-02 | [66](KoreanLaw/Source/PublicEthics.lean) | 0 | [37](KoreanLaw/PublicEthics.lean) |
+| [공직자의 이해충돌 방지법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290665&efYd=20261002) | 2026-10-02 | [28](KoreanLaw/Source/ConflictOfInterest.lean) | 0 | [15](KoreanLaw/ConflictOfInterest.lean) |
+| [주민조례발안에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=253963&efYd=20240217) | 2024-02-17 | [15](KoreanLaw/Source/LocalInitiatives.lean) | 0 | [8](KoreanLaw/LocalInitiatives.lean) |
+| [국회에서의 증언ㆍ감정 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288597&efYd=20261002) | 2026-10-02 | [21](KoreanLaw/Source/AssemblyTestimony.lean) | 0 | [8](KoreanLaw/AssemblyTestimony.lean) |
+| [국회사무처법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279755&efYd=20260112) | 2026-01-12 | [15](KoreanLaw/Source/AssemblySecretariat.lean) | 1 | [1](KoreanLaw/AssemblySecretariat.lean) |
+| [고향사랑 기부금에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=260449&efYd=20250101) | 2025-01-01 | [20](KoreanLaw/Source/HometownDonations.lean) | 0 | [9](KoreanLaw/HometownDonations.lean) |
+| [공직자 등의 병역사항 신고 및 공개에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290121&efYd=20261002) | 2026-10-02 | [18](KoreanLaw/Source/MilitaryDisclosure.lean) | 0 | [9](KoreanLaw/MilitaryDisclosure.lean) |
+| [재외동포의 출입국과 법적 지위에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268553&efYd=20250722) | 2025-07-22 | [18](KoreanLaw/Source/OverseasStatus.lean) | 1 | [7](KoreanLaw/OverseasStatus.lean) |
+| [출입국관리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290729&efYd=20261002) | 2026-10-02 | [188](KoreanLaw/Source/Immigration.lean) | 9 | [82](KoreanLaw/Immigration.lean) |
+| [특별감찰관법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288623&efYd=20261002) | 2026-10-02 | [25](KoreanLaw/Source/SpecialInspector.lean) | 0 | [9](KoreanLaw/SpecialInspector.lean) |
 
 </details>
 
@@ -275,6 +285,16 @@ open KoreanLaw
 | [민사소송 등에서의 전자문서 이용 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=253321&efYd=20250203) | 2025-02-03 | [17](KoreanLaw/Source/ElectronicCivilProcedure.lean) | 0 | [4](KoreanLaw/ElectronicCivilProcedure.lean) |
 | [형사사법절차에서의 전자문서 이용 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288629&efYd=20261002) | 2026-10-02 | [22](KoreanLaw/Source/ElectronicCriminalProcedure.lean) | 0 | [4](KoreanLaw/ElectronicCriminalProcedure.lean) |
 | [변호사시험법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=246573&efYd=20221227) | 2022-12-27 | [22](KoreanLaw/Source/BarExam.lean) | 0 | [7](KoreanLaw/BarExam.lean) |
+| [변호사법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290789&efYd=20261002) | 2026-10-02 | [177](KoreanLaw/Source/Attorneys.lean) | 6 | [51](KoreanLaw/Attorneys.lean) |
+| [법무사법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290115&efYd=20261002) | 2026-10-02 | [99](KoreanLaw/Source/JudicialScriveners.lean) | 1 | [25](KoreanLaw/JudicialScriveners.lean) |
+| [공증인법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290661&efYd=20261002) | 2026-10-02 | [141](KoreanLaw/Source/Notaries.lean) | 1 | [28](KoreanLaw/Notaries.lean) |
+| [고위공직자범죄수사처 설치 및 운영에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290231&efYd=20261002) | 2026-10-02 | [52](KoreanLaw/Source/CorruptionInvestigation.lean) | 1 | [12](KoreanLaw/CorruptionInvestigation.lean) |
+| [보호관찰 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290705&efYd=20261002) | 2026-10-02 | [114](KoreanLaw/Source/Probation.lean) | 1 | [25](KoreanLaw/Probation.lean) |
+| [범죄수익은닉의 규제 및 처벌 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=238751&efYd=20220104) | 2022-01-04 | [17](KoreanLaw/Source/CriminalProceeds.lean) | 0 | [5](KoreanLaw/CriminalProceeds.lean) |
+| [특정경제범죄 가중처벌 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=199773&efYd=20180320) | 2018-03-20 | [14](KoreanLaw/Source/EconomicCrimes.lean) | 1 | [10](KoreanLaw/EconomicCrimes.lean) |
+| [특정범죄 가중처벌 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270397&efYd=20250702) | 2025-07-02 | [31](KoreanLaw/Source/AggravatedCrimes.lean) | 4 | [23](KoreanLaw/AggravatedCrimes.lean) |
+| [폭력행위 등 처벌에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290181&efYd=20261002) | 2026-10-02 | [10](KoreanLaw/Source/ViolentActs.lean) | 0 | [6](KoreanLaw/ViolentActs.lean) |
+| [소송촉진 등에 관한 특례법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286417&efYd=20260602) | 2026-06-02 | [43](KoreanLaw/Source/LitigationExpedition.lean) | 18 | [7](KoreanLaw/LitigationExpedition.lean) |
 
 </details>
 
@@ -303,6 +323,16 @@ open KoreanLaw
 | [도로명주소법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=260613&efYd=20250221) | 2025-02-21 | [35](KoreanLaw/Source/RoadAddresses.lean) | 0 | [12](KoreanLaw/RoadAddresses.lean) |
 | [인감증명법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=188047&efYd=20171203) | 2017-12-03 | [20](KoreanLaw/Source/SealCertificates.lean) | 0 | [4](KoreanLaw/SealCertificates.lean) |
 | [공익신탁법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=198547&efYd=20181101) | 2018-11-01 | [34](KoreanLaw/Source/CharitableTrusts.lean) | 0 | [13](KoreanLaw/CharitableTrusts.lean) |
+| [공동주택관리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284009&efYd=20260701) | 2026-07-01 | [113](KoreanLaw/Source/ApartmentManagement.lean) | 9 | [50](KoreanLaw/ApartmentManagement.lean) |
+| [도시개발법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284059&efYd=20260701) | 2026-07-01 | [99](KoreanLaw/Source/UrbanDevelopment.lean) | 0 | [34](KoreanLaw/UrbanDevelopment.lean) |
+| [집합건물의 소유 및 관리에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=249285&efYd=20230929) | 2023-09-29 | [88](KoreanLaw/Source/UnitOwnership.lean) | 4 | [31](KoreanLaw/UnitOwnership.lean) |
+| [민간임대주택에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276995&efYd=20260102) | 2026-01-02 | [89](KoreanLaw/Source/PrivateRental.lean) | 0 | [41](KoreanLaw/PrivateRental.lean) |
+| [국유재산법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283349&efYd=20260820) | 2026-08-20 | [113](KoreanLaw/Source/StateProperty.lean) | 1 | [31](KoreanLaw/StateProperty.lean) |
+| [보증인 보호를 위한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=251943&efYd=20231221) | 2023-12-21 | [11](KoreanLaw/Source/GuarantorProtection.lean) | 3 | [2](KoreanLaw/GuarantorProtection.lean) |
+| [신원보증법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=91383&efYd=20090130) | 2009-01-30 | [8](KoreanLaw/Source/FidelityGuarantee.lean) | 0 | [4](KoreanLaw/FidelityGuarantee.lean) |
+| [신탁법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=198564&efYd=20181101) | 2018-11-01 | [147](KoreanLaw/Source/Trusts.lean) | 8 | [23](KoreanLaw/Trusts.lean) |
+| [건축물관리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=266691&efYd=20250604) | 2025-06-04 | [61](KoreanLaw/Source/BuildingManagement.lean) | 1 | [31](KoreanLaw/BuildingManagement.lean) |
+| [주거급여법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=250087&efYd=20231019) | 2023-10-19 | [26](KoreanLaw/Source/HousingBenefit.lean) | 0 | [10](KoreanLaw/HousingBenefit.lean) |
 
 </details>
 
@@ -331,6 +361,16 @@ open KoreanLaw
 | [대리점거래의 공정화에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288603&efYd=20261002) | 2026-10-02 | [43](KoreanLaw/Source/AgencyTransactions.lean) | 0 | [15](KoreanLaw/AgencyTransactions.lean) |
 | [소비자생활협동조합법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285953&efYd=20261113) | 2026-11-13 | [93](KoreanLaw/Source/ConsumerCooperatives.lean) | 0 | [36](KoreanLaw/ConsumerCooperatives.lean) |
 | [외국환거래법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286353&efYd=20261203) | 2026-12-03 | [39](KoreanLaw/Source/ForeignExchange.lean) | 1 | [18](KoreanLaw/ForeignExchange.lean) |
+| [이자제한법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268667&efYd=20250722) | 2025-07-22 | [8](KoreanLaw/Source/InterestLimit.lean) | 0 | [3](KoreanLaw/InterestLimit.lean) |
+| [채권의 공정한 추심에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290797&efYd=20261002) | 2026-10-02 | [22](KoreanLaw/Source/DebtCollection.lean) | 0 | [9](KoreanLaw/DebtCollection.lean) |
+| [서민의 금융생활 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290243&efYd=20260929) | 2026-09-29 | [91](KoreanLaw/Source/InclusiveFinance.lean) | 1 | [22](KoreanLaw/InclusiveFinance.lean) |
+| [제조물 책임법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=193381&efYd=20180419) | 2018-04-19 | [9](KoreanLaw/Source/ProductLiability.lean) | 0 | [4](KoreanLaw/ProductLiability.lean) |
+| [표시ㆍ광고의 공정화에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268659&efYd=20250121) | 2025-01-21 | [27](KoreanLaw/Source/FairAdvertising.lean) | 3 | [11](KoreanLaw/FairAdvertising.lean) |
+| [하도급거래 공정화에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288625&efYd=20261002) | 2026-10-02 | [69](KoreanLaw/Source/Subcontracting.lean) | 0 | [39](KoreanLaw/Subcontracting.lean) |
+| [대규모유통업에서의 거래 공정화에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288601&efYd=20261002) | 2026-10-02 | [53](KoreanLaw/Source/LargeRetail.lean) | 0 | [21](KoreanLaw/LargeRetail.lean) |
+| [은행법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=282001&efYd=20260701) | 2026-07-01 | [117](KoreanLaw/Source/Banking.lean) | 21 | [42](KoreanLaw/Banking.lean) |
+| [한국은행법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276153&efYd=20260102) | 2026-01-02 | [114](KoreanLaw/Source/BankOfKorea.lean) | 0 | [27](KoreanLaw/BankOfKorea.lean) |
+| [여신전문금융업법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=277267&efYd=20251001) | 2025-10-01 | [117](KoreanLaw/Source/CreditFinance.lean) | 10 | [36](KoreanLaw/CreditFinance.lean) |
 
 </details>
 
@@ -359,6 +399,16 @@ open KoreanLaw
 | [사회적기업 육성법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286815&efYd=20261210) | 2026-12-10 | [29](KoreanLaw/Source/SocialEnterprises.lean) | 1 | [9](KoreanLaw/SocialEnterprises.lean) |
 | [긴급복지지원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270789&efYd=20251023) | 2025-10-23 | [23](KoreanLaw/Source/EmergencyWelfare.lean) | 0 | [6](KoreanLaw/EmergencyWelfare.lean) |
 | [노인장기요양보험법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286217&efYd=20261127) | 2026-11-27 | [94](KoreanLaw/Source/LongTermCare.lean) | 2 | [34](KoreanLaw/LongTermCare.lean) |
+| [사회서비스 이용 및 이용권 관리에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=257855&efYd=20250103) | 2025-01-03 | [47](KoreanLaw/Source/SocialVouchers.lean) | 0 | [22](KoreanLaw/SocialVouchers.lean) |
+| [기초연금법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276657&efYd=20251001) | 2025-10-01 | [33](KoreanLaw/Source/BasicPension.lean) | 0 | [17](KoreanLaw/BasicPension.lean) |
+| [산업재해보상보험법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283459&efYd=20260701) | 2026-07-01 | [161](KoreanLaw/Source/WorkersCompensation.lean) | 2 | [41](KoreanLaw/WorkersCompensation.lean) |
+| [채용절차의 공정화에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=218301&efYd=20200526) | 2020-05-26 | [19](KoreanLaw/Source/HiringProcedures.lean) | 0 | [4](KoreanLaw/HiringProcedures.lean) |
+| [노동감독관 직무집행법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285371&efYd=20261208) | 2026-12-08 | [43](KoreanLaw/Source/LaborInspection.lean) | 0 | [9](KoreanLaw/LaborInspection.lean) |
+| [노동위원회법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232203&efYd=20220519) | 2022-05-19 | [45](KoreanLaw/Source/LaborCommission.lean) | 0 | [16](KoreanLaw/LaborCommission.lean) |
+| [사회복지사 등의 처우 및 지위 향상을 위한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281927&efYd=20260701) | 2026-07-01 | [16](KoreanLaw/Source/SocialWorkers.lean) | 0 | [8](KoreanLaw/SocialWorkers.lean) |
+| [가사근로자의 고용개선 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=232959&efYd=20220616) | 2022-06-16 | [28](KoreanLaw/Source/DomesticWorkers.lean) | 0 | [9](KoreanLaw/DomesticWorkers.lean) |
+| [건설근로자의 고용개선 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=234693&efYd=20220218) | 2022-02-18 | [42](KoreanLaw/Source/ConstructionWorkers.lean) | 3 | [16](KoreanLaw/ConstructionWorkers.lean) |
+| [산업전환에 따른 고용안정 지원 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286567&efYd=20260602) | 2026-06-02 | [17](KoreanLaw/Source/IndustrialTransition.lean) | 0 | [5](KoreanLaw/IndustrialTransition.lean) |
 
 </details>
 
@@ -387,6 +437,16 @@ open KoreanLaw
 | [학교 밖 청소년 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276911&efYd=20251001) | 2025-10-01 | [23](KoreanLaw/Source/OutOfSchoolYouth.lean) | 0 | [9](KoreanLaw/OutOfSchoolYouth.lean) |
 | [노숙인 등의 복지 및 자립지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268883&efYd=20260201) | 2026-02-01 | [35](KoreanLaw/Source/Homelessness.lean) | 0 | [12](KoreanLaw/Homelessness.lean) |
 | [고독사 예방 및 관리에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=254853&efYd=20240315) | 2024-03-15 | [22](KoreanLaw/Source/LonelyDeaths.lean) | 0 | [9](KoreanLaw/LonelyDeaths.lean) |
+| [아동복지법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290207&efYd=20261002) | 2026-10-02 | [111](KoreanLaw/Source/ChildWelfare.lean) | 3 | [43](KoreanLaw/ChildWelfare.lean) |
+| [아동수당법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286729&efYd=20260910) | 2026-09-10 | [27](KoreanLaw/Source/ChildAllowance.lean) | 2 | [13](KoreanLaw/ChildAllowance.lean) |
+| [아동ㆍ청소년의 성보호에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286829&efYd=20261210) | 2026-12-10 | [88](KoreanLaw/Source/ChildSexProtection.lean) | 5 | [41](KoreanLaw/ChildSexProtection.lean) |
+| [양육비 이행확보 및 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285711&efYd=20261029) | 2026-10-29 | [48](KoreanLaw/Source/ChildSupport.lean) | 5 | [17](KoreanLaw/ChildSupport.lean) |
+| [보호시설에 있는 미성년자의 후견 직무에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=249869&efYd=20231012) | 2023-10-12 | [7](KoreanLaw/Source/MinorGuardians.lean) | 0 | [2](KoreanLaw/MinorGuardians.lean) |
+| [헤이그 국제아동탈취협약 이행에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=130656&efYd=20130301) | 2013-03-01 | [17](KoreanLaw/Source/ChildAbduction.lean) | 0 | [7](KoreanLaw/ChildAbduction.lean) |
+| [성별영향평가법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276879&efYd=20251001) | 2025-10-01 | [20](KoreanLaw/Source/GenderAssessment.lean) | 0 | [8](KoreanLaw/GenderAssessment.lean) |
+| [발달장애인 권리보장 및 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290147&efYd=20261002) | 2026-10-02 | [50](KoreanLaw/Source/DevelopmentalDisabilities.lean) | 0 | [10](KoreanLaw/DevelopmentalDisabilities.lean) |
+| [장애인활동 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267431&efYd=20241220) | 2024-12-20 | [57](KoreanLaw/Source/IndependentLiving.lean) | 0 | [26](KoreanLaw/IndependentLiving.lean) |
+| [장애아동 복지지원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=267353&efYd=20251221) | 2025-12-21 | [48](KoreanLaw/Source/DisabledChildren.lean) | 0 | [16](KoreanLaw/DisabledChildren.lean) |
 
 </details>
 
@@ -415,6 +475,16 @@ open KoreanLaw
 | [체외진단의료기기법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285349&efYd=20261008) | 2026-10-08 | [36](KoreanLaw/Source/InVitroDiagnostics.lean) | 0 | [14](KoreanLaw/InVitroDiagnostics.lean) |
 | [화장품법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286275&efYd=20261127) | 2026-11-27 | [64](KoreanLaw/Source/Cosmetics.lean) | 8 | [24](KoreanLaw/Cosmetics.lean) |
 | [위기 임신 및 보호출산 지원과 아동 보호에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279721&efYd=20260512) | 2026-05-12 | [26](KoreanLaw/Source/CrisisPregnancy.lean) | 0 | [8](KoreanLaw/CrisisPregnancy.lean) |
+| [간호법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283885&efYd=20260911) | 2026-09-11 | [47](KoreanLaw/Source/Nursing.lean) | 0 | [15](KoreanLaw/Nursing.lean) |
+| [감염병의 예방 및 관리에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286759&efYd=20261210) | 2026-12-10 | [141](KoreanLaw/Source/InfectiousDiseases.lean) | 0 | [53](KoreanLaw/InfectiousDiseases.lean) |
+| [응급의료에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286763&efYd=20261210) | 2026-12-10 | [103](KoreanLaw/Source/EmergencyMedicine.lean) | 0 | [38](KoreanLaw/EmergencyMedicine.lean) |
+| [의료ㆍ요양 등 지역 돌봄의 통합지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286733&efYd=20260910) | 2026-09-10 | [30](KoreanLaw/Source/IntegratedCare.lean) | 0 | [9](KoreanLaw/IntegratedCare.lean) |
+| [의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265473&efYd=20250621) | 2025-06-21 | [59](KoreanLaw/Source/MedicalDisputes.lean) | 0 | [21](KoreanLaw/MedicalDisputes.lean) |
+| [재난적의료비 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286717&efYd=20261210) | 2026-12-10 | [30](KoreanLaw/Source/CatastrophicExpenses.lean) | 1 | [9](KoreanLaw/CatastrophicExpenses.lean) |
+| [정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285345&efYd=20261008) | 2026-10-08 | [102](KoreanLaw/Source/MentalHealth.lean) | 0 | [44](KoreanLaw/MentalHealth.lean) |
+| [의료급여법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=252715&efYd=20250719) | 2025-07-19 | [50](KoreanLaw/Source/MedicalAid.lean) | 0 | [19](KoreanLaw/MedicalAid.lean) |
+| [장기등 이식에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290657&efYd=20261002) | 2026-10-02 | [60](KoreanLaw/Source/OrganTransplant.lean) | 0 | [31](KoreanLaw/OrganTransplant.lean) |
+| [환자안전법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265481&efYd=20250621) | 2025-06-21 | [24](KoreanLaw/Source/PatientSafety.lean) | 0 | [12](KoreanLaw/PatientSafety.lean) |
 
 </details>
 
@@ -443,6 +513,16 @@ open KoreanLaw
 | [예술인 복지법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285689&efYd=20261029) | 2026-10-29 | [37](KoreanLaw/Source/ArtistWelfare.lean) | 2 | [10](KoreanLaw/ArtistWelfare.lean) |
 | [독서문화진흥법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284075&efYd=20260701) | 2026-07-01 | [17](KoreanLaw/Source/ReadingCulture.lean) | 1 | [4](KoreanLaw/ReadingCulture.lean) |
 | [언론중재 및 피해구제 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=253581&efYd=20230808) | 2023-08-08 | [37](KoreanLaw/Source/PressArbitration.lean) | 1 | [18](KoreanLaw/PressArbitration.lean) |
+| [국가교육위원회 설치 및 운영에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286117&efYd=20261120) | 2026-11-20 | [24](KoreanLaw/Source/EducationCommission.lean) | 0 | [8](KoreanLaw/EducationCommission.lean) |
+| [사립학교법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290777&efYd=20261002) | 2026-10-02 | [130](KoreanLaw/Source/PrivateSchools.lean) | 7 | [53](KoreanLaw/PrivateSchools.lean) |
+| [학원의 설립ㆍ운영 및 과외교습에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285147&efYd=20261001) | 2026-10-01 | [33](KoreanLaw/Source/PrivateAcademies.lean) | 1 | [13](KoreanLaw/PrivateAcademies.lean) |
+| [장애인 등에 대한 특수교육법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276191&efYd=20251001) | 2025-10-01 | [41](KoreanLaw/Source/SpecialEducation.lean) | 1 | [16](KoreanLaw/SpecialEducation.lean) |
+| [공교육 정상화 촉진 및 선행교육 규제에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268711&efYd=20250131) | 2025-01-31 | [20](KoreanLaw/Source/PriorLearning.lean) | 0 | [5](KoreanLaw/PriorLearning.lean) |
+| [교육관련기관의 정보공개에 관한 특례법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=233995&efYd=20220721) | 2022-07-21 | [15](KoreanLaw/Source/EducationDisclosure.lean) | 0 | [6](KoreanLaw/EducationDisclosure.lean) |
+| [도서관법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286441&efYd=20261203) | 2026-12-03 | [58](KoreanLaw/Source/Libraries.lean) | 0 | [17](KoreanLaw/Libraries.lean) |
+| [게임산업진흥에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265811&efYd=20251023) | 2025-10-23 | [70](KoreanLaw/Source/Games.lean) | 1 | [34](KoreanLaw/Games.lean) |
+| [출판문화산업 진흥법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276403&efYd=20251001) | 2025-10-01 | [41](KoreanLaw/Source/Publishing.lean) | 7 | [13](KoreanLaw/Publishing.lean) |
+| [음악산업진흥에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=270191&efYd=20250626) | 2025-06-26 | [36](KoreanLaw/Source/MusicIndustry.lean) | 0 | [12](KoreanLaw/MusicIndustry.lean) |
 
 </details>
 
@@ -471,6 +551,16 @@ open KoreanLaw
 | [중소기업창업 지원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281995&efYd=20260701) | 2026-07-01 | [67](KoreanLaw/Source/StartupSupport.lean) | 1 | [22](KoreanLaw/StartupSupport.lean) |
 | [여성기업지원에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=255889&efYd=20240501) | 2024-05-01 | [29](KoreanLaw/Source/WomenEnterprises.lean) | 1 | [8](KoreanLaw/WomenEnterprises.lean) |
 | [장애인기업활동 촉진법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280145&efYd=20260603) | 2026-06-03 | [30](KoreanLaw/Source/DisabilityEnterprises.lean) | 1 | [7](KoreanLaw/DisabilityEnterprises.lean) |
+| [정보통신망 이용촉진 및 정보보호 등에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290001&efYd=20261002) | 2026-10-02 | [167](KoreanLaw/Source/InformationNetworks.lean) | 48 | [56](KoreanLaw/InformationNetworks.lean) |
+| [소프트웨어 진흥법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265845&efYd=20250423) | 2025-04-23 | [81](KoreanLaw/Source/Software.lean) | 0 | [27](KoreanLaw/Software.lean) |
+| [디지털포용법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268533&efYd=20260122) | 2026-01-22 | [37](KoreanLaw/Source/DigitalInclusion.lean) | 0 | [12](KoreanLaw/DigitalInclusion.lean) |
+| [인공지능 및 데이터 기반 행정 활성화에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283735&efYd=20260828) | 2026-08-28 | [33](KoreanLaw/Source/DataAdministration.lean) | 0 | [7](KoreanLaw/DataAdministration.lean) |
+| [정보통신산업 진흥법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280045&efYd=20260603) | 2026-06-03 | [53](KoreanLaw/Source/DigitalIndustry.lean) | 9 | [8](KoreanLaw/DigitalIndustry.lean) |
+| [발명진흥법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=277197&efYd=20251001) | 2025-10-01 | [114](KoreanLaw/Source/Inventions.lean) | 18 | [39](KoreanLaw/Inventions.lean) |
+| [부정경쟁방지 및 영업비밀보호에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=277201&efYd=20260528) | 2026-05-28 | [47](KoreanLaw/Source/UnfairCompetition.lean) | 1 | [16](KoreanLaw/UnfairCompetition.lean) |
+| [벤처기업육성에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286283&efYd=20261127) | 2026-11-27 | [106](KoreanLaw/Source/VentureBusinesses.lean) | 24 | [45](KoreanLaw/VentureBusinesses.lean) |
+| [벤처투자 촉진에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281983&efYd=20260701) | 2026-07-01 | [85](KoreanLaw/Source/VentureInvestment.lean) | 0 | [45](KoreanLaw/VentureInvestment.lean) |
+| [산업 디지털 전환 및 인공지능 활용 촉진법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284365&efYd=20260918) | 2026-09-18 | [31](KoreanLaw/Source/IndustryDigital.lean) | 0 | [8](KoreanLaw/IndustryDigital.lean) |
 
 </details>
 
@@ -499,6 +589,16 @@ open KoreanLaw
 | [순환경제사회 전환 촉진법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283397&efYd=20260219) | 2026-02-19 | [52](KoreanLaw/Source/CircularEconomy.lean) | 0 | [23](KoreanLaw/CircularEconomy.lean) |
 | [습지보전법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276763&efYd=20251001) | 2025-10-01 | [34](KoreanLaw/Source/Wetlands.lean) | 1 | [10](KoreanLaw/Wetlands.lean) |
 | [지하수법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276791&efYd=20260926) | 2026-09-26 | [73](KoreanLaw/Source/Groundwater.lean) | 3 | [36](KoreanLaw/Groundwater.lean) |
+| [시설물의 안전 및 유지관리에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283765&efYd=20260828) | 2026-08-28 | [74](KoreanLaw/Source/FacilitySafety.lean) | 10 | [28](KoreanLaw/FacilitySafety.lean) |
+| [풍수해ㆍ지진재해보험법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268881&efYd=20260201) | 2026-02-01 | [42](KoreanLaw/Source/DisasterInsurance.lean) | 0 | [11](KoreanLaw/DisasterInsurance.lean) |
+| [자연공원법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288003&efYd=20260707) | 2026-07-07 | [111](KoreanLaw/Source/NatureParks.lean) | 27 | [26](KoreanLaw/NatureParks.lean) |
+| [산림보호법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286917&efYd=20261217) | 2026-12-17 | [114](KoreanLaw/Source/ForestProtection.lean) | 53 | [29](KoreanLaw/ForestProtection.lean) |
+| [보행안전 및 편의증진에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=248781&efYd=20230915) | 2023-09-15 | [37](KoreanLaw/Source/Pedestrians.lean) | 0 | [13](KoreanLaw/Pedestrians.lean) |
+| [교통사고처리 특례법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=268077&efYd=20250604) | 2025-06-04 | [6](KoreanLaw/Source/TrafficAccidents.lean) | 0 | [4](KoreanLaw/TrafficAccidents.lean) |
+| [어린이놀이시설 안전관리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283741&efYd=20260227) | 2026-02-27 | [40](KoreanLaw/Source/Playgrounds.lean) | 6 | [13](KoreanLaw/Playgrounds.lean) |
+| [실내공기질 관리법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276765&efYd=20260326) | 2026-03-26 | [46](KoreanLaw/Source/IndoorAir.lean) | 1 | [16](KoreanLaw/IndoorAir.lean) |
+| [다중이용업소의 안전관리에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=247231&efYd=20240104) | 2024-01-04 | [39](KoreanLaw/Source/PublicVenues.lean) | 0 | [17](KoreanLaw/PublicVenues.lean) |
+| [동물보호법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291441&efYd=20261027) | 2026-10-27 | [117](KoreanLaw/Source/AnimalProtection.lean) | 0 | [52](KoreanLaw/AnimalProtection.lean) |
 
 </details>
 
@@ -519,7 +619,7 @@ open KoreanLaw
 | [1인 창조기업 육성에 관한 법률](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=281977&efYd=20260331) | 2026-03-31 | [24](KoreanLaw/Source/SoloEnterprise.lean) | 0 | [24](KoreanLaw/SoloEnterprise.lean) |
 | [2018 평창 동계올림픽대회 및 동계패럴림픽대회 지원 등에 관한 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) | 2024-10-22 | [99](KoreanLaw/Source/PyeongChang2018.lean) | 0 | [17](KoreanLaw/PyeongChang2018.lean) |
 
-총 **347개 법령**의 본문 21,961개 조문(삭제 표시 852개 포함)과 헌법 전문, 부칙 5,935건을 수록했습니다. 삭제 표시가 없는 21,109개 조문 중 5,485개에 개별 Lean 정의가 있습니다.
+총 **447개 법령**의 본문 27,873개 조문(삭제 표시 1,192개 포함)과 헌법 전문, 부칙 7,968건을 수록했습니다. 삭제 표시가 없는 26,681개 조문 중 7,563개에 개별 Lean 정의가 있습니다.
 
 ## 실행
 
@@ -531,6 +631,7 @@ lake test
 lake exe law 헌법 49
 lake exe law 국세기본법 27
 lake exe law 주택임대차보호법 4
+lake exe law 아동수당법 10
 lake exe law 국민건강보험법 104
 lake exe law "청소년 기본법" 제52조의2
 lake exe law 형사소송법 제275조의2
@@ -546,9 +647,13 @@ open KoreanLaw
 #check Constitution.ordinary
 #eval decide (Youth.youth 24)
 #eval HousingLease.termMonths (some 6) true
+#eval Subcontracting.dueDay (some 75) false
+#eval ChildAllowance.ageEligible 2017 6 2029 12
 #eval decide (LocalReferendum.wins 100 25 20 11)
 #eval decide (MicroEnterprises.qualifies True 10 True)
 ```
+
+[아동수당법](KoreanLaw/ChildAllowance.lean) 제4조제1항은 13세 미만을 기준으로 합니다. [법률 제21489호 부칙 제2조](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286729&efYd=20260910)에 따라 2026~2029년에는 연령 상한이 차례로 9세, 10세, 11세, 12세로 바뀝니다. 2017년생은 이 기간에 생일이 지나도 그해 12월까지 포함됩니다. 위 예시의 `ageEligible`은 2026년 이후 생년월과 지급 연월로 연령 요건만 확인합니다. 신청ㆍ지급 결정과 소급 지급 여부는 따로 살펴야 합니다.
 
 ## 현행 시행본 확인과 갱신
 
@@ -567,13 +672,13 @@ python scripts/build_site.py
 
 - [현행본 검사](scripts/check_current.py)는 시행 예정본을 제외한 현행 법률 목록 및 헌법과 번호ㆍ시행일을 비교합니다. 차이가 있으면 변경 목록을 출력하고 종료 코드 1을 반환합니다. 같은 공포번호로도 조항별 시행일이 다를 수 있습니다.
 - `--update`는 변경된 판을 센터에서 받아 전체 변환에 성공하면 시행본 목록, 원문, 자동 생성 구역을 갱신합니다. 제명 변경, 폐지 또는 새 이미지 등 자동으로 확인할 수 없는 경우에는 원문을 검토합니다. 같은 판에 결정 주석 등이 추가된 경우는 [원문 대조](scripts/import_laws.py)의 `--check`로 확인합니다.
-- [부분 조건 추출](scripts/translate_rules.py)은 195개 법률에서 주석으로 구분한 구역을 다시 계산해 비교합니다. `--write`로 그 구역을 재생성할 수 있습니다. 자동 생성 구역 위의 수동 정의와 나머지 모듈은 유지합니다. 수치 비교, 주기, 정족수, 열거된 호의 결합 등 해당 조건만 추출합니다.
+- [부분 조건 추출](scripts/translate_rules.py)은 294개 법률에서 주석으로 구분한 구역을 다시 계산해 비교합니다. `--write`로 그 구역을 재생성할 수 있습니다. 자동 생성 구역 위의 수동 정의와 나머지 모듈은 유지합니다. 수치 비교, 주기, 정족수, 열거된 호의 결합 등 해당 조건만 추출합니다.
 - 갱신 후에는 부칙의 시행일ㆍ경과규정ㆍ적용례를 확인하고 수동 정의와 이 문서의 수록 범위를 검토합니다. 예를 들어 고등교육법 법률 제22139호는 2026년 12월 16일 시행됐으나, 제17조의2와 제34조의9의 시행은 6개월 뒤입니다. 제34조제5항 및 제14항부터 제18항까지는 2027학년도 대학수학능력시험 시행일 이후 부정행위가 적발된 사람부터 적용합니다.
 
 ## 출처와 한계
 
 - [국가법령정보센터](https://www.law.go.kr/) 본문에서 줄바꿈과 공백을 정리하고 조 번호, 개정 주석, 삭제 표시를 유지합니다. 헌법 전문과 부칙은 별도 텍스트로 둡니다.
-- 100개 법령은 센터의 HTML을 직접 변환했고, 247개 법률은 센터의 시행본 번호와 시행일이 일치하는 [legalize-kr 원문 보관본](https://github.com/legalize-kr/legalize-kr/tree/9f6eee86c0bd8e90bee596abc8c286645d31c2ef/kr)을 사용했습니다. 출처 값 `html`은 센터, `archive`는 지정된 보관본, 40자리 커밋 값은 별도로 지정한 보관본을 뜻합니다. 보관본은 센터 HTML과 문장별로 대조하지 않았습니다. 별도 첨부된 별표ㆍ서식은 제외했습니다.
+- 169개 법령은 센터의 HTML을 직접 변환했고, 278개 법률은 센터의 시행본 번호와 시행일이 일치하는 [legalize-kr 원문 보관본](https://github.com/legalize-kr/legalize-kr/tree/9f6eee86c0bd8e90bee596abc8c286645d31c2ef/kr)을 사용했습니다. 출처 값 `html`은 센터, `archive`는 지정된 보관본, 40자리 커밋 값은 별도로 지정한 보관본을 뜻합니다. 보관본은 센터 HTML과 문장별로 대조하지 않았습니다. 별도 첨부된 별표ㆍ서식은 제외했습니다.
 - 환경정책기본법 부칙에서 토지이용규제 기본법 별표 연번 235의 근거 법률란을 개정하는 [이미지](https://www.law.go.kr/LSW/flDownload.do?flSeq=6186609)는 “「환경정책기본법」 제38조”로 옮겼습니다.
 - 정부조직법과 평창 특별법 부칙에 이미지로 실린 표는 각각 17개와 2개로, 각 행을 읽어 당시의 법령명과 문구대로 옮겼습니다. 국세기본법과 지방세기본법의 산식 5개에는 원문 이미지의 LaTeX 대체 텍스트와 변수 설명을 사용했습니다. Lean 산식은 반올림 전 값을 유리수로 표현합니다.
 - 현행 법률에도 유효기간이 지난 조문이 남아 있을 수 있습니다. 예를 들어 [평창 특별법](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=265869&efYd=20241022) 제정 부칙 제2조는 제5조 등 일부 조문의 유효기간을 2019년 3월 31일까지로 정했습니다.

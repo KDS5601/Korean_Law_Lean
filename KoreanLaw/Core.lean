@@ -121,6 +121,40 @@ inductive Code where
   | aviationSecurity | noiseVibration | environmentalHealth
   | environmentalAssessment | pollutionDamage | circularEconomy
   | wetlands | groundwater
+  | publicEthics | conflictOfInterest | localInitiatives
+  | assemblyTestimony | assemblySecretariat | hometownDonations
+  | militaryDisclosure | overseasStatus | immigration
+  | specialInspector | attorneys | judicialScriveners
+  | notaries | corruptionInvestigation | probation
+  | criminalProceeds | economicCrimes | aggravatedCrimes
+  | violentActs | litigationExpedition | apartmentManagement
+  | urbanDevelopment | unitOwnership | privateRental
+  | stateProperty | guarantorProtection | fidelityGuarantee
+  | trusts | buildingManagement | housingBenefit
+  | interestLimit | debtCollection | inclusiveFinance
+  | productLiability | fairAdvertising | subcontracting
+  | largeRetail | banking | bankOfKorea
+  | creditFinance | socialVouchers | basicPension
+  | workersCompensation | hiringProcedures | laborInspection
+  | laborCommission | socialWorkers | domesticWorkers
+  | constructionWorkers | industrialTransition | childWelfare
+  | childAllowance | childSexProtection | childSupport
+  | minorGuardians | childAbduction | genderAssessment
+  | developmentalDisabilities | independentLiving | disabledChildren
+  | nursing | infectiousDiseases | emergencyMedicine
+  | integratedCare | medicalDisputes | catastrophicExpenses
+  | mentalHealth | medicalAid | organTransplant
+  | patientSafety | educationCommission | privateSchools
+  | privateAcademies | specialEducation | priorLearning
+  | educationDisclosure | libraries | games
+  | publishing | musicIndustry | informationNetworks
+  | software | digitalInclusion | dataAdministration
+  | digitalIndustry | inventions | unfairCompetition
+  | ventureBusinesses | ventureInvestment | industryDigital
+  | facilitySafety | disasterInsurance | natureParks
+  | forestProtection | pedestrians | trafficAccidents
+  | playgrounds | indoorAir | publicVenues
+  | animalProtection
   deriving Repr, DecidableEq, BEq, Inhabited
 
 def Code.all : List Code :=
@@ -217,7 +251,32 @@ def Code.all : List Code :=
     .fireFacilities, .hazardousMaterials, .electricalSafety, .disasterRelief,
     .earthquakeDisasters, .trafficSafety, .accessibleTransport, .parking,
     .aviationSecurity, .noiseVibration, .environmentalHealth, .environmentalAssessment,
-    .pollutionDamage, .circularEconomy, .wetlands, .groundwater]
+    .pollutionDamage, .circularEconomy, .wetlands, .groundwater,
+    .publicEthics, .conflictOfInterest, .localInitiatives, .assemblyTestimony,
+    .assemblySecretariat, .hometownDonations, .militaryDisclosure, .overseasStatus,
+    .immigration, .specialInspector, .attorneys, .judicialScriveners,
+    .notaries, .corruptionInvestigation, .probation, .criminalProceeds,
+    .economicCrimes, .aggravatedCrimes, .violentActs, .litigationExpedition,
+    .apartmentManagement, .urbanDevelopment, .unitOwnership, .privateRental,
+    .stateProperty, .guarantorProtection, .fidelityGuarantee, .trusts,
+    .buildingManagement, .housingBenefit, .interestLimit, .debtCollection,
+    .inclusiveFinance, .productLiability, .fairAdvertising, .subcontracting,
+    .largeRetail, .banking, .bankOfKorea, .creditFinance,
+    .socialVouchers, .basicPension, .workersCompensation, .hiringProcedures,
+    .laborInspection, .laborCommission, .socialWorkers, .domesticWorkers,
+    .constructionWorkers, .industrialTransition, .childWelfare, .childAllowance,
+    .childSexProtection, .childSupport, .minorGuardians, .childAbduction,
+    .genderAssessment, .developmentalDisabilities, .independentLiving, .disabledChildren,
+    .nursing, .infectiousDiseases, .emergencyMedicine, .integratedCare,
+    .medicalDisputes, .catastrophicExpenses, .mentalHealth, .medicalAid,
+    .organTransplant, .patientSafety, .educationCommission, .privateSchools,
+    .privateAcademies, .specialEducation, .priorLearning, .educationDisclosure,
+    .libraries, .games, .publishing, .musicIndustry,
+    .informationNetworks, .software, .digitalInclusion, .dataAdministration,
+    .digitalIndustry, .inventions, .unfairCompetition, .ventureBusinesses,
+    .ventureInvestment, .industryDigital, .facilitySafety, .disasterInsurance,
+    .natureParks, .forestProtection, .pedestrians, .trafficAccidents,
+    .playgrounds, .indoorAir, .publicVenues, .animalProtection]
 
 def Code.title : Code → String
   | .constitution => "대한민국헌법"
@@ -567,6 +626,106 @@ def Code.title : Code → String
   | .circularEconomy => "순환경제사회 전환 촉진법"
   | .wetlands => "습지보전법"
   | .groundwater => "지하수법"
+  | .publicEthics => "공직자윤리법"
+  | .conflictOfInterest => "공직자의 이해충돌 방지법"
+  | .localInitiatives => "주민조례발안에 관한 법률"
+  | .assemblyTestimony => "국회에서의 증언ㆍ감정 등에 관한 법률"
+  | .assemblySecretariat => "국회사무처법"
+  | .hometownDonations => "고향사랑 기부금에 관한 법률"
+  | .militaryDisclosure => "공직자 등의 병역사항 신고 및 공개에 관한 법률"
+  | .overseasStatus => "재외동포의 출입국과 법적 지위에 관한 법률"
+  | .immigration => "출입국관리법"
+  | .specialInspector => "특별감찰관법"
+  | .attorneys => "변호사법"
+  | .judicialScriveners => "법무사법"
+  | .notaries => "공증인법"
+  | .corruptionInvestigation => "고위공직자범죄수사처 설치 및 운영에 관한 법률"
+  | .probation => "보호관찰 등에 관한 법률"
+  | .criminalProceeds => "범죄수익은닉의 규제 및 처벌 등에 관한 법률"
+  | .economicCrimes => "특정경제범죄 가중처벌 등에 관한 법률"
+  | .aggravatedCrimes => "특정범죄 가중처벌 등에 관한 법률"
+  | .violentActs => "폭력행위 등 처벌에 관한 법률"
+  | .litigationExpedition => "소송촉진 등에 관한 특례법"
+  | .apartmentManagement => "공동주택관리법"
+  | .urbanDevelopment => "도시개발법"
+  | .unitOwnership => "집합건물의 소유 및 관리에 관한 법률"
+  | .privateRental => "민간임대주택에 관한 특별법"
+  | .stateProperty => "국유재산법"
+  | .guarantorProtection => "보증인 보호를 위한 특별법"
+  | .fidelityGuarantee => "신원보증법"
+  | .trusts => "신탁법"
+  | .buildingManagement => "건축물관리법"
+  | .housingBenefit => "주거급여법"
+  | .interestLimit => "이자제한법"
+  | .debtCollection => "채권의 공정한 추심에 관한 법률"
+  | .inclusiveFinance => "서민의 금융생활 지원에 관한 법률"
+  | .productLiability => "제조물 책임법"
+  | .fairAdvertising => "표시ㆍ광고의 공정화에 관한 법률"
+  | .subcontracting => "하도급거래 공정화에 관한 법률"
+  | .largeRetail => "대규모유통업에서의 거래 공정화에 관한 법률"
+  | .banking => "은행법"
+  | .bankOfKorea => "한국은행법"
+  | .creditFinance => "여신전문금융업법"
+  | .socialVouchers => "사회서비스 이용 및 이용권 관리에 관한 법률"
+  | .basicPension => "기초연금법"
+  | .workersCompensation => "산업재해보상보험법"
+  | .hiringProcedures => "채용절차의 공정화에 관한 법률"
+  | .laborInspection => "노동감독관 직무집행법"
+  | .laborCommission => "노동위원회법"
+  | .socialWorkers => "사회복지사 등의 처우 및 지위 향상을 위한 법률"
+  | .domesticWorkers => "가사근로자의 고용개선 등에 관한 법률"
+  | .constructionWorkers => "건설근로자의 고용개선 등에 관한 법률"
+  | .industrialTransition => "산업전환에 따른 고용안정 지원 등에 관한 법률"
+  | .childWelfare => "아동복지법"
+  | .childAllowance => "아동수당법"
+  | .childSexProtection => "아동ㆍ청소년의 성보호에 관한 법률"
+  | .childSupport => "양육비 이행확보 및 지원에 관한 법률"
+  | .minorGuardians => "보호시설에 있는 미성년자의 후견 직무에 관한 법률"
+  | .childAbduction => "헤이그 국제아동탈취협약 이행에 관한 법률"
+  | .genderAssessment => "성별영향평가법"
+  | .developmentalDisabilities => "발달장애인 권리보장 및 지원에 관한 법률"
+  | .independentLiving => "장애인활동 지원에 관한 법률"
+  | .disabledChildren => "장애아동 복지지원법"
+  | .nursing => "간호법"
+  | .infectiousDiseases => "감염병의 예방 및 관리에 관한 법률"
+  | .emergencyMedicine => "응급의료에 관한 법률"
+  | .integratedCare => "의료ㆍ요양 등 지역 돌봄의 통합지원에 관한 법률"
+  | .medicalDisputes => "의료사고 피해구제 및 의료분쟁 조정 등에 관한 법률"
+  | .catastrophicExpenses => "재난적의료비 지원에 관한 법률"
+  | .mentalHealth => "정신건강증진 및 정신질환자 복지서비스 지원에 관한 법률"
+  | .medicalAid => "의료급여법"
+  | .organTransplant => "장기등 이식에 관한 법률"
+  | .patientSafety => "환자안전법"
+  | .educationCommission => "국가교육위원회 설치 및 운영에 관한 법률"
+  | .privateSchools => "사립학교법"
+  | .privateAcademies => "학원의 설립ㆍ운영 및 과외교습에 관한 법률"
+  | .specialEducation => "장애인 등에 대한 특수교육법"
+  | .priorLearning => "공교육 정상화 촉진 및 선행교육 규제에 관한 특별법"
+  | .educationDisclosure => "교육관련기관의 정보공개에 관한 특례법"
+  | .libraries => "도서관법"
+  | .games => "게임산업진흥에 관한 법률"
+  | .publishing => "출판문화산업 진흥법"
+  | .musicIndustry => "음악산업진흥에 관한 법률"
+  | .informationNetworks => "정보통신망 이용촉진 및 정보보호 등에 관한 법률"
+  | .software => "소프트웨어 진흥법"
+  | .digitalInclusion => "디지털포용법"
+  | .dataAdministration => "인공지능 및 데이터 기반 행정 활성화에 관한 법률"
+  | .digitalIndustry => "정보통신산업 진흥법"
+  | .inventions => "발명진흥법"
+  | .unfairCompetition => "부정경쟁방지 및 영업비밀보호에 관한 법률"
+  | .ventureBusinesses => "벤처기업육성에 관한 특별법"
+  | .ventureInvestment => "벤처투자 촉진에 관한 법률"
+  | .industryDigital => "산업 디지털 전환 및 인공지능 활용 촉진법"
+  | .facilitySafety => "시설물의 안전 및 유지관리에 관한 특별법"
+  | .disasterInsurance => "풍수해ㆍ지진재해보험법"
+  | .natureParks => "자연공원법"
+  | .forestProtection => "산림보호법"
+  | .pedestrians => "보행안전 및 편의증진에 관한 법률"
+  | .trafficAccidents => "교통사고처리 특례법"
+  | .playgrounds => "어린이놀이시설 안전관리법"
+  | .indoorAir => "실내공기질 관리법"
+  | .publicVenues => "다중이용업소의 안전관리에 관한 특별법"
+  | .animalProtection => "동물보호법"
 
 /-- 같은 본조 아래의 가지번호를 구분한다. 제275조의2는 ⟨275, 2⟩이다. -/
 structure Number where

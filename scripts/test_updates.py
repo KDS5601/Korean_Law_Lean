@@ -8,7 +8,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from bs4 import BeautifulSoup
+
 import check_current as current
+import import_laws as laws
 import translate_rules as rules
 
 
@@ -80,6 +83,17 @@ class EditionTest(unittest.TestCase):
             current.main()
         self.assertEqual(self.catalog.read_text(encoding="utf-8"), original)
         self.assertFalse((self.src / "First.lean").exists())
+
+
+class ArticleTest(unittest.TestCase):
+    def test_detail_numbers_preserve_original_parentheses(self):
+        body = BeautifulSoup("""
+            <p class="pty1_p4"><label>제2조</label> 다음과 같다.</p>
+            <p class="pty1_de4_1">1) 첫째</p>
+            <p class="pty1_de4_1">(12) 둘째</p>""", "lxml")
+        article = laws.split_article(body, laws.lines(body))
+        self.assertIn('⟨.detail 1, "1) 첫째"⟩', article)
+        self.assertIn('⟨.detail 12, "(12) 둘째"⟩', article)
 
 
 class RuleTest(unittest.TestCase):

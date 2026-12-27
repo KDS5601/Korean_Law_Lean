@@ -236,7 +236,11 @@ def split_article(body, text):
         elif style == "pty1_de3":
             kind = ".subitem " + quoted(re.match(r"^([가-힣])\.", part)[1])
         elif style == "pty1_de4_1":
-            kind = ".detail " + re.match(r"^(\d+)\)", part)[1]
+            # The same detail level uses both "1)" and "(1)" in official HTML.
+            match = re.match(r"^\(?(\d+)\)", part)
+            if not match:
+                raise ValueError(f"Check detail: {part}")
+            kind = ".detail " + match[1]
         elif style == "pty1_de2":
             kind = ".note"
         else:
