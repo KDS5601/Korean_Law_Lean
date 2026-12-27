@@ -111,6 +111,14 @@ dl>div{display:flex;font-size:14px;line-height:1.85}
 dl>div+div{padding-top:6px}
 dt{color:var(--green);font-size:12px;font-weight:600;flex-shrink:0;width:43px;line-height:26px}
 dd{white-space:pre-line}
+.mapping dd{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.mapping a{color:var(--green);font-weight:600;gap:4px}
+.mapping a:hover{text-decoration:underline}
+.mapping a svg{width:13px;height:13px}
+.mapping span{color:var(--mute);font-size:12px}
+.sentence dd{min-width:0;flex:1}
+.sentence+.sentence{padding-top:14px}
+.sentence code{display:block;color:#194e43;background:#eef6f2;border-left:3px solid #93c8b8;border-radius:0 5px 5px 0;margin-top:5px;padding:5px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
 .refLinks{display:flex;flex-wrap:wrap;gap:4px 16px;min-width:0}
 .refLinks a{display:inline;color:var(--green);text-decoration:underline;text-decoration-color:#98bcb4;text-underline-offset:3px;font-size:13px}
 .refLinks a:hover,.refLinks a:focus-visible{text-decoration-color:currentColor}

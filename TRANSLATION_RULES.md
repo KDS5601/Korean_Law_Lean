@@ -53,6 +53,12 @@ open KoreanLaw
 #eval Broadcasting.nominations [2, 3, 5]                        -- some [1, 2, 3]
 ```
 
+### 여러 문장을 한 정의로 옮길 때
+
+- [문장별 대응 목록](KoreanLaw/SentenceMap.lean)에 `sentences%`로 정의 이름, 시행본 번호, 원문 각 문장과 그 문장에 대응하는 명제 수를 순서대로 적는다. 번호 없는 본문 또는 한 항의 모든 문장을 직접 대조한 경우에만 등록한다. 다른 항을 함께 다룬 정의나 일부 수치만 추출한 정의에는 적용하지 않는다.
+- [헌법 제12조제1항](KoreanLaw/Constitution.lean)의 `liberty`는 첫 문장에 한 명제, 둘째 문장에 두 명제가 대응한다. 최상위 논리곱만 나눈다. 처벌 등의 요건인 `statutoryBasis ∧ dueProcess`는 함의의 결론 안에 유지한다. 논리곱의 개수만으로 문장 대응을 추정하지 않는다.
+- 법령, 시행본 번호, 근거 조·항과 원문이 맞는지 확인한다. 개정이나 정의 변경으로 문장 또는 명제 순서가 달라지면 대응 목록도 재검토한다. `Edition.translate?`로 해당 항의 `sentenceParts`와 다른 항의 미분리 표시를 함께 검사한다.
+
 ## 4. 등록하고 갱신한다
 
 - 새 법은 [목록](scripts/editions.json)에 한 번만 등록한다. [Core](KoreanLaw/Core.lean)의 `Code` 생성자·`Code.all`·제명, [시행본 연결](KoreanLaw/Source.lean), [법령 모듈 가져오기](KoreanLaw/Statutes.lean)를 함께 갱신한다. 법령별 파일과 원문 파일의 모듈명을 일치시킨다.

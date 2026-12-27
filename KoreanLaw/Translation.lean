@@ -1,9 +1,10 @@
 import KoreanLaw.Source
 import KoreanLaw.Terms
+import KoreanLaw.SentenceMap
 
 /-!
 조·항의 문장 구조를 Lean으로 옮긴다. 원문의 일부만 떼어 법적 효과를 결정하지 않는다.
-한 문장에 단서가 붙은 경우를 제외하고, 복수 문장과 중첩 조건에는 분해를 시도하지 않는다.
+복수 문장은 개별 명제와의 대응을 확인했거나 한 문장에 배제 단서가 붙은 경우에만 분리한다.
 -/
 
 namespace KoreanLaw
@@ -19,6 +20,7 @@ structure Clause where
   lineIndex : Nat := 0
   context : TranslationContext := {}
   declarations : Array Registered := #[]
+  sentenceMap : Option SentenceMap := none
   items : Array Line := #[]
   condition : Option String := none
   exceptWhen : Option String := none
@@ -73,31 +75,52 @@ private def readLine (line : Line) : Option Clause := do
   let (condition, effect) := separateCondition main
   return { original := line, condition, exceptWhen, effect, ending := endingOf effect }
 
-/-- 이미 분리한 조건과 단서는 제외하고, 효과에 남은 연결 표현만 찾는다. -/
-def unsplitConnective? (c : Clause) : Option String := do
+/-- 대응을 확인한 문장마다 조건·단서를 읽되 근거 위치와 문맥은 원래 항을 따른다.
+대응이 없으면 항 단위의 보수적인 분석을 유지한다. -/
+def sentenceParts (c : Clause) : List Clause :=
+  match c.sentenceMap with
+  | none => [c]
+  | some m => m.sentences.toList.map fun s =>
+    let line := Line.mk .body s.text
+    let part := (readLine line).getD { original := line, effect := s.text }
+    { part with lineIndex := c.lineIndex, context := c.context }
+
+private def connective? (c : Clause) : Option String := do
   let cues := markers.map (· ++ " ") ++
     ["다만, ", "다만 ", "그러나 ", "제외하고는 ", "에도 불구하고 "]
   let cue ← cues.find? (fun cue => c.effect.contains cue)
   return cue.trimAscii.toString
 
+/-- 문장을 연결해도 개별 문장에 남은 조건·단서는 따로 검사한다. -/
+def unsplitConnective? (c : Clause) : Option String :=
+  c.sentenceParts.findSome? connective?
+
 /-- 한 효과에 둘 이상의 문장이 남은 경우, 강조할 다음 문장을 돌려준다.
 날짜나 번호 안의 마침표는 문장 경계로 세지 않는다. -/
-def unsplitSentence? (c : Clause) : Option String := Id.run do
+private def nextSentence? (c : Clause) : Option String := Id.run do
   let parts := (c.effect.replace "\n" " ").splitOn ". "
   for before in parts, after in parts.drop 1 do
     if (before.endsWith "다" || before.endsWith "요") && !after.trimAscii.isEmpty then
       return some after.trimAscii.toString
   return none
 
-/-- 각 문구의 의미는 원문과 열거 항목을 포함한 문맥에서 제공한다.
-단서가 성립할 때 반대 결론을 도출하지 않는다. -/
-def toProp (c : Clause) (fact : String → Prop) (result : Ending → String → Prop) : Prop :=
+def unsplitSentence? (c : Clause) : Option String :=
+  c.sentenceParts.findSome? nextSentence?
+
+private def singleProp (c : Clause) (fact : String → Prop) (result : Ending → String → Prop) : Prop :=
   let conclusion := result c.ending c.effect
   match c.condition, c.exceptWhen with
   | some h, some ex => fact h ∧ ¬ fact ex → conclusion
   | some h, none => fact h → conclusion
   | none, some ex => ¬ fact ex → conclusion
   | none, none => conclusion
+
+/-- 문장별 대응이 있으면 각 문장의 조건과 효과를 해석한 다음 논리곱으로 결합한다.
+각 문구의 의미는 원문과 열거 항목을 포함한 문맥에서 제공한다. -/
+def toProp (c : Clause) (fact : String → Prop) (result : Ending → String → Prop) : Prop :=
+  match c.sentenceParts with
+  | s :: ss => ss.foldl (fun p t => p ∧ t.singleProp fact result) (s.singleProp fact result)
+  | [] => c.singleProp fact result
 
 /-- 정의·약칭의 근거와 소속을 조건, 예외, 효과의 해석 함수에 함께 전달한다. -/
 def toContextProp (c : Clause) (fact : TranslationContext → String → Prop)
@@ -138,7 +161,10 @@ private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Ar
         | _ => terms := ix.references a paragraph i line.text terms
     let committee := ix.owner? a p prior c.effect
     let declarations := e.declarationsFor p.label
-    out := out.push { c with context := { terms, committee }, declarations }
+    let sentenceMap := if c.items.isEmpty && c.condition.isNone && c.exceptWhen.isNone then
+        SentenceMap.find? e p.label c.effect
+      else none
+    out := out.push { c with context := { terms, committee }, declarations, sentenceMap }
     -- 소위원회의 신설만으로 이 조의 ‘위원장’ 등을 하위 기관에 귀속시키지 않는다.
     let inferred := ix.advance a p prior
     let councils := declarations.filter fun d =>

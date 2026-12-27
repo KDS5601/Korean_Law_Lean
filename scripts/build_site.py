@@ -45,6 +45,18 @@ def attach_definitions(law):
             original = a["lines"][c["i"]]
             if (c["n"] and ord(original[0]) - ord("①") + 1 != c["n"]) or not c["effect"]:
                 raise ValueError((module, a["num"], c))
+            if mapping := c.get("mapping"):
+                ref = a["num"] + (f'제{c["n"]}항' if c["n"] else "")
+                name = re.escape(mapping["definition"])
+                match = re.search(rf"^(?:def|abbrev) {name}(?=\s|:)", text, re.M)
+                rows = mapping["sentences"]
+                if (not match or not any(b[0].startswith(f"/-- {ref}.") and
+                        b.start() <= match.start() < b.end() for b in DOC.finditer(text))
+                        or "sentence" in c["unsplit"] or len(rows) < 2
+                        or any(not s["propositions"] for s in rows)
+                        or " ".join(s["text"] for s in rows) != c["effect"]):
+                    raise ValueError((module, ref, "Lean sentence mapping mismatch"))
+                mapping["line"] = text.count("\n", 0, match.start()) + 1
             if c["effect"] == original:
                 del c["effect"]
 

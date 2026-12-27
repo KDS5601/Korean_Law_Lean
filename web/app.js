@@ -49,8 +49,8 @@ const laws = await readLaws().catch(error => {
 const report = JSON.parse($('report').textContent)
 const groups = Array.from(new Set(laws.map(l=>l.group)),name=>[name,laws.filter(l=>l.group===name)])
 const criteria = {
-  connective: {label:'조건·단서 미분리', why:'Lean이 조건이나 단서를 효과와 분리하지 못했습니다.'},
-  sentence: {label:'여러 문장 미분리', why:'Lean이 여러 문장을 하나의 효과로 옮겼습니다.'}
+  connective: {label:'조건·단서 미분리', why:'자동 분석 결과에서 조건이나 단서가 효과에 남아 있습니다.'},
+  sentence: {label:'여러 문장 미분리', why:'자동 분석에서 여러 문장이 함께 남았고, 문장별 Lean 명제의 대응은 아직 확인되지 않았습니다.'}
 }
 const reasons = Object.keys(criteria)
 const clean=s=>s.replace(/<[^>]+>/g,'').trim()
@@ -137,6 +137,13 @@ function references(c,l) {
     return '<div><dt>'+kind+'</dt><dd class="refLinks">'+links.join('')+'</dd></div>'
   }).join('')
 }
+function mappedSentences(m,l) {
+  const count=m.sentences.reduce((n,s)=>n+s.propositions.length,0)
+  const source=link(sourcePath(l)+'#L'+m.line)+escapeHTML(m.definition)+' '+icon('external')+'</a>'
+  return '<div class="mapping"><dt>Lean</dt><dd>'+source+'<span>'+m.sentences.length+'문장 · '+count+'명제</span></dd></div>'+
+    m.sentences.map((s,i)=>'<div class="sentence"><dt>문장 '+(i+1)+'</dt><dd>'+escapeHTML(s.text)+
+      s.propositions.map(p=>'<code>'+escapeHTML(p)+'</code>').join('')+'</dd></div>').join('')
+}
 function structure(c,l,focus) {
   const row=(k,t)=>'<div><dt>'+k+'</dt><dd>'+escapeHTML(t)+'</dd></div>'
   const extracted=c.when||c.except||c.form
@@ -144,7 +151,8 @@ function structure(c,l,focus) {
   return '<section class="struct '+(focus===c.i?'focused':'')+'"><div class="structTitle"><strong>'+numberLabel(c)+'</strong>'+
     (c.form?'<span class="form">'+c.form+'</span>':'')+c.reasons.map(chip).join('')+'</div>'+
     '<dl>'+(c.when?row('조건',c.when):'')+(c.except?row('예외',c.except):'')+
-    row(extracted?'효과':'원문',c.effect)+(declarations.length?row('선언',declarations.join(' · ')):'')+references(c,l)+'</dl>'+
+    (c.mapping?mappedSentences(c.mapping,l):row(extracted?'효과':'원문',c.effect))+
+    (declarations.length?row('선언',declarations.join(' · ')):'')+references(c,l)+'</dl>'+
     (c.reasons.length?'<p class="why">'+criteria[c.reasons[0]].why+'</p>':'')+'</section>'
 }
 const sourcePath=l=>'https://github.com/KDS5601/Korean_Law_Lean/blob/main/KoreanLaw/'+l.module+'.lean'
@@ -179,7 +187,7 @@ function renderRead(l,j,focus){
     '<div class="noCode">'+icon('code')+'<strong>'+noCode+'</strong>'+'</div>')+'</section></div>'+
     (a.deleted||a.relocated?'':'<div class="secHead"><h2>'+icon('tree')+'문장별 구조</h2>'+(count?'<a class="flag" href="#review/'+l.seq+'">이 법령의 미분리 문장 '+icon('arrow')+'</a>':'')+
       '<button class="help" data-more="method">'+icon('info')+' 표시 기준</button></div><div class="structs">'+a.clauses.map(c=>structure(c,l,focus)).join('')+'</div>')+
-    '<footer>선언은 용어와 기관을 참조하기 위한 Lean 코드입니다. 개별 정의는 조문의 일부만 다룰 수 있습니다. 미분리 표시는 Lean의 번역 상태를 뜻합니다. 법문 수정을 권고하지 않습니다.</footer>'
+    '<footer>개별 정의는 조문의 일부만 다룰 수 있습니다. 미분리 표시는 자동 분석에서 더 확인할 문구를 뜻합니다. 법문 수정을 권고하지 않습니다.</footer>'
   $('jump').onclick=()=>openSearch(true)
   if(a.logicLine){
     const pre=$('main').querySelector('.lean pre')
@@ -240,7 +248,7 @@ function renderReview() {
   const mode=filters.onlyMissing
   $('main').innerHTML='<div class="reviewHead"><h1>번역 상태</h1><button class="help" data-more="method">'+icon('info')+' 표시 기준</button></div>'+
     '<p class="sub">'+(mode?'삭제된 조문을 제외하고 개별 Lean 정의가 없는 조문을 모았습니다.':
-      'Lean이 조건·단서를 분리하지 못했거나 여러 문장을 하나의 효과로 옮긴 곳입니다.')+' 이 표시는 번역 진행 상황만 알려 줍니다. 법문 수정을 권고하지 않습니다.</p>'+
+      '자동 분석에서 조건·단서나 여러 문장이 한 효과에 남은 곳입니다. 원문 각 문장을 개별 Lean 명제와 연결한 경우에는 여러 문장 미분리에서 제외합니다.')+' 법문 수정을 권고하지 않습니다.</p>'+
     '<div class="modes"><button data-mode="review" class="'+(mode?'':'active')+'">번역 중 미분리 문장 <small>'+fmt(review.length)+'</small></button>'+
     '<button data-mode="missing" class="'+(mode?'active':'')+'">개별 정의 없는 조문 <small>'+fmt(missing.length)+'</small></button></div>'+
     '<div class="filters">'+lawSelect()+
@@ -325,10 +333,11 @@ function showMore(type){
     '<p><strong>용어 선언</strong>은 법령별 용어와 근거 조항, 정의 문언을 담습니다. <strong>설치 선언</strong>은 기관의 명칭과 설치 근거를 기록합니다. 설치 의무·재량 표시는 해당 문구를 읽은 결과로, 실제 설치 여부나 적용 조건은 별도로 확인해야 합니다.</p>'+
     '<p><strong>개별 정의</strong>는 조문에 명시된 내용 중 일부를 직접 옮긴 Lean 코드입니다. 파일의 공통 자료형과 보조 정의는 GitHub에서 볼 수 있습니다.</p>'+
     '<p><strong>문장별 구조</strong>는 번호 없는 본문이나 한 항을 단위로 표시합니다. 조건·단서 및 문장 끝 표현을 자동으로 분리합니다. 호와 목은 원문에서 함께 확인하세요.</p>'+
+    '<p><strong>문장별 명제</strong>는 번역자가 각 문장에 대응시킨 Lean 정의의 명제를 보여 줍니다. 헌법 제12조제1항은 첫 문장에 1개, 둘째 문장에 2개가 대응합니다. 정의 이름을 누르면 해당 코드가 열립니다.</p>'+
     '<p><strong>소속·정의·약칭</strong> 아래의 링크를 누르면 번역에 사용한 근거 조문이 열립니다. 해당 시행본의 본문과 호·목에서 용어를 찾습니다. 단서와 다른 법령의 인용은 원문을 확인하세요.</p>'+
-    '<p><strong>미분리 문장</strong>은 Lean이 문장 구조를 나눌 때 조건·단서나 다음 문장을 효과에 남긴 경우입니다. 여러 유형이 겹쳐도 한 항은 한 번만 셉니다. 이 표시는 법문의 적절성이나 법률 간 모순을 판단하지 않습니다.</p>'+
+    '<p><strong>미분리 문장</strong>은 자동 분석에서 확인할 문구입니다. 원문과 명제를 문장별로 연결하면 여러 문장 미분리에서 제외하고, 조건·단서는 각 문장 안에서 다시 검사합니다. 여러 유형이 겹쳐도 한 항은 한 번만 셉니다.</p>'+
     reasons.map(k=>'<p>'+chip(k)+' '+criteria[k].why+'</p>').join('')+
-    '<p>‘정당한 사유’ 같은 표현, 준용·위임 문구, 개별 정의의 유무는 선정 기준에서 제외합니다.</p>'+
+    '<p>‘정당한 사유’ 같은 표현이나 준용·위임 문구만으로 표시하지 않습니다. 같은 조의 다른 항이나 일부 요건에 개별 정의가 있어도 미분리 표시가 남을 수 있습니다.</p>'+
     '<p>개별 정의 없는 조문은 삭제 표시와 이동 기록만 남은 조문을 제외한 별도 목록에서 볼 수 있습니다. 전문과 부칙은 미분리 문장 집계에서 제외합니다.</p>':
     (type==='preamble'?[l.preamble]:l.addenda).map(t=>'<p class="extra">'+escapeHTML(t)+'</p>').join('')
   $('more').showModal()

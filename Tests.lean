@@ -258,6 +258,48 @@ private def checkUnsplit (text : String) (connective sentence : Option String) :
   let some c := article.clauses[0]? | throw (IO.userError "문장 분리 실패")
   check (c.unsplitConnective? == connective && c.unsplitSentence? == sentence) text
 
+-- 두 문장 각각의 조건과 효과를 해석한 결과가 항 전체의 해석에 모두 들어간다.
+example (c a b : Clause) (h : c.sentenceParts = [a, b])
+    (ha : a.sentenceMap = none) (hb : b.sentenceMap = none)
+    (fact : String → Prop) (result : Ending → String → Prop) :
+    c.toProp fact result ↔ a.toProp fact result ∧ b.toProp fact result := by
+  have h₁ : a.sentenceParts = [a] := by simp [Clause.sentenceParts, ha]
+  have h₂ : b.sentenceParts = [b] := by simp [Clause.sentenceParts, hb]
+  simp [Clause.toProp, h, h₁, h₂]
+
+private def checkSentenceMaps : IO Unit := do
+  for m in SentenceMap.reviewed do
+    let found := (edition m.law).translate.flatten.filter fun c =>
+      c.sentenceMap.any fun x => x.citation == m.citation && x.definition == m.definition
+    check (found.size == 1)
+      s!"{m.law.title} {m.citation} 원문·시행본·정의 대응 재검토"
+    check found[0]!.unsplitSentence?.isNone "명제와 대응하는 원문은 한 문장씩 등록"
+  let e := edition .constitution
+  let some cs := e.translate? 12 | throw (IO.userError "헌법 제12조")
+  let c := cs[0]!
+  let some m := c.sentenceMap | throw (IO.userError "헌법 제12조제1항 문장 대응")
+  check (cs.size == 7 && c.lineIndex == 0 && m.definition == "liberty" &&
+    m.citation == "제12조제1항" && c.unsplitSentence?.isNone &&
+    c.unsplitConnective?.isNone && c.sentenceParts.map (·.effect) == m.sentences.toList.map (·.text) &&
+    m.sentences.map (·.propositions.size) == #[1, 2] &&
+    m.sentences[0]!.propositions[0]!.contains "bodilyFreedom" &&
+    m.sentences[1]!.propositions[1]!.contains "→ statutoryBasis ∧ dueProcess")
+    "헌법 제12조제1항의 두 문장과 세 명제, 처벌 요건은 함께 유지"
+  check (cs[2]!.sentenceMap.isNone && cs[2]!.unsplitSentence?.isSome &&
+    cs[2]!.unsplitConnective?.isSome && cs[4]!.unsplitSentence?.isSome &&
+    cs[6]!.sentenceMap.isNone) "다른 항의 개별 정의가 경고를 지우지 않음"
+  check ((e.translate? 23).any fun rows => rows[0]!.sentenceMap.isNone &&
+    rows[0]!.unsplitSentence?.isSome) "재산권의 일부 요건과 논리곱만으로는 문장 대응을 추정하지 않음"
+  check ((e.translate? 16).any fun rows => rows[0]!.sentenceMap.isSome &&
+    rows[0]!.unsplitConnective?.isNone && rows[0]!.sentenceParts[1]!.condition ==
+      some "주거에 대한 압수나 수색을 할 때에는") "분리한 둘째 문장의 조건을 별도로 처리"
+  let old : Edition := { e with seq := 0 }
+  check ((old.translate? 12).any fun rows =>
+    rows[0]!.sentenceMap.isNone && rows[0]!.unsplitSentence?.isSome) "이전 시행본의 대응 제외"
+  check ((SentenceMap.find? e m.citation (c.effect ++ " 개정한다.")).isNone &&
+    (SentenceMap.find? { e with code := .civil } m.citation c.effect).isNone &&
+    (SentenceMap.find? e "제12조제2항" c.effect).isNone) "문언·법령·항 일치 확인"
+
 private def checkEdition (code : Code) : IO Unit := do
   let e := edition code
   check (e.code == code && !e.articles.isEmpty) code.title
@@ -595,6 +637,7 @@ def main : IO Unit := do
   checkScopedRules
   checkInstitutionsAndTerms
   checkRatesAndPeriods
+  checkSentenceMaps
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none

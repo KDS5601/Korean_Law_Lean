@@ -41,7 +41,13 @@ private def clauseJson (c : Clause) : Json :=
     | _ => 0
   let unsplit := [("connective", c.unsplitConnective?), ("sentence", c.unsplitSentence?)]
     |>.filterMap fun (key, part) => part.map fun s => (key, toJson s)
-  Json.mkObj <| contextJson c ++ [("i", toJson c.lineIndex), ("n", toJson paragraph),
+  let mapping := match c.sentenceMap with
+    | none => []
+    | some m =>
+      let rows := m.sentences.map fun s =>
+        Json.mkObj [("text", toJson s.text), ("propositions", toJson s.propositions)]
+      [("mapping", Json.mkObj [("definition", toJson m.definition), ("sentences", Json.arr rows)])]
+  Json.mkObj <| contextJson c ++ mapping ++ [("i", toJson c.lineIndex), ("n", toJson paragraph),
     ("when", toJson c.condition), ("except", toJson c.exceptWhen),
     ("unsplit", Json.mkObj unsplit),
     ("effect", toJson c.effect), ("form", toJson (endingText c.ending))]
