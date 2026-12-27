@@ -20,6 +20,8 @@ private def contextJson (c : Clause) : List (String × Json) := Id.run do
   let mut refs := #[]
   if let some x := c.context.committee then
     refs := refs.push (entry "소속" x.name x.source)
+  if let some x := c.context.organization then
+    refs := refs.push (entry "소속" x.name x.source)
   for t in c.context.terms do
     let kind := if t.kind == .definition then "정의" else "약칭"
     refs := refs.push (entry kind t.word t.source)
@@ -53,7 +55,8 @@ private def clauseJson (c : Clause) : Json :=
     ("effect", toJson c.effect), ("form", toJson (endingText c.ending))]
 
 private def articleJson (a : Article) (clauses : Array Clause) : Json :=
-  Json.mkObj [("num", toJson a.number.label), ("title", toJson a.heading),
+  let removed := if a.allParagraphsDeleted then [("allParagraphsDeleted", toJson true)] else []
+  Json.mkObj <| removed ++ [("num", toJson a.number.label), ("title", toJson a.heading),
     ("path", toJson a.path), ("deleted", toJson a.deleted), ("clauses", Json.arr (clauses.map clauseJson)),
     ("lines", toJson (a.lines.map (·.text)))]
 

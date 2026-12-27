@@ -167,6 +167,30 @@ private def checkTranslationContext : IO Unit := do
   check (cs[0]![0]!.context.terms.isEmpty && cs[2]![0]!.context.terms.size == 1 &&
     cs[4]![0]!.context.terms.isEmpty) "약칭을 소급하거나 모호한 약칭을 추측하지 않음"
 
+private def checkOfficerTargets : IO Unit := do
+  let offices := "이사장ㆍ이사 및 감사의 임기는 "
+  let two := offices ++ "2년으로 한다."
+  let three := offices ++ "3년으로 한다."
+  let association := edition .firearms
+  let fund := edition .correctionsMutual
+  let cs := (association.translate? 53).getD #[]
+  let ds := (fund.translate? 12).getD #[]
+  check (cs[2]!.context.organization.any fun x =>
+    x.name == "총포ㆍ화약안전기술협회" && x.source.label == "제48조제1항")
+    "장 제목과 협회 설립 조항의 임원 소속"
+  check (ds[1]!.context.organization.any fun x =>
+    x.name == "교정공제회" && x.source.label == "제2조제1항")
+    "공제회법의 법인격 조항으로 임원 소속 확인"
+  let amend := fixture .civil #[article 1 ("교정공제회의 " ++ two)]
+  check ((scan [fund, amend]).findings.any (fun f => f.kind == .quantity &&
+    f.first.number.main == 12 && f.reason.contains "교정공제회")) "같은 공제회 임기의 충돌"
+  check (!(scan [association, fund]).findings.any (fun f =>
+    f.first.number.main == 53 && f.second.any (·.number.main == 12))) "협회와 공제회 구별"
+  check ((compareTwo two three).pairs == 0) "소속을 모르는 임원을 다른 법률에 연결하지 않음"
+  let same := { article 1 "" with lines := #[
+    ⟨.paragraph 1, "① " ++ two⟩, ⟨.paragraph 2, "② " ++ three⟩] }
+  check ((scan [fixture .civil #[same]]).findings.any (·.internal)) "한 조문 안에서 임원 임기 대조"
+
 private def checkCommitteeTargets : IO Unit := do
   let cases : List (Code × Nat × Nat × String) := [
     (.constitution, 114, 3, "중앙선거관리위원회"),
@@ -217,6 +241,7 @@ private def checkCommitteeTargets : IO Unit := do
 
 def checks : IO Unit := do
   checkTranslationContext
+  checkOfficerTargets
   checkCommitteeTargets
   let action := "기관은 결과를 공개하여야 한다."
   let ban := "기관은 결과를 공개하여서는 아니 된다."
@@ -626,6 +651,82 @@ private def checkRatesAndPeriods : IO Unit := do
     VocationalTraining.forbidden False True False 359 ∧
     ¬VocationalTraining.forbidden False True False 360)) "현장실습 연장 합의와 별도의 야간 금지"
 
+private def checkStatuteBoundaries : IO Unit := do
+  check (decide (PoliticalFunds.donorDisclosure True False False 2_999_999 ∧
+    PoliticalFunds.donorDisclosure True False False 3_000_000 ∧
+    ¬PoliticalFunds.donorDisclosure True False False 3_000_001 ∧
+    PoliticalFunds.donorDisclosure True True False 3_000_001))
+    "기탁금 1회 300만원 초과와 공개하지 않을 조건"
+  check (decide (JudgePay.payday False 20 ∧ JudgePay.payday True 19 ∧
+    ¬JudgePay.payday True 20)) "법관 보수 지급일과 공휴일"
+  check (decide (SmallTowns.privateTaking True True 99 66 8 4 ∧
+    ¬SmallTowns.privateTaking True True 99 65 8 4 ∧
+    ¬SmallTowns.privateTaking True True 99 66 9 4 ∧
+    SmallTowns.privateTaking False True 99 65 9 4))
+    "민간개발사업자의 토지 매입 면적과 토지·건물 소유자 동의 수를 따로 검사"
+  check (decide (Checks.presentation True False False False 70 ∧
+    ¬Checks.presentation True False False False 71)) "다른 국가·다른 주 수표의 제시기간"
+  check (decide (Checks.presentation True False True False 20 ∧
+    ¬Checks.presentation True False False True 21)) "유럽주와 지중해 연안국 사이의 동일 주 간주"
+  check (decide (ServicePay.creditedLeave 1 11 11 ∧ ServicePay.creditedLeave 2 12 12 ∧
+    ¬ServicePay.creditedLeave 2 13 13 ∧ ServicePay.creditedLeave 3 13 13))
+    "군인보수법의 자녀별 휴직기간 산입"
+  check (decide (¬Conscription.serviceNotice False 29 ∧ Conscription.serviceNotice False 30 ∧
+    ¬Conscription.serviceNotice True 6 ∧ Conscription.serviceNotice True 7))
+    "병역의무부과 통지서의 송달 기한"
+  check (decide (¬Conscription.noticeDeadline False True none 29 ∧
+    ¬Conscription.noticeDeadline False False (some 12) 12 ∧
+    Conscription.noticeDeadline False True (some 12) 12))
+    "불가피한 사유만으로 기한을 바꾸지 않고 대통령령의 별도 기한을 확인"
+  check (decide (¬May18Compensation.decision False True 91 ∧
+    May18Compensation.decision True True 120 ∧ ¬May18Compensation.decision True True 121))
+    "보상심의위원회 결정 기한과 행방불명 특례"
+  check (decide (ControlledSubstances.manager False False 3 ∧
+    ¬ControlledSubstances.manager False False 4 ∧ ControlledSubstances.manager True False 4))
+    "마약류관리자 의무와 향정신성의약품만 취급하는 경우"
+  check (decide (¬EducationGrants.effective 20250825 ∧ EducationGrants.effective 20250826 ∧
+    EducationGrants.effective 20271231 ∧ ¬EducationGrants.effective 20280101 ∧
+    EducationGrants.stateGrant True 20261227 1000 475 ∧
+    ¬EducationGrants.stateGrant True 20261227 1000 476 ∧
+    EducationGrants.educationTransfer 20261227 1000 50 ∧
+    ¬EducationGrants.educationTransfer 20261227 1000 49))
+    "무상교육비 전출 조항의 부칙상 유효기간과 1천분의 50"
+  check (decide (¬ScienceTalent.reducedHours False True False 8 0 0 ∧
+    ¬ScienceTalent.reducedHours True True False 9 2 0 ∧
+    ScienceTalent.reducedHours True True False 9 3 0 ∧
+    ¬ScienceTalent.reducedHours True True True 8 2 37))
+    "연구인력 자녀의 나이 또는 초등학교 학년과 단축기간 상한"
+  check (decide (ShipSafety.navigation False True True False True ∧
+    ¬ShipSafety.navigation False True False False True ∧
+    ShipSafety.navigation False False False True True)) "임시항해검사증서의 1회 항해와 시운전"
+  check (decide (RuralCommission.appointedTerm False True 24 5 ∧
+    RuralCommission.appointedTerm True True 5 5 ∧ ¬RuralCommission.appointedTerm True True 24 5))
+    "농어업ㆍ농어촌특별위원회 보궐 위촉의 잔여기간"
+  check (decide (ForestWelfare.composition False 10 6 ∧
+    ¬ForestWelfare.composition False 10 7 ∧ ForestWelfare.composition True 10 7))
+    "산림복지심의위원회 위촉·추천 인원 대비 특정 성 비율과 위원장 인정 예외"
+
+private def checkAddedDeclarations : IO Unit := do
+  let names := ((edition .conscription).declarationsAt "제2조제2항").map (·.name)
+  check (names.contains "○○세부터" && names.contains "○○세까지" &&
+    ServicePay.«정의».«특별급여».citation == ServicePay.«정의».«기본급여».citation)
+    "한 문장에서 서술어를 공유하는 두 정의"
+  let pair := (edition .shrinkingAreas).declarationsAt "제9조제1항"
+  check (pair.size == 2 && pair.all (·.installation == some .optional) &&
+    pair.any (·.name == "시ㆍ군ㆍ구 인구감소지역대응위원회") &&
+    pair.any (·.name == "시ㆍ도 인구감소지역대응위원회"))
+    "인구감소지역대응위원회의 설치 단위와 조례상 재량"
+  check (AnimalHealthInstitutes.«설치».«동물위생시험소».mode == .optional &&
+    PublicHealthInstitutes.«설치».«보건환경연구원».mode == .required &&
+    PublicHealthInstitutes.«설치».«연구원의 지원».mode == .optional &&
+    MilitaryPolice.«설치».«군사경찰단».mode == .qualified)
+    "설치 의무·재량과 선택적 설치 구분"
+  let notice := ((edition .conscription).translate? 6).getD #[]
+  check (notice[1]!.sentenceMap.any fun m =>
+    m.definition == "serviceNotice" && m.sentences.map (·.propositions.size) == #[1, 1] &&
+    m.sentences[0]!.propositions[0]!.contains "30" &&
+    m.sentences[1]!.propositions[0]!.contains "7") "병역법 통지서 송달 원칙과 단서의 문장 대응"
+
 def main : IO Unit := do
   Declarations.checks
   Synthetic.checks
@@ -638,6 +739,8 @@ def main : IO Unit := do
   checkInstitutionsAndTerms
   checkRatesAndPeriods
   checkSentenceMaps
+  checkStatuteBoundaries
+  checkAddedDeclarations
   checkUnsplit "상당한 기간을 둔다." none none
   checkUnsplit "요건은 법률로 정한다." none none
   checkUnsplit "제1조를 준용한다." none none
@@ -647,7 +750,7 @@ def main : IO Unit := do
   checkUnsplit "서면인 경우에는 사유가 있는 때에는 통지한다." (some "경우에는") none
   checkUnsplit "신청한다. 다만, 기한은 따로 정한다." (some "다만,") (some "다만, 기한은 따로 정한다.")
   checkUnsplit "정당한 사유가 있다. 기한을 연장한다." none (some "기한을 연장한다.")
-  check (Code.all.length == 747) "수록 법령 수"
+  check (Code.all.length == 1047) "수록 법령 수"
   check (Code.all.eraseDups == Code.all) "중복 법령"
   for c in Code.all do checkEdition c
   check ((article? .youngAdults 3).any (·.text.contains "19세 이상 34세 이하")) "청년기본법 기본 연령"
@@ -672,6 +775,12 @@ def main : IO Unit := do
   check ((edition .pyeongChang2018).addenda.countP (·.contains "246 | 「2018 평창") == 2)
     "평창 특별법 부칙의 두 표"
   check ((article? .constitution 1 2).isNone) "없는 가지번호"
+  check ((article? .taxAllocation 5).any fun a => !a.deleted && a.allParagraphsDeleted &&
+    a.lines.size == 3 && a.clauses.isEmpty) "조 제목을 남기고 두 항이 각각 삭제된 경우"
+  check ((article? .forestResources 77).any fun a => !a.allParagraphsDeleted &&
+    a.clauses.size == 1 && a.clauses[0]!.items.size == 11 &&
+    (a.lines.filter fun l => l.part == .item ⟨1, 0⟩).size == 2)
+    "산림자원법의 삭제된 제2항 각 호는 원문에 보존하고 제1항에 붙이지 않음"
   check ((article? .administrativeProcedure 5 2).isSome) "행정절차법 제5조의2"
   check ((article? .localTaxes 55).any (·.text.contains "금융회사등")) "지방세기본법 제55조 산식"
   let some civil := article? .civil 119 | throw (IO.userError "민법 제119조")
@@ -688,9 +797,18 @@ def main : IO Unit := do
       let clauses := a.clauses
       let key := s!"{law.title} {a.number.label}"
       let moved := a.lines.size == 1 && a.lines[0]!.part == .note && a.lines[0]!.text.contains "로 이동 <"
-      check (clauses.isEmpty == (a.deleted || moved)) key
-      let items := a.lines.filter fun l => match l.part with
-        | .note | .body | .paragraph _ => false
-        | _ => true
-      check ((clauses.flatMap (·.items)).map (·.text) == items.map (·.text)) key
+      check (clauses.isEmpty == (a.deleted || moved || a.allParagraphsDeleted)) key
+      let mut items := #[]
+      let mut removed := false
+      for l in a.lines do
+        match l.part with
+        | .note => continue
+        | .body => removed := false
+        | .paragraph _ => removed := (l.text.drop 1).trimAscii.startsWith "삭제"
+        | _ =>
+          if removed then
+            check (l.text.contains ". 삭제 <") s!"{key} 삭제된 항에 남은 항목"
+          else
+            items := items.push l.text
+      check ((clauses.flatMap (·.items)).map (·.text) == items) key
       check (clauses.all fun x => !x.effect.isEmpty && !x.effect.startsWith "삭제") key

@@ -149,6 +149,31 @@ class ArticleTest(unittest.TestCase):
 
 
 class RuleTest(unittest.TestCase):
+    def test_shared_predicate_and_local_definition(self):
+        names = rules.declarations.defined_names
+        self.assertEqual(names("정의",
+            '② 이 법에서 연령을 표시한 경우 “○○세부터”란 그 해의 처음을, “○○세까지”란 그 해의 끝을 말한다.'),
+            ["○○세부터", "○○세까지"])
+        self.assertEqual(names("보수", '제1항의 “기본급여”란 봉급을, “특별급여”란 수당을 말한다.'),
+                         ["기본급여", "특별급여"])
+        self.assertEqual(names("기본원칙", '사용을 금지한다. 이 경우 “사적 경비”라 함은 생활비를 말한다.'),
+                         ["사적 경비"])
+        self.assertEqual(names("기본원칙", '“사적 경비”로 지출하여서는 아니 된다.'), [])
+
+    def test_distinct_local_bodies_and_people(self):
+        clauses = [
+            ("제1조", "", "설치", [("body", "시ㆍ군ㆍ구 인구감소지역대응위원회(이하 “시ㆍ군ㆍ구위원회”라 한다)를, "
+              "시ㆍ도지사 소속으로 시ㆍ도 인구감소지역대응위원회(이하 “시ㆍ도위원회”라 한다)를 조례로 정하는 바에 따라 둘 수 있다.")]),
+            ("제2조", "", "설치", [("body", "여성농업인육성정책심의회(이하 “심의회”라 한다)를 각각 둔다.")]),
+            ("제3조", "", "설립", [("body", "직능단체 연합회(이하 “연합회”라 한다)를 설립할 수 있다.")]),
+            ("제4조", "", "재판연구원", [("body", "각급 법원에 재판연구원을 둘 수 있다.")]),
+            ("제5조", "", "설치", [("body", "군사경찰실이나 군사경찰단을 둔다.")]),
+        ]
+        self.assertCountEqual([(x.name, x.kind) for x in rules.declarations.symbols(clauses)], [
+            ("시ㆍ군ㆍ구 인구감소지역대응위원회", "optional"), ("시ㆍ도 인구감소지역대응위원회", "optional"),
+            ("여성농업인육성정책심의회", "required"), ("직능단체 연합회", "optional"),
+            ("군사경찰실", "qualified"), ("군사경찰단", "qualified")])
+
     def test_appointed_bodies_and_optional_branches(self):
         clauses = [
             ("제1조", "", "설치", [("body", "행정안전부장관 소속으로 중대범죄수사청을 둔다.")]),

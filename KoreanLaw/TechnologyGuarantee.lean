@@ -1,0 +1,114 @@
+import KoreanLaw.Declaration
+import KoreanLaw.Core
+
+/-! 기술보증기금법 -/
+
+namespace KoreanLaw.TechnologyGuarantee
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«신기술사업자» : LegalTerm .technologyGuarantee :=
+  ⟨"신기술사업자", "제2조제1호", "“신기술사업자”란 기술을 개발하거나 이를 응용하여 사업화하는 중소기업(「중소기업기본법」 제2조에 따른 중소기업을 말한다. 이하 같다) 및 대통령령으로 정하는 기업과 「산업기술연구조합 육성법」에 따른 산업기술연구조합을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«기업» : LegalTerm .technologyGuarantee :=
+  ⟨"기업", "제2조제2호", "“기업”이란 사업을 하는 개인 및 법인과 이들의 단체를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«금융회사» : LegalTerm .technologyGuarantee :=
+  ⟨"금융회사", "제2조제3호", "“금융회사”란 다음 각 목의 어느 하나에 해당하는 것을 말한다.\n가. 「은행법」 제2조제1항제2호에 따른 은행\n나. 「한국산업은행법」에 따른 한국산업은행\n다. 「중소기업은행법」에 따른 중소기업은행\n라. 「한국수출입은행법」에 따른 한국수출입은행\n마. 「자본시장과 금융투자업에 관한 법률」에 따른 신탁업자\n바. 「농업협동조합법」 제161조의11에 따른 농협은행\n사. 「수산업협동조합법」 제141조의4에 따른 수협은행\n아. 기업에 자금을 융통하는 것을 업(業)으로 하는 자로서 대통령령으로 정하는 자"⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«기술보증» : LegalTerm .technologyGuarantee :=
+  ⟨"기술보증", "제2조제4호", "“기술보증”이란 신기술사업자가 부담하는 다음 각 목의 금전채무를 보증하는 것을 말한다.\n가. 「여신전문금융업법」에 따른 신기술사업금융업자 또는 금융회사(이하 “금융회사등”이라 한다)로부터 자금의 대출ㆍ급부 등을 받음으로써 금융회사등에 대하여 부담하는 금전채무\n나. 그 밖에 대통령령으로 정하는 금전채무"⟩
+
+/-- 제2조제5호. 정의 선언. -/
+def «정의».«신용보증» : LegalTerm .technologyGuarantee :=
+  ⟨"신용보증", "제2조제5호", "“신용보증”이란 상시 사용하는 종업원이 1천명 이하이고 총자산액이 1천억원 이하인 기업이 부담하는 다음 각 목의 금전채무를 보증(기술보증은 제외한다)하는 것을 말한다.\n가. 금융회사로부터 자금의 대출ㆍ급부 등을 받음으로써 금융회사에 대하여 부담하는 금전채무\n나. 그 밖에 대통령령으로 정하는 금전채무"⟩
+
+/-- 제2조제6호. 정의 선언. -/
+def «정의».«재보증» : LegalTerm .technologyGuarantee :=
+  ⟨"재보증", "제2조제6호", "“재보증”이란 기술보증기금이 제28조의2제1항에 따른 원보증자(原保證者)가 보증(이하 “원보증”이라 한다)한 보증채무 이행금액의 범위에서 이를 보전(補塡)하여 주는 것을 말한다."⟩
+
+/-- 제2조제7호. 정의 선언. -/
+def «정의».«채권자» : LegalTerm .technologyGuarantee :=
+  ⟨"채권자", "제2조제7호", "“채권자”란 기술보증기금이 보증을 한 채무의 채권자를 말한다."⟩
+
+/-- 제2조제8호. 정의 선언. -/
+def «정의».«기본재산» : LegalTerm .technologyGuarantee :=
+  ⟨"기본재산", "제2조제8호", "“기본재산”이란 기술보증기금이 업무수행을 위하여 그 재산적 기초로서 출연 또는 그 밖의 방법으로 조성한 재산을 말한다."⟩
+
+/-- 제2조제9호. 정의 선언. -/
+def «정의».«유동화회사보증» : LegalTerm .technologyGuarantee :=
+  ⟨"유동화회사보증", "제2조제9호", "“유동화회사보증”이란 기술보증기금이 「자산유동화에 관한 법률」에 따라 설립된 유동화전문회사(이하 “유동화회사”라 한다)가 부담하는 금전채무를 제28조의3제1항에 따라 보증하는 것을 말한다."⟩
+
+/-- 제2조제10호. 정의 선언. -/
+def «정의».«보증연계투자» : LegalTerm .technologyGuarantee :=
+  ⟨"보증연계투자", "제2조제10호", "“보증연계투자”란 기술보증기금이 제28조의4제1항에 따라 신기술사업자에게 투자하는 것을 말한다."⟩
+
+/-- 제2조제11호. 정의 선언. -/
+def «정의».«중소기업팩토링» : LegalTerm .technologyGuarantee :=
+  ⟨"중소기업팩토링", "제2조제11호", "“중소기업팩토링”이란 기술보증기금이 중소기업의 매출채권(물품 또는 용역을 제공하고 취득한 채권을 말한다)을 상환청구권 없이 매입하여 해당 중소기업에 자금을 제공하고, 그 매출채권의 만기일에 채무자로부터 대금을 회수하는 업무를 말한다."⟩
+
+/-- 제12조제1항. 설치 선언. -/
+def «설치».«기술보증기금» : Institution .technologyGuarantee :=
+  ⟨"기술보증기금", "제12조제1항", .required, "담보능력이 미약한 기업의 채무를 보증하게 하여 기업에 대한 자금 융통을 원활하게 하기 위하여 기술보증기금(이하 “기금”이라 한다)을 설립한다."⟩
+
+/-- 제17조제1항. 설치 선언. -/
+def «설치».«운영위원회» : Institution .technologyGuarantee :=
+  ⟨"운영위원회", "제17조제1항", .required, "기금의 업무 운영에 관한 기본 방침을 수립하기 위하여 기금에 운영위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
+
+/-- 제30조제2항. 총보증금액 중 기술보증금액 최소 비중. -/
+abbrev guaranteeShare (totalWon technologyWon : Nat) : Prop :=
+  4 * technologyWon ≥ 3 * totalWon
+
+-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
+
+/-- 제15조제2항. 정관 중 각 호의 결합(모두). -/
+abbrev allItems15p2 (item1 item2 item3 item4 item5 item6 item7 item8 item9 item10 item11 item12 : Prop) : Prop :=
+  item1 ∧ item2 ∧ item3 ∧ item4 ∧ item5 ∧ item6 ∧ item7 ∧ item8 ∧ item9 ∧ item10 ∧ item11 ∧ item12
+
+/-- 제19조. 임원 중 ‘5명 이내’. -/
+abbrev bound19 (people : Nat) : Prop :=
+  people ≤ 5
+
+/-- 제23조. 임원의 해임 중 각 호의 결합(어느 하나). -/
+abbrev anyItem23 (item1 item2 item3 item4 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4
+
+/-- 제28조의3제1항. 유동화회사보증 중 각 호의 결합(어느 하나). -/
+abbrev anyItem28s3p1 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제30조제2항. 보증의 기준 중 ‘4분의 3 이상’. -/
+abbrev ratio30p2 (part base : Nat) : Prop :=
+  0 < base ∧ 4 * part ≥ 3 * base
+
+/-- 제37조제3항. 구상권의 행사 중 각 호의 결합(어느 하나). -/
+abbrev anyItem37p3 (item1 item2 : Prop) : Prop :=
+  item1 ∨ item2
+
+/-- 제38조. 채권자의 의무 중 각 호의 결합(어느 하나). -/
+abbrev anyItem38 (item1 item2 item3 item4 item5 : Prop) : Prop :=
+  item1 ∨ item2 ∨ item3 ∨ item4 ∨ item5
+
+/-- 제50조제4항. 자료제공의 요청 등 중 특별한 사유가 없는 경우의 요청 이행. -/
+abbrev cooperation50p4 (requested excused complied : Prop) : Prop :=
+  requested ∧ ¬excused → complied
+
+/-- 제51조. 벌칙 중 ‘2년 이하’. -/
+abbrev bound51 (years : Nat) : Prop :=
+  years ≤ 2
+
+/-- 제51조. 벌칙 중 ‘2천만원 이하’(원 단위). -/
+abbrev amount51 (won : Nat) : Prop :=
+  won ≤ 20000000
+
+/-- 제52조제1항. 과태료 중 ‘1천만원 이하’(원 단위). -/
+abbrev amount52p1 (won : Nat) : Prop :=
+  won ≤ 10000000
+
+end KoreanLaw.TechnologyGuarantee

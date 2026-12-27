@@ -24,7 +24,12 @@ COMMITTEE = re.compile(
 PAIRED = re.compile(NAMED + r'(?:와 | 및 | 또는 )$')
 COUNCIL = re.compile(
     r'(?P<name>[가-힣ㆍ·]+(?:심의회|협의회))(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
-    r'(?:를 |는 [^.,()]{1,60} 단위로 )(?P<verb>둔다|둘 수 있다|구성하여야 한다|설치하여야 한다)\.')
+    r'(?:를 (?:각각 )?|는 [^.,()]{1,60} 단위로 )(?P<verb>둔다|둘 수 있다|구성하여야 한다|설치하여야 한다)\.')
+# 조례에 의한 두 위원회의 설치를 하나의 서술어로 정하는 경우.
+LOCAL_COUNCILS = re.compile(
+    r'시ㆍ군ㆍ구 (?P<local>[가-힣]+위원회)(?:\(이하 "[^"]+"라 한다\))?를, '
+    r'시ㆍ도지사 소속으로 시ㆍ도 (?P<regional>[가-힣]+위원회)(?:\(이하 "[^"]+"라 한다\))?를 '
+    r'조례로 정하는 바에 따라 둘 수 있다\.')
 BODY = re.compile(
     r'(?P<name>[가-힣ㆍ·]+(?:재단|공사|진흥원|평가원|지원단|감독원|연구원|안전원|공단|조사처|정책처|공제회|센터|교육원))'
     r'(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
@@ -34,16 +39,21 @@ BODY = re.compile(
 OFFICE_NAME = (
     r'(?<![가-힣0-9ㆍ·])(?P<name>[가-힣0-9ㆍ·]+(?:센터|본부|사령부|기획단|협의체|공단|중앙회|체육회|협회|'
     r'기록관|재단|진흥원|교육원|관리원|심판원|도서관|진흥회|외교원|학습원|문학관|'
-    r'구조대|항공청|수사청|협의회|위원회)|대한민국 재외공관|한국방송통신대학교|'
+    r'구조대|항공청|수사청|협의회|위원회|건설청|지원청|시험소|측정소|연합회|'
+    r'기술원|품질원|(?<!재판)연구원|거래소|관세사회|수의사회|지도사회)|대한민국 재외공관|한국방송통신대학교|'
+    r'기술보증기금|국군간호사관학교|경찰대학|도시형캠퍼스|공공미술은행|보훈병원|'
+    r'원자력안전전문기관|기술사회|연구회|공제조합|직능단체 연합회|사업자단체|영업자단체|'
+    r'소화물배송대행서비스(?:인증사업자|종사자) 관련 협회|기록관리단|'
     r'국가정보원|국회기록원|합동참모회의|해병대|경호ㆍ안전 대책기구|'
     r'국가필수의약품 안정공급 협의회|부동산 융ㆍ복합 협의체)'
     r'(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?')
 OFFICE = re.compile(
-    OFFICE_NAME + r'(?:[을를] (?:[가-힣]+에 )?|[은는] (?:[가-힣]+에 |'
+    OFFICE_NAME + r'(?:[을를] (?:[가-힣]+에 |각각 )?|[은는] (?:[가-힣]+에 |'
+    r'특별시ㆍ광역시ㆍ특별자치시ㆍ도 및 특별자치도에 |'
     r'[가-힣]+(?:\(이하 "의장"이라 한다\))? 소속으로 ))'
-    r'(?P<verb>둔다|두고|두며|둘 수 있다|설립한다|설치하고 운영하여야 한다|'
+    r'(?P<verb>둔다|두고|두며|두되|둘 수 있다|설립(?:한다|하여야 한다|할 수 있다)|설치하고 운영하여야 한다|'
     r'(?:설치|구성)(?:ㆍ운영)?(?:한다|하여야 한다|할 수 있다))(?=[.,]|$)')
-PAIRED_CENTER = re.compile(OFFICE_NAME + r'(?:와 | 및 )$')
+PAIRED_OFFICE = re.compile(OFFICE_NAME + r'(?:와 | 및 )$')
 # Article 14 of the Armed Forces Organization Act lists three headquarters
 # before a single verb and then establishes the Marine Corps command.
 HEADQUARTERS = re.compile(r'(?:^|, )([가-힣]+)에 (\1본부)(?=, |를 두고,)')
@@ -87,13 +97,21 @@ def defined_names(label, text):
         for other in re.finditer(r'말하며,\s*', text[m.end():]):
             if nxt := QUOTED.match(text, m.end() + other.end()):
                 names.extend(re.findall(r'"([^"]+)"', nxt['words']))
+        # 병역법 제2조제2항처럼 서술어 '말한다'를 공유하는 병렬 정의.
+        if text.endswith("말한다."):
+            names.extend(re.findall(r'[을를],\s*"([^"]+)"이?란 ', text[m.end():]))
         return names
     if not in_definition and text.startswith('"') and (m := QUOTED.match(text)):
         if '말한다' in text and ('란' in m[0] or '라 함은' in m[0]):
             return re.findall(r'"([^"]+)"', m['words'])
     if not in_definition:
+        # '이 경우'의 정의는 해당 문언과 함께 보존하고 법 전체로 확장하지 않는다.
+        if m := re.search(r'\. 이 경우 "([^"]+)"(?:이?란|이?라 함은) .+말한다\.$', text):
+            return [m[1]]
         return []
     if m := OLD.match(text):
+        return [m[1]]
+    if m := re.fullmatch(r'([가-힣ㆍ]+)의 종류는 다음 각 목과 같다\.', text):
         return [m[1]]
     if label.endswith("의 정의"):
         subject = label.removesuffix("의 정의")
@@ -127,7 +145,7 @@ def institution_names(label, head, match):
         name = match["alias"]
     if name and name != "위원회":
         yield name
-    if other := PAIRED.search(prefix) or (stem.endswith("센터") and PAIRED_CENTER.search(prefix)):
+    if other := PAIRED.search(prefix) or (stem.endswith(("센터", "측정소")) and PAIRED_OFFICE.search(prefix)):
         yield from institution_names(label, prefix, other)
 
 
@@ -155,7 +173,7 @@ def symbols(clauses):
                     parts.append(detail.split(" <")[0])
                 for name in names:
                     yield Symbol(loc, name, "term", "\n".join(parts))
-            if i or label == "목적":
+            if i or label in ("목적", "설립 절차"):
                 continue
             head = PREFIX.sub("", clean)
             wording = "\n".join([head, *(s.split(" <")[0] for _, s in lines[1:])])
@@ -171,6 +189,20 @@ def symbols(clauses):
                     modes[name] = mode
             if "본부를 두고," in normalized:
                 for _, name in HEADQUARTERS.findall(normalized):
+                    modes[name] = "required"
+            if pair := LOCAL_COUNCILS.search(normalized):
+                modes["시ㆍ군ㆍ구 " + pair["local"]] = "optional"
+                modes["시ㆍ도 " + pair["regional"]] = "optional"
+            if '군사경찰실이나 군사경찰단을 둔다.' in normalized:
+                modes["군사경찰실"] = modes["군사경찰단"] = "qualified"
+            if '그린리모델링 창조센터를 설립하거나' in normalized and '창조센터로 지정할 수 있다.' in normalized:
+                modes["그린리모델링 창조센터"] = "qualified"
+            if '시험소의 지소를 설치할 수 있다.' in normalized:
+                modes["시험소의 지소"] = "optional"
+            if '연구원의 지원(支院)을 설치할 수 있다.' in normalized:
+                modes["연구원의 지원"] = "optional"
+            if '5ㆍ18민주화운동부상자회, 5ㆍ18민주유공자유족회, 5ㆍ18민주화운동공로자회(이하 "각 단체"라 한다)를 둔다.' in normalized:
+                for name in ("5ㆍ18민주화운동부상자회", "5ㆍ18민주유공자유족회", "5ㆍ18민주화운동공로자회"):
                     modes[name] = "required"
             if '보건소(보건의료원을 포함한다. 이하 같다)를 설치한다.' in normalized:
                 modes["보건소"] = "qualified" if "추가로 설치할 수 있다" in normalized else "required"

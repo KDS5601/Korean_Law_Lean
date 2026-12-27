@@ -33,6 +33,7 @@ structure TermUse where
   kind : TermKind
   source : Provision
   committeeName : Option String := none
+  organizationName : Option String := none
   declaration : Option Registered := none
   deriving Repr, Inhabited
 
@@ -42,14 +43,17 @@ def TermUse.refersTo {law : Code} (t : TermUse) (term : LegalTerm law) : Bool :=
     d.name == term.name && d.wording == term.wording
 
 /-- 약칭의 철자만으로 정식 명칭을 추측하지 않는다. 소속은 별도로 기록한다. -/
-structure Committee where
+structure Affiliation where
   name : String
   source : Provision
   deriving Repr, Inhabited
 
+abbrev Committee := Affiliation
+
 structure TranslationContext where
   terms : Array TermUse := #[]
   committee : Option Committee := none
+  organization : Option Affiliation := none
   deriving Repr, Inhabited
 
 namespace Terms
@@ -111,6 +115,8 @@ private def definition? (a : Article) (s : String) (defaultScope : Option Scope)
       tail.contains "말한다."))
   return (words, scope)
 
+private def bodies := ["협회", "공제회", "공단", "공사", "재단", "기념사업회", "진흥원", "연구원", "교육원"]
+
 private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultScope : Option Scope)
     (declared : Array Registered) :
     Index := Id.run do
@@ -146,7 +152,10 @@ private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultSco
       then d.name else name
     let committeeName := if alias.endsWith "위원회" && full.endsWith "위원회" &&
         full != "위원회" then some full else none
-    out := out.add { word := alias, kind := .alias, source := p, committeeName } scope
+    let organizationName := if bodies.contains alias && full.endsWith alias && full != alias &&
+        (declared.any (fun d => d.installation.isSome && d.name == full) ||
+          close.contains "법인으로 한다.") then some full else none
+    out := out.add { word := alias, kind := .alias, source := p, committeeName, organizationName } scope
   return out
 
 /-- 정의는 조문 순서에 독립적이다. 약칭의 적용 시작점은 조회할 때 확인한다. -/
@@ -299,6 +308,39 @@ def Index.owner? (ix : Index) (a : Article) (p : Provision) (prior : Option Comm
     let t ← ix.resolve? a p.paragraph p.line name.toSlice
     return ⟨← t.committeeName, t.source⟩
   return ix.committee a p name
+
+/-- 임원 직위를 열거한 임기 조항에서 기관명과 직위 문구를 분리한다. -/
+def officerTerm? (s : String) : Option (Option String × String) := do
+  guard (s.contains "의 임기")
+  let roles := (s.splitOn "의 임기").headD ""
+  let first := (roles.takeWhile (!·.isWhitespace)).toString
+  let name := (first.dropSuffix "의").toString
+  let named := bodies.any fun body => name.endsWith body
+  let list := if named then (roles.dropPrefix first).trimAscii.toString else roles
+  let titles := ((list.replace "ㆍ" " ").replace "·" " ").replace " 및 " " "
+  guard ((titles.splitOn " ").all fun w =>
+    ["임원", "이사장", "이사", "감사", "회장", "사장", "원장", "상임이사", "비상임이사"].contains w)
+  return if named then (some name, (s.dropPrefix first).trimAscii.toString) else (none, s)
+
+/-- 단순 언급은 소속 근거가 아니다. 임원 조항에 기관명이 없으면 설치·법인격 조문의
+약칭이 적용되고 정식 명칭이 법률명 또는 장 제목과 일치할 때만 연결한다. -/
+def Index.officerBody? (ix : Index) (a : Article) (p : Provision) (effect : String) :
+    Option Affiliation := do
+  let (explicit, _) ← officerTerm? effect
+  if let some name := explicit then
+    if !bodies.contains name then return ⟨name, p⟩
+    let t ← ix.resolve? a p.paragraph p.line name.toSlice
+    return ⟨← t.organizationName, t.source⟩
+  guard (a.heading.contains "임원" || a.heading.contains "임기")
+  let mut candidates := #[]
+  for alias in bodies do
+    let some t := ix.resolve? a p.paragraph p.line alias.toSlice | continue
+    let some full := t.organizationName | continue
+    if p.code.title == full ++ "법" || (a.path.splitOn " / ").any (fun level =>
+        ((level.splitOn " <").headD level).endsWith ("장 " ++ full)) then
+      candidates := candidates.push (⟨full, t.source⟩ : Affiliation)
+  guard (candidates.size == 1)
+  candidates[0]?
 
 end Terms
 end KoreanLaw

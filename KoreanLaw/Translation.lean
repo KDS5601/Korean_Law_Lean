@@ -129,6 +129,19 @@ def toContextProp (c : Clause) (fact : TranslationContext → String → Prop)
 
 end Clause
 
+/-- 조 제목은 남아 있고 모든 항에 각각 삭제 표시가 붙어 있는 경우. -/
+def Article.allParagraphsDeleted (a : Article) : Bool := Id.run do
+  let mut seen := false
+  for l in a.lines do
+    match l.part with
+    | .note => continue
+    | .paragraph _ =>
+      let text := (l.text.drop 1).trimAscii.toString
+      unless (text.splitOn " <").head? == some "삭제" do return false
+      seen := true
+    | _ => return false
+  return seen
+
 /-- 삭제된 조·항 및 개정 주석은 원문에서만 조회한다. -/
 def Article.clauses (a : Article) : Array Clause := Id.run do
   if a.deleted then return #[]
@@ -160,11 +173,12 @@ private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Ar
         | .note => continue
         | _ => terms := ix.references a paragraph i line.text terms
     let committee := ix.owner? a p prior c.effect
+    let organization := ix.officerBody? a p c.effect
     let declarations := e.declarationsFor p.label
     let sentenceMap := if c.items.isEmpty && c.condition.isNone && c.exceptWhen.isNone then
         SentenceMap.find? e p.label c.effect
       else none
-    out := out.push { c with context := { terms, committee }, declarations, sentenceMap }
+    out := out.push { c with context := { terms, committee, organization }, declarations, sentenceMap }
     -- 소위원회의 신설만으로 이 조의 ‘위원장’ 등을 하위 기관에 귀속시키지 않는다.
     let inferred := ix.advance a p prior
     let councils := declarations.filter fun d =>

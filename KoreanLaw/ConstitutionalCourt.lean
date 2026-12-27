@@ -1,3 +1,4 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 헌법재판소법 -/

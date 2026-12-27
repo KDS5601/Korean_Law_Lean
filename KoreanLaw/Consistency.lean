@@ -97,6 +97,7 @@ def Report.summary (r : Report) : String :=
 private inductive Scope where
   | general
   | committee (name : String)
+  | organization (name : String)
   | article (law : String) (main sub : Nat)
   deriving BEq, Hashable, Inhabited
 
@@ -107,7 +108,14 @@ private def target (c : Clause) (r : Ref) (s : String) : Scope × String :=
       | some x => Scope.committee x.name
       | none => .article r.code.title r.number.main r.number.sub
     (scope, role)
-  | none => (.general, s)
+  | none =>
+    match Terms.officerTerm? s with
+    | some (_, role) =>
+      let scope := match c.context.organization with
+        | some x => Scope.organization x.name
+        | none => .article r.code.title r.number.main r.number.sub
+      (scope, role)
+    | none => (.general, s)
 
 /-- 적용 조건, 예외, 용어의 근거, 직위의 소속, 대상 문구와 단위를 모두 보존한다. -/
 private structure Key where
@@ -190,6 +198,7 @@ private def readRule? (c : Clause) (origin : Ref) : Option Rule := do
     let terms := c.context.terms.filterMap fun t => do
       -- 위원회 약칭으로 식별한 소속은 이미 정식 명칭으로 대조한다.
       guard (!t.committeeName.any fun name => c.context.committee.any (·.name == name))
+      guard (!t.organizationName.any fun name => c.context.organization.any (·.name == name))
       return (t.source.code.title, t.source.seq, t.source.label, t.word)
     Key.mk c.condition c.exceptWhen terms scope role unit
   if let some (subject, unit, r) := numeric? c.effect false then
@@ -203,7 +212,7 @@ private def sameContext (a b : Rule) : Finding :=
     else
       (Kind.quantity, s!"{a.evidence} / {b.evidence} 두 범위에 공통된 자연수 값이 없습니다.")
   let reason := match a.key.scope with
-    | .committee name => s!"{name} · {reason}"
+    | .committee name | .organization name => s!"{name} · {reason}"
     | _ => reason
   { kind, first := a.origin, second := some b.origin, reason }
 

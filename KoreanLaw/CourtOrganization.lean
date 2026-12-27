@@ -7,6 +7,10 @@ namespace KoreanLaw.CourtOrganization
 
 -- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
 
+/-- 제20조의2. 설치 선언. -/
+def «설치».«사법정책연구원» : Institution .courtOrganization :=
+  ⟨"사법정책연구원", "제20조의2", .required, "사법제도 및 재판제도의 개선에 관한 연구를 하기 위하여 대법원에 사법정책연구원을 둔다."⟩
+
 /-- 제21조. 설치 선언. -/
 def «설치».«법원공무원교육원» : Institution .courtOrganization :=
   ⟨"법원공무원교육원", "제21조", .required, "법원직원ㆍ집행관 등의 연수 및 양성에 관한 사무를 관장하기 위하여 대법원에 법원공무원교육원을 둔다."⟩

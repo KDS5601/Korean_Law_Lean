@@ -1,4 +1,5 @@
 import KoreanLaw.Statutes
+import Lean.Meta.Closure
 import Lean.Elab.Term
 import Std.Data.HashMap.Basic
 
@@ -38,7 +39,15 @@ elab "collectDeclarations%" : term => do
       unless d.type.appArg!.isConstOf code do throwError "법령 불일치: {d.name}"
       entries := entries.push (mkApp2 (mkConst register) (mkConst code) (mkConst d.name))
     if !entries.isEmpty then groups := groups.push (← mkArrayLit ty entries.toList)
-  return ← mkArrayLit (← Meta.mkAppM ``Array #[ty]) groups.toList
+  -- mkArrayLit은 List.cons를 중첩한다. 법령 수만큼 식의 깊이가 늘지 않게
+  -- 64개 법령씩 별도 정의로 컴파일하고 원래 순서대로 한 번만 펼친다.
+  let groupTy ← mkAppM ``Array #[ty]
+  let batchTy ← mkAppM ``Array #[groupTy]
+  let mut batches := #[]
+  for start in [0:groups.size:64] do
+    let batch ← mkArrayLit groupTy (groups.extract start (start + 64)).toList
+    batches := batches.push (← mkAuxDefinition (← Elab.Term.mkAuxName `batch) batchTy batch)
+  mkAppM ``Array.flatten #[← mkArrayLit batchTy batches.toList]
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 4000000 in
