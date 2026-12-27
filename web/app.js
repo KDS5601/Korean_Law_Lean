@@ -167,7 +167,7 @@ function renderChecks(){
     '<p class="sub">Lean이 같은 조건에서 양립할 수 없는 규칙을 찾습니다. 모순 후보는 법령의 효력이나 적용 순위를 결정하지 않습니다.</p>'+
     '<section class="coverage" aria-label="전체 검사 범위"><h2>전체 검사 범위</h2><dl>'+
     [['삭제 제외 조문',report.articles],['비교 대상 규칙',report.rules],['비교한 규칙 쌍',report.pairs],['개별 Lean 명제',report.definitions]].map(([label,n])=>'<div><dt>'+label+'</dt><dd>'+fmt(n)+'</dd></div>').join('')+'</dl>'+
-    '<p>조건·예외와 비교 대상이 일치하는 규칙만 대조합니다. 검사 범위 밖의 모순은 남아 있을 수 있습니다.</p></section>'+
+    '<p>조건·예외와 비교 대상이 일치하는 규칙만 대조합니다. 위원의 임기를 비교할 때는 소속 위원회도 구분합니다. 검사 범위 밖의 모순은 남아 있을 수 있습니다.</p></section>'+
     '<div class="modes">'+scopes.map(([k,label,rows])=>'<button data-scope="'+k+'" class="'+(k===checks.scope?'active':'')+'" aria-pressed="'+(k===checks.scope)+'">'+label+' <small>'+fmt(rows.length)+'</small></button>').join('')+'</div>'+
     '<div class="filters checkFilters">'+lawSelect()+'<button id="clear">초기화</button></div>'+
     '<div class="resultTitle"><strong>모순 후보 '+fmt(results.length)+'건</strong>'+(pages>1?pageControls(page,pages):'')+'</div>'+
@@ -262,6 +262,7 @@ function showMore(type){
   $('moreTitle').textContent=type==='checks'?'Lean 모순 검사 기준':type==='method'?'번역 상태 표시 기준':l.name+' '+(type==='preamble'?'전문':'부칙')
   $('moreBody').innerHTML=type==='checks'?
     '<p><strong>조문 간</strong>에는 서로 다른 조의 규칙을 비교합니다. 적용 조건과 예외가 같고 행위 문구가 대응할 때 의무·허용과 금지의 충돌을 찾습니다. 수치는 대상 문구와 단위가 같고 두 범위에 공통된 자연수가 없을 때 표시합니다.</p>'+
+    '<p><strong>위원의 소속</strong>은 장·조 제목과 앞선 항의 위원회 명칭, 법령 안의 약칭을 통해 구분합니다. 예를 들어 중앙선거관리위원의 임기 6년과 학교도서관진흥위원의 임기 3년은 소속이 달라 충돌로 보지 않습니다. 소속을 찾지 못하면 같은 조 안에서만 비교합니다.</p>'+
     '<p><strong>조문 내부</strong>에는 한 조의 여러 항 사이의 충돌, 한 문장의 서로 어긋나는 수치 범위, 같은 적용 조건과 배제 조건을 표시합니다.</p>'+
     '<p><strong>개별 Lean 명제</strong>는 정의마다 독립적으로 검사합니다. 명제 자체, 전제 또는 전제와 결론을 함께 가정해 모순을 증명하고 Lean 커널이 확인한 경우에만 그 이유를 표시합니다.</p>'+
     '<p><strong>검사 범위</strong>에는 삭제되지 않은 본문이 들어갑니다. 문구 대조에서는 열거 항목이나 미분리 문장이 딸린 경우를 건너뜁니다. 문맥에 따라 같은 단어의 뜻이 달라지거나 표현이 다르면 오탐과 누락이 생길 수 있습니다. 전문·부칙과 법률의 우선순위는 검사하지 않습니다.</p>':

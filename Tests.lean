@@ -36,7 +36,53 @@ private def fixture (code : Code) (articles : Array Article) : Edition :=
 private def compareTwo (a b : String) : Report :=
   scan [fixture .civil #[article 1 a], fixture .commercial #[article 1 b]]
 
+private def checkCommitteeTargets : IO Unit := do
+  let cases : List (Code × Nat × Nat × String) := [
+    (.constitution, 114, 3, "중앙선거관리위원회"),
+    (.schoolLibraries, 8, 5, "학교도서관진흥위원회"),
+    (.internetAddresses, 16, 4, "인터넷주소분쟁조정위원회"),
+    (.animalProtection, 53, 5, "동물실험윤리위원회")]
+  let mut sources := []
+  for (code, n, p, name) in cases do
+    -- 동물보호법 제51조의 약칭 선언과 제52조의 별도 위원회도 함께 읽는다.
+    let source := fixture code ((edition code).articles.filter fun a =>
+      a.number.main == n || (code == .animalProtection && [51, 52].contains a.number.main))
+    sources := source :: sources
+    let other := fixture .civil #[article 1 s!"{name} 위원의 임기는 7년으로 한다."]
+    let result := scan [source, other]
+    check (result.findings.any fun f => f.kind == .quantity && f.first.code == code &&
+      f.first.number.main == n && f.first.paragraph == p && f.second.any (·.code == .civil) &&
+      f.reason.contains name) s!"{name}의 명시된 위원과 문맥상 위원의 임기 충돌"
+  check (scan sources).findings.isEmpty "서로 다른 네 위원회의 위원 임기"
+  let term := "위원의 임기는 3년으로 한다."
+  let longer := "위원의 임기는 6년으로 한다."
+  let forCommittee (n : Nat) (name text : String) : Article :=
+    { article n text with heading := s!"제{n}조({name}의 구성)" }
+  let first := forCommittee 1 "가위원회" term
+  check ((scan [fixture .civil #[first, forCommittee 2 "나위원회" longer]]).pairs == 0)
+    "한 법률 안에서도 소속이 다른 위원은 대조하지 않음"
+  check ((scan [fixture .civil #[first], fixture .commercial #[forCommittee 2 "가위원회" longer]]).findings.size == 1)
+    "다른 법률이 같은 위원회를 규율하는 경우"
+  check ((scan [fixture .civil #[first, forCommittee 2 "가위원회" "위원장의 임기는 6년으로 한다."]]).pairs == 0)
+    "같은 위원회의 위원과 위원장 구별"
+  let abbreviated := { article 1 "" with lines := #[
+    ⟨.paragraph 1, "① 가위원회(이하 “위원회”라 한다)를 둔다."⟩,
+    ⟨.paragraph 2, "② 위원회는 나위원회에 결과를 통보한다."⟩,
+    ⟨.paragraph 3, "③ 위원회의 " ++ longer⟩] }
+  check ((scan [fixture .civil #[abbreviated], fixture .commercial #[first]]).findings.size == 1)
+    "약칭으로 가리킨 소속과 통보 상대방 구별"
+  check ((compareTwo term longer).pairs == 0) "소속이 불명확한 위원의 조문 간 비교 방지"
+  let both := { article 1 "" with lines :=
+    #[⟨.paragraph 1, "① " ++ term⟩, ⟨.paragraph 2, "② " ++ longer⟩] }
+  check ((scan [fixture .civil #[both]]).findings.any (·.internal)) "같은 조의 위원 임기 충돌"
+  let publish := forCommittee 1 "가위원회" "위원은 결과를 공개하여야 한다."
+  let forbid := "위원은 결과를 공개할 수 없다."
+  check ((scan [fixture .civil #[publish, forCommittee 2 "나위원회" forbid]]).pairs == 0 &&
+    (scan [fixture .civil #[publish, forCommittee 2 "가위원회" forbid]]).findings.size == 1)
+    "위원의 행위 규칙에도 소속을 적용"
+
 def checks : IO Unit := do
+  checkCommitteeTargets
   let action := "기관은 결과를 공개하여야 한다."
   let ban := "기관은 결과를 공개하여서는 아니 된다."
   let conflict := compareTwo action ban
@@ -44,13 +90,13 @@ def checks : IO Unit := do
     conflict.findings[0]!.kind == .action) "다른 법률의 의무와 금지"
   check ((compareTwo "담당자는 열람할 수 있다." "담당자는 열람할 수 없다.").findings.size == 1)
     "명시적 허용과 금지"
-  let upper := "위원 수는 10명 이하로 한다."
-  check ((compareTwo upper "위원 수는 11명 이상으로 한다.").findings.size == 1) "수치 충돌"
-  check ((compareTwo upper "위원 수는 10명 이상으로 한다.").findings.isEmpty) "등호 경계"
+  let upper := "심사위원회의 위원 수는 10명 이하로 한다."
+  check ((compareTwo upper "심사위원회 위원 수는 11명 이상으로 한다.").findings.size == 1) "수치 충돌"
+  check ((compareTwo upper "심사위원회 위원 수는 10명 이상으로 한다.").findings.isEmpty) "등호 경계"
   for (a, b) in [(action, action), (action, "기관은 결과를 공개할 수 있다."),
       (action, "위원은 결과를 공개할 수 없다."), ("필요한 경우에는 " ++ action, ban),
       (action ++ " 다만, 비공개인 경우에는 그러하지 아니하다.", ban),
-      (upper, "직원 수는 11명 이상으로 한다."), (upper, "위원 수는 11회 이상으로 한다."),
+      (upper, "심사위원회의 직원 수는 11명 이상으로 한다."), (upper, "심사위원회 위원 수는 11회 이상으로 한다."),
       ("대상은 법률로 정한다.", "제1조를 준용한다.")] do
     check (compareTwo a b).findings.isEmpty "다른 적용 문맥 또는 양립 가능한 조건"
   let paragraph : Article := { article 1 "" with lines :=
