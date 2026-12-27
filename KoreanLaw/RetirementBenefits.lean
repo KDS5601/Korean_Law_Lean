@@ -19,7 +19,7 @@ abbrev amendment (unfavorable heard consented : Prop) : Prop :=
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제14호. 정의 중 ‘100명 미만’. -/
+/-- 제2조제14호. ‘중소기업퇴직연금기금제도’의 정의 중 ‘100명 미만’. -/
 abbrev bound2i14 (people : Nat) : Prop :=
   people < 100
 

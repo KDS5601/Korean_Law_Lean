@@ -6,15 +6,15 @@ namespace KoreanLaw.NationalPension
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제3조제1항제4호. 정의 등 중 ‘매년’의 주기. -/
+/-- 제3조제1항제4호. ‘평균소득월액’의 정의 중 ‘매년’의 주기. -/
 abbrev annual3p1i4 (years : Nat) : Prop :=
   years = 1
 
-/-- 제3조제1항제19호. 정의 등 중 ‘18세 미만’. -/
+/-- 제3조제1항제19호. ‘가입대상기간’의 정의 중 ‘18세 미만’. -/
 abbrev bound3p1i19 (age : Nat) : Prop :=
   age < 18
 
-/-- 제3조제1항제19호. 정의 등 중 ‘18세 미만’. -/
+/-- 제3조제1항제19호. ‘가입대상기간’의 정의 중 ‘18세 미만’. -/
 abbrev bound3p1i19n2 (age : Nat) : Prop :=
   age < 18
 

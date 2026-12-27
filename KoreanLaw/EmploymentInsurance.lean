@@ -6,7 +6,7 @@ namespace KoreanLaw.EmploymentInsurance
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제6호. 정의 중 ‘1개월 미만’. -/
+/-- 제2조제6호. ‘일용근로자’의 정의 중 ‘1개월 미만’. -/
 abbrev bound2i6 (months : Nat) : Prop :=
   months < 1
 

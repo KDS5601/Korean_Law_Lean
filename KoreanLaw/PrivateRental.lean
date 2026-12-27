@@ -10,15 +10,15 @@ abbrev changeReport (registered intendsChange minorChange reported : Prop) : Pro
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제4호. 정의 중 ‘10년 이상’. -/
+/-- 제2조제4호. ‘공공지원민간임대주택’의 정의 중 ‘10년 이상’. -/
 abbrev bound2i4 (years : Nat) : Prop :=
   years ≥ 10
 
-/-- 제2조제5호. 정의 중 ‘10년 이상’. -/
+/-- 제2조제5호. ‘장기일반민간임대주택’의 정의 중 ‘10년 이상’. -/
 abbrev bound2i5 (years : Nat) : Prop :=
   years ≥ 10
 
-/-- 제2조제6호의2. 정의 중 ‘6년 이상’. -/
+/-- 제2조제6호의2. ‘단기민간임대주택’의 정의 중 ‘6년 이상’. -/
 abbrev bound2i6s2 (years : Nat) : Prop :=
   years ≥ 6
 

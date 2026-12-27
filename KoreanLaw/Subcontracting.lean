@@ -37,15 +37,15 @@ abbrev anyItem2p13 (item1 item2 item3 item4 item5 : Prop) : Prop :=
 abbrev anyItem2p14 (item1 item2 item3 item4 : Prop) : Prop :=
   item1 ∨ item2 ∨ item3 ∨ item4
 
-/-- 제2조제16항. 정의 중 ‘100분의 10 이상’. -/
+/-- 제2조제16항. ‘주요 원재료’의 정의 중 ‘100분의 10 이상’. -/
 abbrev ratio2p16 (part base : Nat) : Prop :=
   0 < base ∧ 100 * part ≥ 10 * base
 
-/-- 제2조제17항. 정의 중 ‘100분의 10 이상’. -/
+/-- 제2조제17항. ‘주요 에너지’의 정의 중 ‘100분의 10 이상’. -/
 abbrev ratio2p17 (part base : Nat) : Prop :=
   0 < base ∧ 100 * part ≥ 10 * base
 
-/-- 제2조제18항. 정의 중 ‘100분의 10 이내’. -/
+/-- 제2조제18항. ‘하도급대금 연동’의 정의 중 ‘100분의 10 이내’. -/
 abbrev ratio2p18 (part base : Nat) : Prop :=
   0 < base ∧ 100 * part ≤ 10 * base
 

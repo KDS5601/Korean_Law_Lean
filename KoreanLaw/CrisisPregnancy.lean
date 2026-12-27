@@ -6,7 +6,7 @@ namespace KoreanLaw.CrisisPregnancy
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호. 정의 중 ‘6개월 미만’. -/
+/-- 제2조제1호. ‘위기임산부’의 정의 중 ‘6개월 미만’. -/
 abbrev bound2i1 (months : Nat) : Prop :=
   months < 6
 

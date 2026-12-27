@@ -6,7 +6,7 @@ namespace KoreanLaw.EnvironmentalHealth
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제7호. 정의 중 ‘13세 미만’. -/
+/-- 제2조제7호. ‘어린이’의 정의 중 ‘13세 미만’. -/
 abbrev bound2i7 (age : Nat) : Prop :=
   age < 13
 

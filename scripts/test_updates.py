@@ -113,6 +113,18 @@ class RuleTest(unittest.TestCase):
         self.assertIn("item1 ∨ item1s2", blocks[0])
         self.assertNotIn("item2", blocks[0])
 
+    def test_definition_names_on_partial_rules(self):
+        source = '''  ⟨⟨2, 0⟩, false, "", "제2조(정의)", #[
+    ⟨.body, "이 법에서 사용하는 용어의 뜻은 다음과 같다."⟩,
+    ⟨.item ⟨1, 0⟩, "1. “아동”이란 18세 미만인 사람을 말한다."⟩,
+    ⟨.item ⟨1, 2⟩, "1의2. “청년”이란 19세 이상 34세 이하인 사람을 말한다."⟩]⟩'''
+        child, youth = rules.blocks(source)
+        self.assertIn("제2조제1호. ‘아동’의 정의 중 ‘18세 미만’", child)
+        self.assertIn("제2조제1호의2. ‘청년’의 정의 중 ‘19세 이상 34세 이하’", youth)
+        self.assertEqual(rules.condition_label("정의", '6. "가족" 또는 "유족"이란 사람'),
+                         "‘가족’ 또는 ‘유족’의 정의")
+        self.assertEqual(rules.condition_label("조정의 신청", '“신청자”는 20세'), "조정의 신청")
+
     def test_units(self):
         text = "3천만원 이하, 4분의 1 이상, 5년마다, 1억 2천만원 이하, 1년 6개월 이하"
         self.assertEqual([item[-1] for item in rules.local_rules("", text)],

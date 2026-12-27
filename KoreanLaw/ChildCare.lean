@@ -6,7 +6,7 @@ namespace KoreanLaw.ChildCare
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호. 정의 중 ‘12세 이하’. -/
+/-- 제2조제1호. ‘아이’의 정의 중 ‘12세 이하’. -/
 abbrev bound2i1 (age : Nat) : Prop :=
   age ≤ 12
 

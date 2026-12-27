@@ -10,7 +10,7 @@ abbrev mayWithdraw (consented surgeryStarted : Prop) : Prop :=
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제4조제6호. 정의 중 ‘14세 미만’. -/
+/-- 제4조제6호. ‘가족’ 또는 ‘유족’의 정의 중 ‘14세 미만’. -/
 abbrev bound4i6 (age : Nat) : Prop :=
   age < 14
 

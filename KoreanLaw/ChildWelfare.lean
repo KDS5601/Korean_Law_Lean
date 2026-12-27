@@ -14,7 +14,7 @@ abbrev guardianDuty (physicalPain mentalPain : Prop) : Prop :=
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제3조제1호. 정의 중 ‘18세 미만’. -/
+/-- 제3조제1호. ‘아동’의 정의 중 ‘18세 미만’. -/
 abbrev bound3i1 (age : Nat) : Prop :=
   age < 18
 

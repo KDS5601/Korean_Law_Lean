@@ -23,6 +23,11 @@ def attach_definitions(law):
         a["code"] = (a.get("code", "") + "\n\n" + block[0]).strip()
     for a in articles.values():
         for c in a["clauses"]:
+            for ref in c.get("refs", []):
+                target = articles[ref["num"]]
+                if (target["deleted"] or not 0 <= ref["i"] < len(target["lines"])
+                        or not ref["label"].startswith(ref["num"])):
+                    raise ValueError((module, a["num"], ref))
             original = a["lines"][c["i"]]
             if (c["n"] and ord(original[0]) - ord("①") + 1 != c["n"]) or not c["effect"]:
                 raise ValueError((module, a["num"], c))
@@ -37,9 +42,7 @@ groups = json.loads(Path(__file__).with_name("editions.json").read_text(encoding
 catalog = {row[0]: (group, row) for group, rows in groups.items() for row in rows}
 if len(catalog) != sum(map(len, groups.values())) or set(catalog) != set(TITLES):
     raise ValueError("Check editions.json and Code.title")
-subprocess.run(["lake", "build", "KoreanLaw.Checked"], cwd=ROOT, check=True)
-export = subprocess.check_output(["lake", "env", "lean", "--run", "scripts/Export.lean"],
-                                 cwd=ROOT, encoding="utf-8")
+export = subprocess.check_output(["lake", "exe", "exportReader"], cwd=ROOT, encoding="utf-8")
 laws = [json.loads(line) for line in export.splitlines()]
 report = laws.pop()
 for law in laws:

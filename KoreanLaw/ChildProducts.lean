@@ -6,11 +6,11 @@ namespace KoreanLaw.ChildProducts
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호. 정의 중 ‘13세 이하’. -/
+/-- 제2조제1호. ‘어린이제품’의 정의 중 ‘13세 이하’. -/
 abbrev bound2i1 (age : Nat) : Prop :=
   age ≤ 13
 
-/-- 제2조제1호. 정의 중 ‘13세 이하’. -/
+/-- 제2조제1호. ‘어린이제품’의 정의 중 ‘13세 이하’. -/
 abbrev bound2i1n2 (age : Nat) : Prop :=
   age ≤ 13
 

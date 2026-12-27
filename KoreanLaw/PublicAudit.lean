@@ -6,7 +6,7 @@ namespace KoreanLaw.PublicAudit
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제4호. 정의 중 ‘100명 미만’. -/
+/-- 제2조제4호. ‘공공기관’의 정의 중 ‘100명 미만’. -/
 abbrev bound2i4 (people : Nat) : Prop :=
   people < 100
 

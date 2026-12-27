@@ -10,11 +10,11 @@ abbrev certificate (mandatory temporary issuedToRecipient issuedToRepresentative
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제3호. 정의 중 ‘24시간 이내’. -/
+/-- 제2조제3호. ‘제2급감염병’의 정의 중 ‘24시간 이내’. -/
 abbrev bound2i3 (hours : Nat) : Prop :=
   hours ≤ 24
 
-/-- 제2조제4호. 정의 중 ‘24시간 이내’. -/
+/-- 제2조제4호. ‘제3급감염병’의 정의 중 ‘24시간 이내’. -/
 abbrev bound2i4 (hours : Nat) : Prop :=
   hours ≤ 24
 

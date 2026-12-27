@@ -10,15 +10,15 @@ abbrev corporateForm (operatesBank isCorporation : Prop) : Prop :=
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1항제3호. 정의 중 ‘1년 이내’. -/
+/-- 제2조제1항제3호. ‘상업금융업무’의 정의 중 ‘1년 이내’. -/
 abbrev bound2p1i3 (years : Nat) : Prop :=
   years ≤ 1
 
-/-- 제2조제1항제3호. 정의 중 ‘1년 이상 3년 이내’. -/
+/-- 제2조제1항제3호. ‘상업금융업무’의 정의 중 ‘1년 이상 3년 이내’. -/
 abbrev bound2p1i3n2 (years : Nat) : Prop :=
   years ≥ 1 ∧ years ≤ 3
 
-/-- 제2조제1항제4호. 정의 중 ‘1년 이상’. -/
+/-- 제2조제1항제4호. ‘장기금융업무’의 정의 중 ‘1년 이상’. -/
 abbrev bound2p1i4 (years : Nat) : Prop :=
   years ≥ 1
 

@@ -6,15 +6,15 @@ namespace KoreanLaw.LongTermCare
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호. 정의 중 ‘65세 이상’. -/
+/-- 제2조제1호. ‘노인등’의 정의 중 ‘65세 이상’. -/
 abbrev bound2i1 (age : Nat) : Prop :=
   age ≥ 65
 
-/-- 제2조제1호. 정의 중 ‘65세 미만’. -/
+/-- 제2조제1호. ‘노인등’의 정의 중 ‘65세 미만’. -/
 abbrev bound2i1n2 (age : Nat) : Prop :=
   age < 65
 
-/-- 제2조제2호. 정의 중 ‘6개월 이상’. -/
+/-- 제2조제2호. ‘장기요양급여’의 정의 중 ‘6개월 이상’. -/
 abbrev bound2i2 (months : Nat) : Prop :=
   months ≥ 6
 

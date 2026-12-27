@@ -1,0 +1,269 @@
+import KoreanLaw.Source.Types
+import Std.Data.HashMap.Basic
+
+/-! 시행본 안에서 정의와 약칭의 근거를 찾는다. 정의의 단서나 인용 법률을
+임의로 줄이거나, 이름이 같은 다른 법의 정의로 보충하지 않는다. -/
+
+namespace KoreanLaw
+
+/-- 문장과 함께 보관하는 근거. line은 조문 원문 안의 0부터 시작하는 줄 번호이다. -/
+structure Provision where
+  code : Code
+  seq : Nat
+  number : Number
+  paragraph : Nat
+  item : Option Number
+  line : Nat
+  text : String
+  subitem : String := ""
+  deriving Repr, Inhabited
+
+def Provision.label (p : Provision) : String :=
+  p.number.label ++ (if p.paragraph == 0 then "" else s!"제{p.paragraph}항") ++
+    (match p.item with
+    | none => ""
+    | some n => s!"제{n.main}호" ++ (if n.sub == 0 then "" else s!"의{n.sub}")) ++ p.subitem
+
+inductive TermKind where
+  | definition | alias
+  deriving Repr, BEq, Inhabited
+
+structure TermUse where
+  word : String
+  kind : TermKind
+  source : Provision
+  committeeName : Option String := none
+  deriving Repr, Inhabited
+
+/-- 약칭의 철자만으로 정식 명칭을 추측하지 않는다. 소속은 별도로 기록한다. -/
+structure Committee where
+  name : String
+  source : Provision
+  deriving Repr, Inhabited
+
+structure TranslationContext where
+  terms : Array TermUse := #[]
+  committee : Option Committee := none
+  deriving Repr, Inhabited
+
+namespace Terms
+
+private inductive Scope where
+  | law | chapter (path : String) | article | paragraph
+  deriving Inhabited
+
+private structure Entry where
+  term : TermUse
+  scope : Scope
+  deriving Inhabited
+
+structure Index where
+  private entries : Std.HashMap Char (List Entry) := {}
+
+private def hangul (c : Char) : Bool := '가' ≤ c && c ≤ '힣'
+private def wordChar (c : Char) : Bool := hangul c || c.isAlphanum
+
+private def chapter? (a : Article) : Option String := do
+  let levels := a.path.splitOn " / "
+  let i ← levels.findIdx? fun level => (level.takeWhile (!·.isWhitespace)).contains "장"
+  return String.intercalate " / " (levels.take (i + 1))
+
+private def scope? (a : Article) : String → Option Scope
+  | "" | "이 법에서" | "본법에서" => some .law
+  | "이 장에서" => (chapter? a).map .chapter
+  | "이 조에서" => some .article
+  | "이 항에서" => some .paragraph
+  | _ => none
+
+private def Index.add (ix : Index) (t : TermUse) (scope : Scope) : Index :=
+  if t.word.isEmpty then ix else
+    let k := t.word.front
+    ⟨ix.entries.insert k (⟨t, scope⟩ :: ix.entries.getD k [])⟩
+
+/-- 따옴표 안에 약칭 선언이 들어가는 ‘정식명(이하 "약칭"이라 한다)’도 처리한다. -/
+private def definition? (a : Article) (s : String) (defaultScope : Option Scope) :
+    Option (List String × Scope) := do
+  -- 민법 제98조 등의 구식 정의 구문. 수식어가 붙은 문장은 추정하지 않는다.
+  if s.startsWith "본법에서 " then
+    let [name, _] := (s.dropPrefix "본법에서 ").toString.splitOn "라 함은 " | none
+    guard (name.toList.all hangul)
+    return ([(name.dropSuffix "이").toString], .law)
+  let before :: name :: rest :: more := s.splitOn "\"" | none
+  let intro := (before.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳') ||
+    c.isDigit || c == '의' || c == '.').trimAscii.toString
+  let scope ← if intro.isEmpty then defaultScope else scope? a intro
+  let (words, tail) ← if name.endsWith "(이하 " then do
+      let close :: tail :: _ := more | none
+      guard (close.endsWith "라 한다)")
+      pure ([(name.dropSuffix "(이하 ").toString], tail)
+    else if rest == " 또는 " then do
+      let other :: tail :: _ := more | none
+      pure ([name, other], tail)
+    else pure ([name], rest)
+  guard (["이란 ", "란 ", "이라 함은 ", "라 함은 "].any (tail.startsWith ·) ||
+    (defaultScope.isSome && (tail.startsWith "은 " || tail.startsWith "는 ") &&
+      tail.contains "말한다."))
+  return (words, scope)
+
+private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultScope : Option Scope) :
+    Index := Id.run do
+  let text := (p.text.replace "“" "\"").replace "”" "\""
+  let mut out := ix
+  if let some (words, scope) := definition? a text defaultScope then
+    for word in words do
+      out := out.add { word, kind := .definition, source := p } scope
+  let parts := text.splitOn "(이하 "
+  for before in parts, after in parts.drop 1 do
+    let region :: alias :: close :: _ := after.splitOn "\"" | continue
+    let some scope := scope? a region.trimAscii.toString | continue
+    unless close.startsWith "이라 한다)" || close.startsWith "라 한다)" do continue
+    let full := (before.takeEndWhile hangul).toString
+    let committeeName := if alias.endsWith "위원회" && full.endsWith "위원회" &&
+        full != "위원회" then some full else none
+    out := out.add { word := alias, kind := .alias, source := p, committeeName } scope
+  return out
+
+/-- 정의는 조문 순서에 독립적이다. 약칭의 적용 시작점은 조회할 때 확인한다. -/
+def index (e : Edition) : Index := Id.run do
+  let mut ix : Index := {}
+  for a in e.articles do
+    if a.deleted then continue
+    let mut paragraph := 0
+    let mut item := none
+    let mut letter := ""
+    let mut defaultScope := if ["(정의", "의 정의", "용어의 뜻", "(定義"].any (a.heading.contains ·)
+      then some Scope.law else none
+    for l in a.lines, i in [:a.lines.size] do
+      match l.part with
+      | .note => continue
+      | .body | .paragraph _ =>
+        paragraph := match l.part with | .paragraph n => n | _ => 0
+        item := none
+        letter := ""
+      | .item n =>
+        item := some n
+        letter := ""
+      | .subitem s => letter := s ++ "목"
+      | .detail _ => pure ()
+      if l.text.contains "사용하는 용어" then
+        let intro := (l.text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳')).toString
+        defaultScope := scope? a ((intro.splitOn "사용하는 용어").headD "").trimAscii.toString
+      unless l.text.contains "“" || l.text.contains "\"" || l.text.startsWith "본법에서 " do continue
+      let sub := match l.part with | .detail n => letter ++ s!"{n})" | _ => letter
+      ix := ix.declare a ⟨e.code, e.seq, a.number, paragraph, item, i, l.text, sub⟩ defaultScope
+  return ix
+
+private def Entry.applies (d : Entry) (a : Article) (paragraph line : Nat) : Bool := Id.run do
+  let p := d.term.source
+  if d.term.kind == .alias && !(p.number.lt a.number || (p.number == a.number && p.line < line)) then
+    return false
+  return match d.scope with
+    | .law => true
+    | .chapter path => chapter? a == some path
+    | .article => p.number == a.number
+    | .paragraph => p.number == a.number && p.paragraph == paragraph
+
+private def boundary (s : String.Slice) : Bool :=
+  s.isEmpty || !wordChar s.front ||
+    ["은", "는", "이", "가", "을", "를", "의", "에", "와", "과", "도", "만", "인", "으로", "로",
+     "에게", "에게는", "에게도", "에게서", "에만", "에서", "에는", "에도", "에서는", "으로서",
+     "로서", "으로부터", "로부터", "이나", "나", "이거나", "이라도", "이라면", "이면", "이란",
+     "란", "이었을", "부터", "까지", "으로는", "로는"].contains (s.takeWhile wordChar).toString
+
+/-- 긴 용어 우선, 같은 용어는 좁은 범위 우선. 동순위 정의가 겹치면 추측하지 않는다. -/
+private def Index.resolve? (ix : Index) (a : Article) (paragraph line : Nat) (s : String.Slice) :
+    Option TermUse := Id.run do
+  let mut best := none
+  let mut rank := 0
+  for d in ix.entries.getD s.front [] do
+    let word := d.term.word
+    unless s.startsWith word && boundary (s.dropPrefix word) && d.applies a paragraph line do continue
+    let priority := match d.scope with
+      | .law => 0 | .chapter _ => 1 | .article => 2 | .paragraph => 3
+    let r := 4 * word.length + priority
+    if r > rank then
+      best := some d.term
+      rank := r
+    else if r == rank then
+      best := none
+  return best
+
+/-- 완전한 어절과 조사만 인정한다. ‘학교도서관’에서 ‘학교’를 따로 찾지 않는다. -/
+def Index.references (ix : Index) (a : Article) (paragraph line : Nat) (text : String)
+    (initial : Array TermUse := #[]) : Array TermUse := Id.run do
+  let mut hits := initial
+  let mut rest := text.toSlice
+  while !rest.isEmpty do
+    rest := rest.dropWhile fun c => !wordChar c && c != '「' && c != '('
+    -- 새 약칭을 선언하는 따옴표 안의 말은 바깥 범위의 약칭을 사용한 것이 아니다.
+    if rest.startsWith "(이하 " then
+      rest := (rest.dropWhile (· != ')')).drop 1
+      continue
+    if rest.startsWith "(" then
+      rest := rest.drop 1
+      continue
+    if rest.startsWith "「" then
+      rest := (rest.dropWhile (· != '」')).drop 1
+      continue
+    if rest.isEmpty then break
+    if let some t := ix.resolve? a paragraph line rest then
+      if (t.source.number != a.number || t.source.line != line) &&
+          !hits.any (·.word == t.word) then
+        hits := hits.push t
+      rest := rest.dropPrefix t.word
+    rest := rest.dropWhile wordChar
+  return hits
+
+private def namedCommittee? (text : String) : Option String := do
+  let before :: _ :: _ := text.splitOn "위원회" | none
+  let stem := before.takeEndWhile hangul
+  guard !stem.isEmpty
+  return stem.toString ++ "위원회"
+
+private def Index.committee (ix : Index) (a : Article) (p : Provision) (name : String) : Committee :=
+  if let some t := ix.resolve? a p.paragraph p.line name.toSlice then
+    if let some full := t.committeeName then ⟨full, t.source⟩ else ⟨name, p⟩
+  else ⟨name, p⟩
+
+def Index.beginArticle (ix : Index) (e : Edition) (a : Article) : Option Committee := do
+  let name ← namedCommittee? a.heading <|> namedCommittee? a.path
+  return ix.committee a ⟨e.code, e.seq, a.number, 0, none, 0, a.heading, ""⟩ name
+
+/-- 단순 통보·의견 조회의 상대방은 다음 항 위원의 소속이 아니다. -/
+def Index.advance (ix : Index) (a : Article) (p : Provision) (prior : Option Committee) :
+    Option Committee := Id.run do
+  let text := p.text
+  let some name := namedCommittee? text | return prior
+  let start := text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳')
+  if start.startsWith (name ++ "는") || start.startsWith (name ++ "의 위원") ||
+      text.contains (name ++ "를 둔다") || text.contains (name ++ "를 설치") ||
+      text.contains (name ++ "(이하 ") then
+    return some (ix.committee a p name)
+  return prior
+
+private def memberRole (s : String) : Bool :=
+  !s.startsWith "위원회" && (s.startsWith "위원" || s.startsWith "부위원장" ||
+    s.startsWith "위촉위원" || s.startsWith "상임위원" || s.startsWith "비상임위원")
+
+/-- 명시한 위원회와 직위를 분리한다. 직위만 쓰면 소속은 문맥에서 찾는다. -/
+def member? (s : String) : Option (Option String × String) := do
+  if memberRole s then return (none, s)
+  guard (s.contains "위원회")
+  let first := s.takeWhile (!·.isWhitespace)
+  let name := (first.dropSuffix "의").toString
+  let role := (s.dropPrefix first).trimAscii.toString
+  guard (name.endsWith "위원회" && memberRole role)
+  return (some name, role)
+
+def Index.owner? (ix : Index) (a : Article) (p : Provision) (prior : Option Committee)
+    (effect : String) : Option Committee := do
+  let (explicit, _) ← member? effect
+  let some name := explicit | prior
+  if name == "위원회" then
+    if let some prior := prior then return prior
+    let t ← ix.resolve? a p.paragraph p.line name.toSlice
+    return ⟨← t.committeeName, t.source⟩
+  return ix.committee a p name
+
+end Terms
+end KoreanLaw

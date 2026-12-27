@@ -6,15 +6,15 @@ namespace KoreanLaw.StartupSupport
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제11호. 정의 중 ‘39세 이하’. -/
+/-- 제2조제11호. ‘청년창업기업’의 정의 중 ‘39세 이하’. -/
 abbrev bound2i11 (age : Nat) : Prop :=
   age ≤ 39
 
-/-- 제2조제12호. 정의 중 ‘39세 이하’. -/
+/-- 제2조제12호. ‘예비청년창업자’의 정의 중 ‘39세 이하’. -/
 abbrev bound2i12 (age : Nat) : Prop :=
   age ≤ 39
 
-/-- 제2조제13호. 정의 중 ‘40세 이상’. -/
+/-- 제2조제13호. ‘중장년창업기업’의 정의 중 ‘40세 이상’. -/
 abbrev bound2i13 (age : Nat) : Prop :=
   age ≥ 40
 

@@ -36,6 +36,73 @@ private def fixture (code : Code) (articles : Array Article) : Edition :=
 private def compareTwo (a b : String) : Report :=
   scan [fixture .civil #[article 1 a], fixture .commercial #[article 1 b]]
 
+private def checkTranslationContext : IO Unit := do
+  let get (code : Code) (n : Nat) (sub := 0) (i := 0) : IO Clause := do
+    let some c := ((edition code).translate? n sub).bind (·[i]?)
+      | throw (IO.userError s!"{code.title} {n} 번역 누락")
+    return c
+  -- 목적 조문보다 뒤에 있는 정의를 적용하고 각 법의 단서를 보존한다.
+  for (code, label, exception) in [(Code.youth, "제3조제1호", "다른 법률에서"),
+      (.youthProtection, "제2조제1호", "1월 1일")] do
+    let c ← get code 1
+    check (c.context.terms.any fun t => t.kind == .definition && t.word == "청소년" &&
+      t.source.code == code && t.source.seq == (edition code).seq &&
+      t.source.label == label && t.source.text.contains exception) s!"{code.title} 청소년 정의"
+  let c ← get .schoolLibraries 8
+  check (c.context.terms.map (·.word) == #["학교도서관"]) "학교와 학교도서관의 경계"
+  let staffing ← get .schoolLibraries 12 0 1
+  check (staffing.context.terms.map (·.source.label) ==
+    #["제2조제2호", "제2조제4호", "제2조제5호", "제2조제6호"]) "나열된 자격의 정의"
+  let privacy ← get .personalInformation 28 2
+  check (privacy.context.terms.any fun t => t.kind == .alias && t.word == "가명정보" &&
+    t.source.label == "제2조제1호다목") "목에서 선언한 약칭"
+  let civil ← get .civil 99 0 1
+  check (civil.context.terms.any fun t => t.word == "물건" && t.source.label == "제98조")
+    "따옴표가 없는 정의"
+
+  let definition := fun text => { article 2 "" with heading := "제2조(정의)", lines := #[
+    ⟨.paragraph 1, "① 이 법에서 사용하는 용어의 뜻은 다음과 같다."⟩,
+    ⟨.item ⟨1, 2⟩, "1의2. “보호자”란 " ++ text ++ "를 말한다."⟩] }
+  let duty := article 3 "보호자는 기록을 공개하여야 한다."
+  let ban := article 4 "보호자는 기록을 공개할 수 없다."
+  let first := fixture .civil #[definition "친권자", duty]
+  let other := fixture .commercial #[definition "양육자", ban]
+  check ((scan [first, other]).pairs == 0) "서로 다르게 정의한 보호자"
+  check ((scan [{ first with articles := first.articles.push ban }]).findings.size == 1)
+    "같은 정의의 보호자에게 적용되는 의무와 금지"
+  let both := fixture .civil #[definition "친권자",
+    article 3 "보호자인 경우에는 공개하여야 한다. 다만, 보호자가 부재한 경우에는 그러하지 아니하다."]
+  let c := both.translate[1]![0]!
+  check (c.condition.isSome && c.exceptWhen.isSome && c.context.terms.size == 1 &&
+    c.context.terms[0]!.source.label == "제2조제1항제1호의2") "조건과 단서의 정의 근거"
+  let deleted := fixture .civil #[{ definition "친권자" with deleted := true }, duty]
+  check (deleted.translate[1]![0]!.context.terms.isEmpty) "삭제된 정의 제외"
+  let limited := fixture .civil #[article 1 "센터는 기록을 공개한다.",
+    { article 2 "" with lines := #[
+      ⟨.paragraph 1, "① 가센터(이하 이 조에서 “센터”라 한다)를 둔다."⟩,
+      ⟨.paragraph 2, "② 센터의 장은 기록을 공개한다."⟩] },
+    article 3 "센터의 장은 기록을 공개한다."]
+  let cs := limited.translate
+  check (cs[0]![0]!.context.terms.isEmpty && cs[1]![1]!.context.terms.any (fun t =>
+    t.kind == .alias && t.source.label == "제2조제1항") && cs[2]![0]!.context.terms.isEmpty)
+    "약칭의 시작점과 이 조에서 한정"
+  let localNames := fixture .civil #[
+    { article 1 "의견수렴기관(이하 이 장에서 “기관”이라 한다)을 둔다." with path := "제1장 총칙" },
+    { article 2 "" with path := "제1장 총칙 / 제1절 운영", lines := #[
+      ⟨.paragraph 1, "① 조사기관(이하 이 항에서 “기관”이라 한다)은 다음 각 호를 기록한다."⟩,
+      ⟨.item ⟨1, 0⟩, "1. 기관의 명칭"⟩, ⟨.paragraph 2, "② 기관은 기록을 공개한다."⟩] },
+    { article 3 "기관은 기록을 공개한다." with path := "제2장 업무" }]
+  let cs := localNames.translate
+  check (cs[1]![0]!.context.terms.map (·.source.label) == #["제2조제1항"] &&
+    cs[1]![1]!.context.terms.any (·.source.label == "제1조") && cs[2]![0]!.context.terms.isEmpty)
+    "이 항의 약칭은 소속 호에서 쓰고 다음 항부터는 이 장의 약칭으로 복귀"
+  let law := fixture .civil #[article 1 "센터는 기록을 공개한다.",
+    article 2 "가센터(이하 “센터”라 한다)를 둔다.", article 3 "센터의 장은 기록을 공개한다.",
+    article 4 "나센터(이하 “센터”라 한다)를 둔다.", article 5 "센터의 장은 기록을 공개한다."]
+  let cs := law.translate
+  check (cs[0]![0]!.context.terms.isEmpty && cs[2]![0]!.context.terms.size == 1 &&
+    cs[4]![0]!.context.terms.isEmpty) "약칭을 소급하거나 모호한 약칭을 추측하지 않음"
+
 private def checkCommitteeTargets : IO Unit := do
   let cases : List (Code × Nat × Nat × String) := [
     (.constitution, 114, 3, "중앙선거관리위원회"),
@@ -47,6 +114,9 @@ private def checkCommitteeTargets : IO Unit := do
     -- 동물보호법 제51조의 약칭 선언과 제52조의 별도 위원회도 함께 읽는다.
     let source := fixture code ((edition code).articles.filter fun a =>
       a.number.main == n || (code == .animalProtection && [51, 52].contains a.number.main))
+    let cs := (source.translate? n).getD #[]
+    check (cs.any fun c => c.original.part == .paragraph p &&
+      c.context.committee.any (·.name == name)) s!"번역 단계의 {name} 위원 소속"
     sources := source :: sources
     let other := fixture .civil #[article 1 s!"{name} 위원의 임기는 7년으로 한다."]
     let result := scan [source, other]
@@ -82,6 +152,7 @@ private def checkCommitteeTargets : IO Unit := do
     "위원의 행위 규칙에도 소속을 적용"
 
 def checks : IO Unit := do
+  checkTranslationContext
   checkCommitteeTargets
   let action := "기관은 결과를 공개하여야 한다."
   let ban := "기관은 결과를 공개하여서는 아니 된다."

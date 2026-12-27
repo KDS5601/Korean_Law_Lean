@@ -6,7 +6,7 @@ namespace KoreanLaw.LifeSustainingTreatment
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제9호. 정의 중 ‘19세 이상’. -/
+/-- 제2조제9호. ‘사전연명의료의향서’의 정의 중 ‘19세 이상’. -/
 abbrev bound2i9 (age : Nat) : Prop :=
   age ≥ 19
 

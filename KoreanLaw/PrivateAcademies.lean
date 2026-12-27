@@ -10,15 +10,15 @@ abbrev privateTutoring (schoolTeacher excludedLecturer tutorsPrivately : Prop) :
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호. 정의 중 ‘30일 이상’. -/
+/-- 제2조제1호. ‘학원’의 정의 중 ‘30일 이상’. -/
 abbrev bound2i1 (days : Nat) : Prop :=
   days ≥ 30
 
-/-- 제2조제1호. 정의 중 ‘30일 이상’. -/
+/-- 제2조제1호. ‘학원’의 정의 중 ‘30일 이상’. -/
 abbrev bound2i1n2 (days : Nat) : Prop :=
   days ≥ 30
 
-/-- 제2조제1호. 정의 중 ‘30일 이상’. -/
+/-- 제2조제1호. ‘학원’의 정의 중 ‘30일 이상’. -/
 abbrev bound2i1n3 (days : Nat) : Prop :=
   days ≥ 30
 

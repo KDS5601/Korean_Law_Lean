@@ -99,13 +99,26 @@ function sourceText(a,focus) {
   }).join('')
 }
 function chip(k){return '<span class="warn">'+criteria[k].label+'</span>'}
-function structure(c,a,focus) {
+function references(c,l) {
+  if(!c.refs)return ''
+  return ['소속','정의','약칭'].map(kind=>{
+    const refs=c.refs.filter(r=>r.kind===kind)
+    if(!refs.length)return ''
+    const links=refs.map(r=>{
+      const j=l.articles.findIndex(a=>a.num===r.num)
+      const text=l.articles[j].lines[r.i]
+      return '<a href="#read/'+l.seq+'/'+j+'/'+r.i+'" title="'+escapeHTML(text)+'">'+escapeHTML(r.word)+' <small>'+escapeHTML(r.label)+'</small></a>'
+    })
+    return '<div><dt>'+kind+'</dt><dd class="refLinks">'+links.join('')+'</dd></div>'
+  }).join('')
+}
+function structure(c,l,focus) {
   const row=(k,t)=>'<div><dt>'+k+'</dt><dd>'+escapeHTML(t)+'</dd></div>'
   const extracted=c.when||c.except||c.form
   return '<section class="struct '+(focus===c.i?'focused':'')+'"><div class="structTitle"><strong>'+numberLabel(c)+'</strong>'+
     (c.form?'<span class="form">'+c.form+'</span>':'')+c.reasons.map(chip).join('')+'</div>'+
     '<dl>'+(c.when?row('조건',c.when):'')+(c.except?row('예외',c.except):'')+
-    row(extracted?'효과':'원문',c.effect)+'</dl>'+
+    row(extracted?'효과':'원문',c.effect)+references(c,l)+'</dl>'+
     (c.reasons.length?'<p class="why">'+criteria[c.reasons[0]].why+'</p>':'')+'</section>'
 }
 const sourcePath=l=>'https://github.com/KDS5601/Korean_Law_Lean/blob/main/KoreanLaw/'+l.module+'.lean'
@@ -114,7 +127,7 @@ function leanSource(l,a){
   if (a.code) return a.code
   const code=l.module[0].toLowerCase()+l.module.slice(1)
   const num=a.num.match(/\d+/g).join(' ')
-  return 'import KoreanLaw\nopen KoreanLaw\n\n-- '+l.name+' '+a.num+'\n-- 개별 정의가 없어 문장 구조를 조회합니다.\n#eval (article? .'+code+' '+num+').map (·.clauses)\n#check Clause.toProp'
+  return 'import KoreanLaw\nopen KoreanLaw\n\n-- '+l.name+' '+a.num+'\n-- 문장 구조와 용어의 근거를 조회합니다.\n#eval (edition .'+code+').translate? '+num+'\n#check Clause.toContextProp'
 }
 function renderRead(l,j,focus){
   const a=l.articles[j]
@@ -136,7 +149,7 @@ function renderRead(l,j,focus){
     (code?'<pre><code>'+leanHTML(code)+'</code></pre><div class="codeLink">'+link(a.code?sourcePath(l)+'#L'+a.line:sourcePath({module:'Translation'}))+escapeHTML(a.code?l.module:'Translation')+'.lean '+icon('external')+'</a></div>':
     '<div class="noCode">'+icon('code')+'<strong>'+noCode+'</strong>'+'</div>')+'</section></div>'+
     (a.deleted?'':'<div class="secHead"><h2>'+icon('tree')+'문장별 구조</h2>'+(count?'<a class="flag" href="#review/'+l.seq+'">이 법령의 미분리 문장 '+icon('arrow')+'</a>':'')+
-      '<button class="help" data-more="method">'+icon('info')+' 표시 기준</button></div><div class="structs">'+a.clauses.map(c=>structure(c,a,focus)).join('')+'</div>')+
+      '<button class="help" data-more="method">'+icon('info')+' 표시 기준</button></div><div class="structs">'+a.clauses.map(c=>structure(c,l,focus)).join('')+'</div>')+
     '<footer>개별 정의는 조문의 일부만 다룰 수 있습니다. 미분리 표시는 Lean의 번역 상태를 뜻합니다. 법문 수정을 권고하지 않습니다.</footer>'
   $('jump').onclick=()=>openSearch(true)
   if(Number.isInteger(focus)){
@@ -167,7 +180,7 @@ function renderChecks(){
     '<p class="sub">Lean이 같은 조건에서 양립할 수 없는 규칙을 찾습니다. 모순 후보는 법령의 효력이나 적용 순위를 결정하지 않습니다.</p>'+
     '<section class="coverage" aria-label="전체 검사 범위"><h2>전체 검사 범위</h2><dl>'+
     [['삭제 제외 조문',report.articles],['비교 대상 규칙',report.rules],['비교한 규칙 쌍',report.pairs],['개별 Lean 명제',report.definitions]].map(([label,n])=>'<div><dt>'+label+'</dt><dd>'+fmt(n)+'</dd></div>').join('')+'</dl>'+
-    '<p>조건·예외와 비교 대상이 일치하는 규칙만 대조합니다. 위원의 임기를 비교할 때는 소속 위원회도 구분합니다. 검사 범위 밖의 모순은 남아 있을 수 있습니다.</p></section>'+
+    '<p>조건·예외, 용어의 정의·약칭 근거와 비교 대상이 일치하는 규칙만 대조합니다. 위원의 임기를 비교할 때는 소속 위원회도 구분합니다. 검사 범위 밖의 모순은 남아 있을 수 있습니다.</p></section>'+
     '<div class="modes">'+scopes.map(([k,label,rows])=>'<button data-scope="'+k+'" class="'+(k===checks.scope?'active':'')+'" aria-pressed="'+(k===checks.scope)+'">'+label+' <small>'+fmt(rows.length)+'</small></button>').join('')+'</div>'+
     '<div class="filters checkFilters">'+lawSelect()+'<button id="clear">초기화</button></div>'+
     '<div class="resultTitle"><strong>모순 후보 '+fmt(results.length)+'건</strong>'+(pages>1?pageControls(page,pages):'')+'</div>'+
@@ -262,6 +275,7 @@ function showMore(type){
   $('moreTitle').textContent=type==='checks'?'Lean 모순 검사 기준':type==='method'?'번역 상태 표시 기준':l.name+' '+(type==='preamble'?'전문':'부칙')
   $('moreBody').innerHTML=type==='checks'?
     '<p><strong>조문 간</strong>에는 서로 다른 조의 규칙을 비교합니다. 적용 조건과 예외가 같고 행위 문구가 대응할 때 의무·허용과 금지의 충돌을 찾습니다. 수치는 대상 문구와 단위가 같고 두 범위에 공통된 자연수가 없을 때 표시합니다.</p>'+
+    '<p><strong>정의와 약칭</strong>은 각 시행본에서 찾습니다. 같은 ‘청소년’도 청소년 기본법 제3조제1호와 청소년 보호법 제2조제1호처럼 정의 근거가 다르면 따로 비교합니다. 연결하지 못한 용어는 문구가 같아도 의미가 다를 수 있습니다.</p>'+
     '<p><strong>위원의 소속</strong>은 장·조 제목과 앞선 항의 위원회 명칭, 법령 안의 약칭을 통해 구분합니다. 예를 들어 중앙선거관리위원의 임기 6년과 학교도서관진흥위원의 임기 3년은 소속이 달라 충돌로 보지 않습니다. 소속을 찾지 못하면 같은 조 안에서만 비교합니다.</p>'+
     '<p><strong>조문 내부</strong>에는 한 조의 여러 항 사이의 충돌, 한 문장의 서로 어긋나는 수치 범위, 같은 적용 조건과 배제 조건을 표시합니다.</p>'+
     '<p><strong>개별 Lean 명제</strong>는 정의마다 독립적으로 검사합니다. 명제 자체, 전제 또는 전제와 결론을 함께 가정해 모순을 증명하고 Lean 커널이 확인한 경우에만 그 이유를 표시합니다.</p>'+
@@ -269,6 +283,7 @@ function showMore(type){
     type==='method'?
     '<p><strong>개별 정의</strong>는 조문에 명시된 내용 중 일부를 직접 옮긴 Lean 코드입니다. 파일의 공통 자료형과 보조 정의는 GitHub에서 볼 수 있습니다.</p>'+
     '<p><strong>문장별 구조</strong>는 번호 없는 본문이나 한 항을 단위로 표시합니다. 조건·단서 및 문장 끝 표현을 자동으로 분리합니다. 호와 목은 원문에서 함께 확인하세요.</p>'+
+    '<p><strong>소속·정의·약칭</strong> 아래의 링크를 누르면 번역에 사용한 근거 조문이 열립니다. 해당 시행본의 본문과 호·목에서 용어를 찾습니다. 단서와 다른 법령의 인용은 원문을 확인하세요.</p>'+
     '<p><strong>미분리 문장</strong>은 Lean이 문장 구조를 나눌 때 조건·단서나 다음 문장을 효과에 남긴 경우입니다. 여러 유형이 겹쳐도 한 항은 한 번만 셉니다. 이 표시는 법문의 적절성이나 법률 간 모순을 판단하지 않습니다.</p>'+
     reasons.map(k=>'<p>'+chip(k)+' '+criteria[k].why+'</p>').join('')+
     '<p>‘정당한 사유’ 같은 표현, 준용·위임 문구, 개별 정의의 유무는 선정 기준에서 제외합니다.</p>'+

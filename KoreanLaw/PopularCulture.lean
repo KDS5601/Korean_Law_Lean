@@ -6,11 +6,11 @@ namespace KoreanLaw.PopularCulture
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제4호. 정의 중 ‘1회 이상’. -/
+/-- 제2조제4호. ‘대중문화예술제작업’의 정의 중 ‘1회 이상’. -/
 abbrev bound2i4 (times : Nat) : Prop :=
   times ≥ 1
 
-/-- 제2조제10호. 정의 중 ‘19세 미만’. -/
+/-- 제2조제10호. ‘청소년’의 정의 중 ‘19세 미만’. -/
 abbrev bound2i10 (age : Nat) : Prop :=
   age < 19
 

@@ -6,7 +6,7 @@ namespace KoreanLaw.Cosmetics
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제4호. 정의 중 ‘5세 미만’. -/
+/-- 제2조제4호. ‘안전용기ㆍ포장’의 정의 중 ‘5세 미만’. -/
 abbrev bound2i4 (age : Nat) : Prop :=
   age < 5
 

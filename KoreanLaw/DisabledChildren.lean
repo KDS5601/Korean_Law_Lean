@@ -10,11 +10,11 @@ abbrev noOverlap (coveredUnderOtherAct alsoFundedHere : Prop) : Prop :=
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호. 정의 중 ‘18세 미만’. -/
+/-- 제2조제1호. ‘장애아동’의 정의 중 ‘18세 미만’. -/
 abbrev bound2i1 (age : Nat) : Prop :=
   age < 18
 
-/-- 제2조제1호. 정의 중 ‘9세 미만’. -/
+/-- 제2조제1호. ‘장애아동’의 정의 중 ‘9세 미만’. -/
 abbrev bound2i1n2 (age : Nat) : Prop :=
   age < 9
 

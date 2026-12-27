@@ -10,7 +10,7 @@ abbrev bullying (students : Nat) (targeted continuous repeated physical psycholo
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1호의2. 정의 중 ‘2명 이상’. -/
+/-- 제2조제1호의2. ‘따돌림’의 정의 중 ‘2명 이상’. -/
 abbrev bound2i1s2 (people : Nat) : Prop :=
   people ≥ 2
 

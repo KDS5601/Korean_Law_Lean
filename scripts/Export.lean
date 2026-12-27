@@ -13,26 +13,32 @@ private def endingText : Ending → String
   | .penalty => "형벌"
   | .other => ""
 
-private def clauseJson (c : Clause) (i : Nat) : Json :=
+private def contextJson (c : Clause) : List (String × Json) := Id.run do
+  let entry := fun (kind word : String) (p : Provision) =>
+    Json.mkObj [("kind", toJson kind), ("word", toJson word), ("num", toJson p.number.label),
+      ("i", toJson p.line), ("label", toJson p.label)]
+  let mut refs := #[]
+  if let some x := c.context.committee then
+    refs := refs.push (entry "소속" x.name x.source)
+  for t in c.context.terms do
+    let kind := if t.kind == .definition then "정의" else "약칭"
+    refs := refs.push (entry kind t.word t.source)
+  return if refs.isEmpty then [] else [("refs", Json.arr refs)]
+
+private def clauseJson (c : Clause) : Json :=
   let paragraph := match c.original.part with
     | .paragraph n => n
     | _ => 0
   let unsplit := [("connective", c.unsplitConnective?), ("sentence", c.unsplitSentence?)]
     |>.filterMap fun (key, part) => part.map fun s => (key, toJson s)
-  Json.mkObj [("i", toJson i), ("n", toJson paragraph),
+  Json.mkObj <| contextJson c ++ [("i", toJson c.lineIndex), ("n", toJson paragraph),
     ("when", toJson c.condition), ("except", toJson c.exceptWhen),
     ("unsplit", Json.mkObj unsplit),
     ("effect", toJson c.effect), ("form", toJson (endingText c.ending))]
 
-private def articleJson (a : Article) : Json := Id.run do
-  let mut cs := #[]
-  let mut j := 0
-  for c in a.clauses do
-    while j < a.lines.size && a.lines[j]!.part != c.original.part do j := j + 1
-    cs := cs.push (clauseJson c j)
-    j := j + 1
-  return Json.mkObj [("num", toJson a.number.label), ("title", toJson a.heading),
-    ("path", toJson a.path), ("deleted", toJson a.deleted), ("clauses", Json.arr cs),
+private def articleJson (a : Article) (clauses : Array Clause) : Json :=
+  Json.mkObj [("num", toJson a.number.label), ("title", toJson a.heading),
+    ("path", toJson a.path), ("deleted", toJson a.deleted), ("clauses", Json.arr (clauses.map clauseJson)),
     ("lines", toJson (a.lines.map (·.text)))]
 
 private def refJson (r : Consistency.Ref) : Json :=
@@ -55,6 +61,6 @@ def main : IO Unit := do
     let law := Json.mkObj [("name", toJson code.title), ("seq", toJson e.seq),
       ("date", toJson e.effective), ("url", toJson e.url), ("description", toJson e.description),
       ("preamble", toJson e.preamble), ("addenda", toJson e.addenda),
-      ("articles", Json.arr (e.articles.map articleJson))]
+      ("articles", Json.arr (Array.zipWith articleJson e.articles e.translate))]
     IO.println law.compress
   IO.println (reportJson Consistency.checkAll).compress

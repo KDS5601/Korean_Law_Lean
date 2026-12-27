@@ -6,7 +6,7 @@ namespace KoreanLaw.DoorToDoorSales
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제10호. 정의 중 ‘1개월 이상’. -/
+/-- 제2조제10호. ‘계속거래’의 정의 중 ‘1개월 이상’. -/
 abbrev bound2i10 (months : Nat) : Prop :=
   months ≥ 1
 

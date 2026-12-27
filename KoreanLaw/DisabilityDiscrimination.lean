@@ -6,7 +6,7 @@ namespace KoreanLaw.DisabilityDiscrimination
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제3조제15호. 정의 중 ‘1인 이상’. -/
+/-- 제3조제15호. ‘복지시설 등’의 정의 중 ‘1인 이상’. -/
 abbrev bound3i15 (people : Nat) : Prop :=
   people ≥ 1
 

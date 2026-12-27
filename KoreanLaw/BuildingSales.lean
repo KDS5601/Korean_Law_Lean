@@ -6,7 +6,7 @@ namespace KoreanLaw.BuildingSales
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제2호. 정의 중 ‘2인 이상’. -/
+/-- 제2조제2호. ‘분양’의 정의 중 ‘2인 이상’. -/
 abbrev bound2i2 (people : Nat) : Prop :=
   people ≥ 2
 

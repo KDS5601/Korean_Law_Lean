@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1] / "KoreanLaw"
 MARK = "-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다."
 ARTICLE = re.compile(r'^  ⟨⟨(\d+), (\d+)⟩, (true|false), (".*?"), (".*"), #\[$')
 LINE = re.compile(r'^    ⟨\.(.+?), (".*")⟩(?:\]⟩)?,?$')
+# Preserve the defined term on the extracted condition, including numbered items.
+DEFINITION = re.compile(r'^(?:[①-⑳]|[0-9]+(?:의[0-9]+)?\.)?\s*(?:이 법에서 )?'
+                        r'("[^"]+"(?: 또는 "[^"]+")?)(?:이?란|이?라 함은|은|는) ')
 UNIT = {
     "세": "age", "명": "people", "인": "people", "일": "days", "주": "weeks",
     "개월": "months", "년": "years", "시간": "hours", "분": "minutes",
@@ -119,6 +122,14 @@ def paired(left, right, text):
             right[3] in ("이하", "미만", "이내") and not text[left.end():right.start()].strip())
 
 
+def condition_label(label, text):
+    if label in ("정의", "정의 등", "용어의 정의", "용어의 뜻"):
+        if m := DEFINITION.match(text.replace("“", '"').replace("”", '"')):
+            terms = " 또는 ".join(f"‘{word}’" for word in re.findall(r'"([^"]+)"', m[1]))
+            return terms + "의 정의"
+    return label
+
+
 def blocks(source):
     for ref, stem, label, lines in articles(source):
         title = f"{ref}. {label} 중"
@@ -141,9 +152,9 @@ def blocks(source):
                 n, sub = re.findall(r"\d+", kind)
                 key = stem + "i" + n + ("s" + sub if sub != "0" else "")
                 item_label = "제" + n + "호" + ("의" + sub if sub != "0" else "")
-                title = f"{ref}{item_label}. {label} 중"
             else:
-                key = stem
+                key, item_label = stem, ""
+            title = f"{ref}{item_label}. {condition_label(label, text)} 중"
             for category, desc, args, expr in local_rules(label, text):
                 name = category + key
                 counts[name] += 1

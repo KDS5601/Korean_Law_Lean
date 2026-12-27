@@ -100,67 +100,20 @@ private inductive Scope where
   | article (law : String) (main sub : Nat)
   deriving BEq, Hashable, Inhabited
 
-/-- 약칭은 법령별로 해석하고, 생략된 소속은 각 조의 제목과 앞선 항에서 찾는다. -/
-private structure CommitteeContext where
-  aliases : Std.HashMap String String := {}
-  current : Option String := none
+private def target (c : Clause) (r : Ref) (s : String) : Scope × String :=
+  match Terms.member? s with
+  | some (_, role) =>
+    let scope := match c.context.committee with
+      | some x => Scope.committee x.name
+      | none => .article r.code.title r.number.main r.number.sub
+    (scope, role)
+  | none => (.general, s)
 
-private def hangul (c : Char) : Bool := '가' ≤ c && c ≤ '힣'
-
-private def namedCommittee? (text : String) : Option String := do
-  let before :: _ :: _ := text.splitOn "위원회" | none
-  let stem := before.takeEndWhile hangul
-  guard !stem.isEmpty
-  return stem.toString ++ "위원회"
-
-private def CommitteeContext.beginArticle (ctx : CommitteeContext) (a : Article) : CommitteeContext :=
-  let name := namedCommittee? a.heading <|> namedCommittee? a.path
-  { ctx with current := name.map fun n => ctx.aliases.getD n n }
-
-private def CommitteeContext.advance (ctx : CommitteeContext) (text : String) : CommitteeContext := Id.run do
-  unless text.contains "위원회" do return ctx
-  -- 법문에 선언된 정식 명칭과 약칭을 연결한다. '위원회' 자체는 다른 조로 넘기지 않는다.
-  if let before :: rest :: _ := text.splitOn "위원회(이하 " then
-    let stem := before.takeEndWhile hangul
-    let alias := ((rest.dropWhile fun c => c == '“' || c == '"').takeWhile hangul).toString
-    if !stem.isEmpty && alias.endsWith "위원회" then
-      let full := stem.toString ++ "위원회"
-      let aliases := if alias == "위원회" then ctx.aliases else ctx.aliases.insert alias full
-      return ⟨aliases, some full⟩
-  let some name := namedCommittee? text | return ctx
-  let start := text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳')
-  -- 단순히 다른 위원회에 의견을 묻거나 통보하는 문구는 소속을 바꾸지 않는다.
-  if start.startsWith (name ++ "는") || start.startsWith (name ++ "의 위원") ||
-      text.contains (name ++ "를 둔다") || text.contains (name ++ "를 설치") then
-    return { ctx with current := some (ctx.aliases.getD name name) }
-  return ctx
-
-private def memberRole (s : String) : Bool :=
-  s.startsWith "위원" || s.startsWith "부위원장" || s.startsWith "위촉위원" ||
-    s.startsWith "상임위원" || s.startsWith "비상임위원"
-
-/-- '○○위원회의 위원'과 그 위원회를 앞에서 밝힌 '위원'은 같은 대상을 가리킨다.
-위원과 위원장, 임기와 인원 등 직위와 속성은 원래 대상 문구에 남긴다. -/
-private def CommitteeContext.target (ctx : CommitteeContext) (r : Ref) (s : String) :
-    Scope × String := Id.run do
-  unless s.contains "위원" do return (.general, s)
-  let implied : Scope := match ctx.current with
-    | some name => .committee name
-    | none => .article r.code.title r.number.main r.number.sub
-  if s.contains "위원회" then
-    let first := s.takeWhile (!·.isWhitespace)
-    let name := (first.dropSuffix "의").toString
-    let role := (s.dropPrefix first).trimAscii.toString
-    if name.endsWith "위원회" && memberRole role then
-      if name == "위원회" then return (implied, role)
-      return (.committee (ctx.aliases.getD name name), role)
-  if memberRole s then return (implied, s)
-  return (.general, s)
-
-/-- 적용 조건, 예외, 직위의 소속, 대상 문구와 단위를 모두 보존한다. -/
+/-- 적용 조건, 예외, 용어의 근거, 직위의 소속, 대상 문구와 단위를 모두 보존한다. -/
 private structure Key where
   condition : Option String
   exceptWhen : Option String
+  terms : Array (String × Nat × String × String)
   scope : Scope
   subject : String
   unit : String
@@ -231,10 +184,14 @@ private def numeric? (s : String) (guardPart : Bool) : Option (String × String 
     guard (["으로 한다.", "로 한다.", "이어야 한다.", "여야 한다.", "이다."].contains ending)
   return (subject, unit, interval)
 
-private def readRule? (c : Clause) (origin : Ref) (ctx : CommitteeContext) : Option Rule := do
+private def readRule? (c : Clause) (origin : Ref) : Option Rule := do
   let key := fun subject unit =>
-    let (scope, role) := ctx.target origin subject
-    Key.mk c.condition c.exceptWhen scope role unit
+    let (scope, role) := target c origin subject
+    let terms := c.context.terms.filterMap fun t => do
+      -- 위원회 약칭으로 식별한 소속은 이미 정식 명칭으로 대조한다.
+      guard (!t.committeeName.any fun name => c.context.committee.any (·.name == name))
+      return (t.source.code.title, t.source.seq, t.source.label, t.word)
+    Key.mk c.condition c.exceptWhen terms scope role unit
   if let some (subject, unit, r) := numeric? c.effect false then
     return ⟨key subject unit, origin, r, c.effect⟩
   let (subject, positive, label) ← action? c.effect
@@ -256,15 +213,10 @@ def scan (editions : List Edition) : Report := Id.run do
   let mut report : Report := {}
   let mut index : Std.HashMap Key (Array Rule) := {}
   for e in editions do
-    let mut ctx : CommitteeContext := {}
-    for a in e.articles do
+    for a in e.articles, clauses in e.translate do
       if a.deleted then continue
-      ctx := ctx.beginArticle a
       report := { report with articles := report.articles + 1 }
-      for c in a.clauses do
-        let prior := ctx
-        -- 비교에서 제외되는 복합 문장이나 열거 항목의 머리말도 뒤의 항에 소속을 제공한다.
-        ctx := ctx.advance c.original.text
+      for c in clauses do
         report := { report with clauses := report.clauses + 1 }
         if !c.items.isEmpty || c.unsplitConnective?.isSome || c.unsplitSentence?.isSome then continue
         let paragraph := match c.original.part with | .paragraph n => n | _ => 0
@@ -283,7 +235,7 @@ def scan (editions : List Edition) : Report := Id.run do
                   reason := s!"‘{cond}’의 수치 조건을 모두 만족하는 자연수가 없습니다." }
               report := { report with findings := report.findings.push f }
               continue
-        let some r := readRule? c ref prior | continue
+        let some r := readRule? c ref | continue
         report := { report with rules := report.rules + 1 }
         if r.range.empty then
           let f : Finding :=

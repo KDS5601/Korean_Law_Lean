@@ -1,4 +1,5 @@
 import KoreanLaw.Source
+import KoreanLaw.Terms
 
 /-!
 조·항의 문장 구조를 Lean으로 옮긴다. 원문의 일부만 떼어 법적 효과를 결정하지 않는다.
@@ -15,6 +16,8 @@ inductive Ending where
 /-- 번호 없는 본문 또는 한 항. 열거된 호·목은 해당 본문과 함께 읽는다. -/
 structure Clause where
   original : Line
+  lineIndex : Nat := 0
+  context : TranslationContext := {}
   items : Array Line := #[]
   condition : Option String := none
   exceptWhen : Option String := none
@@ -95,6 +98,11 @@ def toProp (c : Clause) (fact : String → Prop) (result : Ending → String →
   | none, some ex => ¬ fact ex → conclusion
   | none, none => conclusion
 
+/-- 정의·약칭의 근거와 소속을 조건, 예외, 효과의 해석 함수에 함께 전달한다. -/
+def toContextProp (c : Clause) (fact : TranslationContext → String → Prop)
+    (result : TranslationContext → Ending → String → Prop) : Prop :=
+  c.toProp (fact c.context) (result c.context)
+
 end Clause
 
 /-- 삭제된 조·항 및 개정 주석은 원문에서만 조회한다. -/
@@ -102,14 +110,42 @@ def Article.clauses (a : Article) : Array Clause := Id.run do
   if a.deleted then return #[]
   let mut out := #[]
   let mut current : Option Clause := none
-  for line in a.lines do
+  for line in a.lines, i in [:a.lines.size] do
     match line.part with
     | .body | .paragraph _ =>
       if let some c := current then out := out.push c
-      current := Clause.readLine line
+      current := (Clause.readLine line).map fun c => { c with lineIndex := i }
     | .note => continue
     | _ => current := current.map fun c => { c with items := c.items.push line }
   if let some c := current then out := out.push c
   return out
+
+/-- 조만 읽었을 때 알 수 없는 정의와 앞선 약칭을 같은 시행본에서 찾는다. -/
+private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Array Clause := Id.run do
+  let mut out := #[]
+  let mut prior := ix.beginArticle e a
+  for c in a.clauses do
+    let paragraph := match c.original.part with | .paragraph n => n | _ => 0
+    let p : Provision := ⟨e.code, e.seq, a.number, paragraph, none, c.lineIndex, c.original.text, ""⟩
+    let mut terms := ix.references a paragraph c.lineIndex c.original.text
+    if !c.items.isEmpty then
+      for i in [c.lineIndex + 1:a.lines.size] do
+        let line := a.lines[i]!
+        match line.part with
+        | .body | .paragraph _ => break
+        | .note => continue
+        | _ => terms := ix.references a paragraph i line.text terms
+    let committee := ix.owner? a p prior c.effect
+    out := out.push { c with context := { terms, committee } }
+    -- 복합 문장이나 열거 항목의 머리말도 뒤의 항에 소속을 제공할 수 있다.
+    prior := ix.advance a p prior
+  return out
+
+/-- 조문 순서를 유지한다. 삭제 표시는 빈 배열로 남긴다. -/
+def Edition.translate (e : Edition) : Array (Array Clause) :=
+  e.articles.map (translateArticle e (Terms.index e))
+
+def Edition.translate? (e : Edition) (main : Nat) (sub : Nat := 0) : Option (Array Clause) :=
+  (e.find? main sub).map (translateArticle e (Terms.index e))
 
 end KoreanLaw

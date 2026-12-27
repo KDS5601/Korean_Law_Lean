@@ -10,7 +10,7 @@ abbrev mayDecline (requirementsMet clearlyUngrounded : Prop) : Prop :=
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 
-/-- 제2조제1항제1호. 정의 중 ‘16세 미만’. -/
+/-- 제2조제1항제1호. ‘아동’의 정의 중 ‘16세 미만’. -/
 abbrev bound2p1i1 (age : Nat) : Prop :=
   age < 16
 
