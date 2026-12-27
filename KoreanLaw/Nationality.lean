@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국적법 -/
 
 namespace KoreanLaw.Nationality
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제22조제1항. 설치 선언. -/
+def «설치».«국적심의위원회» : Institution .nationality :=
+  ⟨"국적심의위원회", "제22조제1항", .required, "국적에 관한 다음 각 호의 사항을 심의하기 위하여 법무부장관 소속으로 국적심의위원회(이하 “위원회”라 한다)를 둔다.\n1. 제6조제3항 단서에 해당하는 간이귀화 허가에 관한 사항\n2. 제7조제1항제3호에 해당하는 특별귀화 허가에 관한 사항\n3. 제14조의2에 따른 대한민국 국적의 이탈 허가에 관한 사항\n4. 제14조의4에 따른 대한민국 국적의 상실 결정에 관한 사항\n5. 그 밖에 국적업무와 관련하여 법무부장관이 심의를 요청하는 사항"⟩
+
+/-- 제23조제7항. 설치 선언. -/
+def «설치».«분과위원회» : Institution .nationality :=
+  ⟨"분과위원회", "제23조제7항", .optional, "위원회의 업무를 효율적으로 수행하기 위하여 위원회에 분야별로 분과위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조제1항. 출생과 동시에 국적을 취득하는 세 가지 경우. -/
 abbrev atBirth (koreanParentAtBirth fatherDiedBeforeBirth fatherKoreanAtDeath

@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 고용정책 기본법 -/
 
 namespace KoreanLaw.EmploymentPolicy
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«근로자» : LegalTerm .employmentPolicy :=
+  ⟨"근로자", "제2조", "이 법에서 \"근로자\"란 사업주에게 고용된 사람과 취업할 의사를 가진 사람을 말한다."⟩
+
+/-- 제10조제4항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .employmentPolicy :=
+  ⟨"전문위원회", "제10조제4항", .optional, "정책심의회를 효율적으로 운영하고 정책심의회의 심의 사항을 전문적으로 심의하도록 하기 위하여 정책심의회에 분야별로 전문위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제7조제1항. 모집·채용 단계의 차별 금지. -/
 abbrev hiring (recruiting hiring reasonableGround discriminationOnListedBasis : Prop) : Prop :=

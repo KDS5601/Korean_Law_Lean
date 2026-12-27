@@ -124,8 +124,7 @@ def main():
         files[laws.ROOT / f"{module}.lean"] = source
         path = laws.ROOT.parent / f"{module}.lean"
         old = path.read_text(encoding="utf-8")
-        if translate_rules.MARK in old:
-            files[path] = translate_rules.refresh(module, old, source)
+        files[path] = translate_rules.refresh(module, old, source)
     files[laws.CATALOG] = save_catalog(groups)
     for path, text in files.items():
         path.write_text(text, encoding="utf-8")

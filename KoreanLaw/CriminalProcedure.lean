@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 형사소송법. 심판 절차의 요건과 각 법적 효과를 조문 단위로 기록한다. -/
 
 namespace KoreanLaw.CriminalProcedure
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제11조. 정의 선언. -/
+def «정의».«관련사건» : LegalTerm .criminalProcedure :=
+  ⟨"관련사건", "제11조", "관련사건은 다음과 같다.\n1. 1인이 범한 수죄\n2. 수인이 공동으로 범한 죄\n3. 수인이 동시에 동일장소에서 범한 죄\n4. 범인은닉죄, 증거인멸죄, 위증죄, 허위감정통역죄 또는 장물에 관한 죄와 그 본범의 죄"⟩
+
+/-- 제69조. 정의 선언. -/
+def «정의».«구속» : LegalTerm .criminalProcedure :=
+  ⟨"구속", "제69조", "본법에서 구속이라 함은 구인과 구금을 포함한다."⟩
+
+/-- 제221조의5제2항. 설치 선언. -/
+def «설치».«영장심의위원회» : Institution .criminalProcedure :=
+  ⟨"영장심의위원회", "제221조의5제2항", .required, "제1항에 관한 사항을 심의하기 위하여 각 광역공소청에 영장심의위원회(이하 이 조에서 “심의위원회”라 한다)를 둔다."⟩
+
+/-- 제471조의2제1항. 설치 선언. -/
+def «설치».«형집행정지 심의위원회» : Institution .criminalProcedure :=
+  ⟨"형집행정지 심의위원회", "제471조의2제1항", .required, "제471조제1항제1호의 형집행정지 및 그 연장에 관한 사항을 심의하기 위하여 각 지방공소청에 형집행정지 심의위원회(이하 이 조에서 “심의위원회”라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조. 법원의 직권 관할조사 의무. -/
 def jurisdictionDuty {Case : Type} (mustExamineExOfficio : Case → Prop) :=

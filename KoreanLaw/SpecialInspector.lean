@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 특별감찰관법 -/
 
 namespace KoreanLaw.SpecialInspector
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«비위행위» : LegalTerm .specialInspector :=
+  ⟨"비위행위", "제2조", "이 법에서 사용하는 \"비위행위\"란 다음 각 호의 어느 하나에 해당하는 행위를 말한다.\n1. 실명(實名)이 아닌 명의로 계약을 하거나 알선ㆍ중개하는 등으로 개입하는 행위\n2. 공기업이나 공직 유관 단체와 수의계약하거나 알선ㆍ중개하는 등으로 개입하는 행위\n3. 인사 관련 등 부정한 청탁을 하는 행위\n4. 부당하게 금품ㆍ향응을 주고 받는 행위\n5. 공금을 횡령ㆍ유용하는 행위"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제6조제2항. 제5조의 사람에 대한 비위 정보의 신빙성ㆍ구체성과 신분관계 발생 후 행위 요건. -/
 abbrev inspectionTrigger (credible specificallyIdentified afterStatusBegan : Prop) : Prop :=

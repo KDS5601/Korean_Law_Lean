@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 문화기본법 -/
 
 namespace KoreanLaw.Culture
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제3조. 정의 선언. -/
+def «정의».«문화» : LegalTerm .culture :=
+  ⟨"문화", "제3조", "이 법에서 “문화”란 문화예술, 생활 양식, 공동체적 삶의 방식, 가치 체계, 전통 및 신념 등을 포함하는 사회나 사회 구성원의 고유한 정신적ㆍ물질적ㆍ지적ㆍ감성적 특성의 총체를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조. 문화권에 속하는 권리. -/
 abbrev culturalRights (citizen equalTreatment freeCreation participation enjoyment : Prop) : Prop :=

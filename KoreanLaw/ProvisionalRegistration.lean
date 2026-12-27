@@ -1,8 +1,33 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 가등기담보 등에 관한 법률 -/
 
 namespace KoreanLaw.ProvisionalRegistration
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«담보계약» : LegalTerm .provisionalRegistration :=
+  ⟨"담보계약", "제2조제1호", "\"담보계약\"이란 「민법」 제608조에 따라 그 효력이 상실되는 대물반환(代物返還)의 예약[환매(還買), 양도담보(讓渡擔保) 등 명목(名目)이 어떠하든 그 모두를 포함한다]에 포함되거나 병존(竝存)하는 채권담보(債權擔保) 계약을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«채무자등» : LegalTerm .provisionalRegistration :=
+  ⟨"채무자등", "제2조제2호", "\"채무자등\"이란 다음 각 목의 자를 말한다.\n가. 채무자\n나. 담보가등기목적 부동산의 물상보증인(物上保證人)\n다. 담보가등기 후 소유권을 취득한 제삼자"⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«담보가등기» : LegalTerm .provisionalRegistration :=
+  ⟨"담보가등기", "제2조제3호", "\"담보가등기(擔保假登記)\"란 채권담보의 목적으로 마친 가등기를 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«강제경매등» : LegalTerm .provisionalRegistration :=
+  ⟨"강제경매등", "제2조제4호", "\"강제경매등\"이란 강제경매(强制競賣)와 담보권의 실행 등을 위한 경매를 말한다."⟩
+
+/-- 제2조제5호. 정의 선언. -/
+def «정의».«후순위권리자» : LegalTerm .provisionalRegistration :=
+  ⟨"후순위권리자", "제2조제5호", "\"후순위권리자(後順位權利者)\"란 담보가등기 후에 등기된 저당권자ㆍ전세권자 및 담보가등기권리자를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조. 대물반환 예약 당시 재산 가액이 차용액과 이자의 합계를 초과하는 요건. -/
 abbrev valueTest (property principal interest : Nat) : Prop :=

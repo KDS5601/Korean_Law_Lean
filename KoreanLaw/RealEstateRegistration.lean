@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 부동산등기법 -/
 
 namespace KoreanLaw.RealEstateRegistration
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«등기부» : LegalTerm .realEstateRegistration :=
+  ⟨"등기부", "제2조제1호", "\"등기부\"란 전산정보처리조직에 의하여 입력ㆍ처리된 등기정보자료를 대법원규칙으로 정하는 바에 따라 편성한 것을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«등기부부본자료» : LegalTerm .realEstateRegistration :=
+  ⟨"등기부부본자료", "제2조제2호", "\"등기부부본자료\"(登記簿副本資料)란 등기부와 동일한 내용으로 보조기억장치에 기록된 자료를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«등기기록» : LegalTerm .realEstateRegistration :=
+  ⟨"등기기록", "제2조제3호", "\"등기기록\"이란 1필의 토지 또는 1개의 건물에 관한 등기정보자료를 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«등기필정보» : LegalTerm .realEstateRegistration :=
+  ⟨"등기필정보", "제2조제4호", "\"등기필정보\"(登記畢情報)란 등기부에 새로운 권리자가 기록되는 경우에 그 권리자를 확인하기 위하여 제11조제1항에 따른 등기관이 작성한 정보를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조. 등기할 수 있는 권리 등 중 열거된 호 중 하나 이상에 해당하는 조건. -/
 abbrev anyItem3

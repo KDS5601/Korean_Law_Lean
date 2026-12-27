@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 디지털포용법 -/
 
 namespace KoreanLaw.DigitalInclusion
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1항제1호. 정의 선언. -/
+def «정의».«디지털포용» : LegalTerm .digitalInclusion :=
+  ⟨"디지털포용", "제2조제1항제1호", "“디지털포용”이란 사회의 모든 구성원이 차별이나 배제 없이 지능정보기술의 혜택을 고르게 누릴 수 있도록 경제적ㆍ사회적ㆍ문화적 환경을 조성하는 것을 말한다."⟩
+
+/-- 제2조제1항제2호. 정의 선언. -/
+def «정의».«디지털역량» : LegalTerm .digitalInclusion :=
+  ⟨"디지털역량", "제2조제1항제2호", "“디지털역량”이란 사회구성원의 지능정보기술, 지능정보서비스 및 이를 활용한 제품에 대한 건전한 접근 또는 이용에 필요한 소양, 지식 및 능력을 말한다."⟩
+
+/-- 제2조제1항제3호. 정의 선언. -/
+def «정의».«디지털취약계층» : LegalTerm .digitalInclusion :=
+  ⟨"디지털취약계층", "제2조제1항제3호", "“디지털취약계층”이란 지능정보제품(정보통신 또는 지능정보기술 관련 기기 및 소프트웨어를 말한다. 이하 같다), 지능정보서비스 등 디지털 기반의 기기와 서비스 사용에 어려움을 겪는 사람을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제20조제1항. 무인정보단말기 이용 편의 증진 조치. 보조 인력ㆍ실시간 음성 안내 이외의 적합한 조치도 포함. -/
 abbrev accessibleKiosk (assistantPresent liveAudio otherSuitableMeasure : Prop) : Prop :=

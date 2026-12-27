@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국가교육위원회 설치 및 운영에 관한 법률 -/
 
 namespace KoreanLaw.EducationCommission
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1항. 설치 선언. -/
+def «설치».«국가교육위원회» : Institution .educationCommission :=
+  ⟨"국가교육위원회", "제2조제1항", .required, "사회적 합의에 기반한 교육비전, 중장기 정책 방향 및 교육제도 개선 등에 관한 국가교육발전계획 수립, 교육정책에 대한 국민의견 수렴ㆍ조정 등에 관한 업무를 수행하기 위하여 대통령 소속으로 국가교육위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+/-- 제16조제1항. 설치 선언. -/
+def «설치».«국민참여위원회» : Institution .educationCommission :=
+  ⟨"국민참여위원회", "제16조제1항", .required, "사회 각계의 의견을 폭넓게 수용하고 시민 참여와 사회적 합의에 기반하여 그 소관 사무를 추진하기 위하여 위원회 소속으로 국민참여위원회를 둔다."⟩
+
+/-- 제17조제1항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .educationCommission :=
+  ⟨"전문위원회", "제17조제1항", .optional, "위원회는 그 소관 사무에 관하여 실무적인 자문이나 심의ㆍ의결 사항에 관한 사전검토 등을 위하여 필요한 경우에는 위원회 소속으로 전문위원회를 둘 수 있다."⟩
+
+/-- 제18조제1항. 설치 선언. -/
+def «설치».«특별위원회» : Institution .educationCommission :=
+  ⟨"특별위원회", "제18조제1항", .optional, "위원회는 긴급하고 중요한 교육의제를 심의ㆍ의결하기 위하여 사전검토 또는 자문 등이 필요한 경우로서 위원장 또는 위원 3명 이상의 요구가 있는 때에는 재적위원 과반수의 동의를 얻어 기한을 정하여 위원회 소속으로 특별위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항. 국가교육위원회 총원과 위원장을 포함한 상임위원 수. -/
 abbrev composition (total standingMembers chairs : Nat) : Prop :=

@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국가경찰과 자치경찰의 조직 및 운영에 관한 법률 -/
 
 namespace KoreanLaw.PoliceOrganization
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제7조제1항. 설치 선언. -/
+def «설치».«국가경찰위원회» : Institution .policeOrganization :=
+  ⟨"국가경찰위원회", "제7조제1항", .required, "국가경찰행정에 관하여 제10조제1항 각 호의 사항을 심의ㆍ의결하기 위하여 행정안전부에 국가경찰위원회를 둔다."⟩
+
+/-- 제18조제1항. 설치 선언. -/
+def «설치».«시ㆍ도자치경찰위원회» : Institution .policeOrganization :=
+  ⟨"시ㆍ도자치경찰위원회", "제18조제1항", .qualified, "자치경찰사무를 관장하게 하기 위하여 특별시장ㆍ광역시장ㆍ특별자치시장ㆍ도지사ㆍ특별자치도지사(이하 \"시ㆍ도지사\"라 한다) 소속으로 시ㆍ도자치경찰위원회를 둔다. 다만, 제13조 후단에 따라 시ㆍ도에 2개의 시ㆍ도경찰청을 두는 경우 시ㆍ도지사 소속으로 2개의 시ㆍ도자치경찰위원회를 둘 수 있다."⟩
+
+/-- 제21조제1항. 설치 선언. -/
+def «설치».«시ㆍ도자치경찰위원회 위원추천위원회» : Institution .policeOrganization :=
+  ⟨"시ㆍ도자치경찰위원회 위원추천위원회", "제21조제1항", .required, "시ㆍ도자치경찰위원회 위원 추천을 위하여 시ㆍ도지사 소속으로 시ㆍ도자치경찰위원회 위원추천위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

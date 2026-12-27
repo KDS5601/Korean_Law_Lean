@@ -1,8 +1,41 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 물관리기본법 -/
 
 namespace KoreanLaw.WaterManagement
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제3조제1호. 정의 선언. -/
+def «정의».«물순환» : LegalTerm .waterManagement :=
+  ⟨"물순환", "제3조제1호", "“물순환”이란 강수(降水)가 지표수(地表水)와 지하수(地下水)로 되어 하천ㆍ호수ㆍ늪ㆍ바다 등으로 흐르거나 저장되었다가 증발하여 다시 강수로 되는 연속된 흐름을 말한다."⟩
+
+/-- 제3조제2호. 정의 선언. -/
+def «정의».«물관리» : LegalTerm .waterManagement :=
+  ⟨"물관리", "제3조제2호", "“물관리”란 모든 사람과 생명체가 물을 자연환경의 구성요소 및 사회ㆍ경제 활동의 필요요소이자 자원으로서 보전하고 경제적으로 이용하며, 가뭄ㆍ홍수로 인한 재해를 줄이거나 예방하는 일을 말한다."⟩
+
+/-- 제3조제3호. 정의 선언. -/
+def «정의».«수자원» : LegalTerm .waterManagement :=
+  ⟨"수자원", "제3조제3호", "“수자원”이란 인간의 생활이나 경제활동 및 자연환경 유지 등을 하는 데 이용할 수 있는 자원으로서의 물을 말한다."⟩
+
+/-- 제3조제4호. 정의 선언. -/
+def «정의».«유역» : LegalTerm .waterManagement :=
+  ⟨"유역", "제3조제4호", "“유역”이란 분수령(分水嶺)을 경계로 하여 하천 등이 모이는 일정한 구역을 말한다."⟩
+
+/-- 제20조제1항. 설치 선언. -/
+def «설치».«국가물관리위원회» : Institution .waterManagement :=
+  ⟨"국가물관리위원회", "제20조제1항", .required, "물관리에 관한 중요 사항을 심의ㆍ의결하기 위하여 대통령 소속으로 국가물관리위원회를 두고, 국가물관리위원회에 유역별로 유역물관리위원회를 둔다."⟩
+
+/-- 제20조제1항. 설치 선언. -/
+def «설치».«유역물관리위원회» : Institution .waterManagement :=
+  ⟨"유역물관리위원회", "제20조제1항", .required, "물관리에 관한 중요 사항을 심의ㆍ의결하기 위하여 대통령 소속으로 국가물관리위원회를 두고, 국가물관리위원회에 유역별로 유역물관리위원회를 둔다."⟩
+
+/-- 제26조제4항. 설치 선언. -/
+def «설치».«분과위원회» : Institution .waterManagement :=
+  ⟨"분과위원회", "제26조제4항", .optional, "물관리위원회의 효율적인 운영을 위하여 분과위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조제1항. 물 이용과 재해로부터의 보호 및 건강한 물환경에 대한 권리. -/
 abbrev waterRights (stableSupply suitableQuality disasterProtection healthyEnvironment : Prop) : Prop :=

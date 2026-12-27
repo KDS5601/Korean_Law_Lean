@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 기간제 및 단시간근로자 보호 등에 관한 법률 -/
 
 namespace KoreanLaw.FixedTermWork
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«기간제근로자» : LegalTerm .fixedTermWork :=
+  ⟨"기간제근로자", "제2조제1호", "\"기간제근로자\"라 함은 기간의 정함이 있는 근로계약(이하 \"기간제 근로계약\"이라 한다)을 체결한 근로자를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«단시간근로자» : LegalTerm .fixedTermWork :=
+  ⟨"단시간근로자", "제2조제2호", "\"단시간근로자\"라 함은 「근로기준법」 제2조의 단시간근로자를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«차별적 처우» : LegalTerm .fixedTermWork :=
+  ⟨"차별적 처우", "제2조제3호", "\"차별적 처우\"라 함은 다음 각 목의 사항에서 합리적인 이유 없이 불리하게 처우하는 것을 말한다.\n가. 「근로기준법」 제2조제1항제5호에 따른 임금\n나. 정기상여금, 명절상여금 등 정기적으로 지급되는 상여금\n다. 경영성과에 따른 성과금\n라. 그 밖에 근로조건 및 복리후생 등에 관한 사항"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조제1항. 반복 갱신을 합산한 총 계속근로기간이 2년을 넘는지와 단서 사유. -/
 abbrev permitted (exceedsTwoYears exceptionApplies : Prop) : Prop :=

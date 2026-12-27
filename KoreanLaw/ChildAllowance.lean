@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 아동수당법 -/
 
 namespace KoreanLaw.ChildAllowance
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«아동수당 수급권» : LegalTerm .childAllowance :=
+  ⟨"아동수당 수급권", "제2조제1호", "“아동수당 수급권”이란 이 법에 따른 아동수당을 받을 권리를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«아동수당 수급권자» : LegalTerm .childAllowance :=
+  ⟨"아동수당 수급권자", "제2조제2호", "“아동수당 수급권자”란 아동수당 수급권을 가진 아동을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«수급아동» : LegalTerm .childAllowance :=
+  ⟨"수급아동", "제2조제3호", "“수급아동”이란 제9조에 따라 아동수당의 지급이 결정되어 아동수당을 받을 예정이거나 받고 있는 아동을 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«보호자» : LegalTerm .childAllowance :=
+  ⟨"보호자", "제2조제4호", "“보호자”란 아동의 친권자ㆍ후견인 또는 그 밖의 사람으로서 아동을 사실상 보호ㆍ양육하고 있는 사람을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조제1항. 법률 제21489호 부칙 제2조제1항에 따른 2026년 이후의 연도별 연령 상한(미만). -/
 def ageLimit (year : Nat) : Option Nat :=

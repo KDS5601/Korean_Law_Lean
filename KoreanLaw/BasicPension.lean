@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 기초연금법 -/
 
 namespace KoreanLaw.BasicPension
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«기초연금 수급권» : LegalTerm .basicPension :=
+  ⟨"기초연금 수급권", "제2조제1호", "“기초연금 수급권(受給權)”이란 이 법에 따른 기초연금을 받을 권리를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«기초연금 수급권자» : LegalTerm .basicPension :=
+  ⟨"기초연금 수급권자", "제2조제2호", "“기초연금 수급권자”란 기초연금 수급권을 가진 사람을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«기초연금 수급자» : LegalTerm .basicPension :=
+  ⟨"기초연금 수급자", "제2조제3호", "“기초연금 수급자”란 이 법에 따라 기초연금을 지급받고 있는 사람을 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«소득인정액» : LegalTerm .basicPension :=
+  ⟨"소득인정액", "제2조제4호", "“소득인정액”이란 본인 및 배우자의 소득평가액과 재산의 소득환산액을 합산한 금액을 말한다. 이 경우 소득평가액과 재산의 소득환산액을 산정하는 소득 및 재산의 범위는 대통령령으로 정하고, 소득평가액과 재산의 소득환산액의 구체적인 산정방법은 보건복지부령으로 정한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항. 기초연금의 기본 연령과 소득인정액 요건. 직역연금 등 별도 제외 사유는 별개. -/
 abbrev basicCriteria (age recognizedIncome threshold : Nat) : Prop :=

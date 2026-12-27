@@ -1,8 +1,33 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 최저임금법 -/
 
 namespace KoreanLaw.MinimumWage
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«근로자» : LegalTerm .minimumWage :=
+  ⟨"근로자", "제2조", "이 법에서 \"근로자\", \"사용자\" 및 \"임금\"이란 「근로기준법」 제2조에 따른 근로자, 사용자 및 임금을 말한다."⟩
+
+/-- 제2조. 정의 선언. -/
+def «정의».«사용자» : LegalTerm .minimumWage :=
+  ⟨"사용자", "제2조", "이 법에서 \"근로자\", \"사용자\" 및 \"임금\"이란 「근로기준법」 제2조에 따른 근로자, 사용자 및 임금을 말한다."⟩
+
+/-- 제2조. 정의 선언. -/
+def «정의».«임금» : LegalTerm .minimumWage :=
+  ⟨"임금", "제2조", "이 법에서 \"근로자\", \"사용자\" 및 \"임금\"이란 「근로기준법」 제2조에 따른 근로자, 사용자 및 임금을 말한다."⟩
+
+/-- 제12조. 설치 선언. -/
+def «설치».«최저임금위원회» : Institution .minimumWage :=
+  ⟨"최저임금위원회", "제12조", .required, "최저임금에 관한 심의와 그 밖에 최저임금에 관한 중요 사항을 심의하기 위하여 고용노동부에 최저임금위원회를 둔다."⟩
+
+/-- 제19조제1항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .minimumWage :=
+  ⟨"전문위원회", "제19조제1항", .optional, "위원회는 필요하다고 인정하면 사업의 종류별 또는 특정 사항별로 전문위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항. 근로자를 사용하는 사업의 적용 범위. -/
 abbrev scope (employsWorkers onlyCohabitingRelatives domesticServant : Prop) : Prop :=

@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 고독사 예방 및 관리에 관한 법률 -/
 
 namespace KoreanLaw.LonelyDeaths
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«고독사» : LegalTerm .lonelyDeaths :=
+  ⟨"고독사", "제2조", "이 법에서 “고독사”란 가족, 친척 등 주변 사람들과 단절된 채 사회적 고립상태로 생활하던 사람이 자살ㆍ병사 등으로 임종하는 것을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

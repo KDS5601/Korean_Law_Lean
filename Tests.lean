@@ -7,6 +7,70 @@ open KoreanLaw
 private def check (ok : Bool) (message : String) : IO Unit :=
   unless ok do throw (IO.userError message)
 
+namespace Declarations
+open AdministrativeAppeals
+
+-- 사건 분류가 주어지면 설치기관과 해당 항이 함께 결정된다.
+example : («관할» («기관» := Nat) .«시도지사또는시도의회»).«소속» = .«국민권익위원회» := rfl
+example : («관할» (.«자체설치청또는그소속» (.«대통령령지정독립행정청» 11))).«소속» =
+    .«제1항행정청» (.«대통령령지정독립행정청» 11) := rfl
+example : («관할» (.«공동설립행정청» (some 3))).«소속» = .«시도지사» 3 := rfl
+example : («관할» (.«그밖의국가기관장또는그소속» (some 4))).«소속» =
+    .«직근상급행정기관» 4 := rfl
+example : «소속행정청» False True True := .inr ⟨trivial, trivial⟩
+example : ¬«소속행정청» False True False := by simp [«소속행정청»]
+example : «구성요건» («행정심판위원회».«중앙행정심판위원회» («기관» := Nat)) 70 1 4 := by
+  simp [«구성요건»]
+example : ¬«구성요건» («행정심판위원회».«중앙행정심판위원회» («기관» := Nat)) 70 1 5 := by
+  simp [«구성요건»]
+example : ¬«구성요건» (.«시도» 7) 51 1 0 := by simp [«구성요건», committee]
+
+def checks : IO Unit := do
+  let law := edition .administrativeAppeals
+  let cs := (law.translate? 6).getD #[]
+  let cases : List («처분청구분» Nat × Nat) := [
+    (.«자체설치청또는그소속» .«감사원», 1), (.«그밖의국가기관장또는그소속» none, 2),
+    (.«시도지사또는시도의회», 2), (.«공동설립행정청» none, 2),
+    (.«공동설립행정청» (some 9), 3), (.«시도소속» 8, 3), (.«시군구장또는그소속이나의회» 7, 3),
+    (.«그밖의국가기관장또는그소속» (some 5), 4)]
+  check (cs.size == 4) "행정심판법 제6조 설치 선언"
+  for (subject, n) in cases do
+    let d := («관할» subject).«설치근거»
+    check (d.citation == s!"제6조제{n}항" && cs[n-1]!.declarations.any fun x =>
+      x.name == d.name && x.citation == d.citation && x.installation == some .jurisdiction)
+      "행정심판위원회의 관할과 설치 근거"
+  let c := ((law.translate? 3).getD #[])[0]!
+  check (c.context.terms.any (·.refersTo «정의».«처분») &&
+    c.context.terms.any (·.refersTo «정의».«부작위») &&
+    c.context.terms.any (·.refersTo «정의».«행정청»)) "제3조에서 제2조의 용어 선언 참조"
+  let youth := ((edition .youth).translate? 1).getD #[]
+  check (youth[0]!.context.terms.any (·.refersTo Youth.«정의».«청소년») &&
+    !youth[0]!.context.terms.any (·.refersTo YouthProtection.«정의».«청소년»)) "법률별 용어 선언 구별"
+  check (SchoolLibraries.«설치».«학교도서관진흥위원회».mode == .required &&
+    «설치».«소위원회».mode == .optional) "설치와 재량 구분"
+  check («설치».«중앙행정심판위원회».wording.contains "제3항제3호에 해당하는 행정청은 제외한다")
+    "설치 조항에 딸린 관할 예외 보존"
+  let joint := (edition .apartmentManagement).declarationsAt "제71조제1항"
+  check (joint.size == 2 && joint.any (·.name == "중앙 공동주택관리 분쟁조정위원회") &&
+    joint.any (·.name == "지방 공동주택관리 분쟁조정위원회")) "같은 항에서 중앙과 지방을 구분"
+  let education := ((edition .educationOfficials).translate? 59).getD #[]
+  check (education[2]!.context.committee.any (·.name == "지방교육전문직원 인사위원회"))
+    "제3조의 인사위원회와 제59조의 인사위원회를 구분"
+  let housing := ((edition .housingLease).translate? 16).getD #[]
+  check (housing[1]!.context.committee.any (·.name == "주택임대차분쟁조정위원회"))
+    "같은 항에서 다시 쓰인 조정위원회 약칭보다 정식 명칭을 우선"
+  check (PersonalInformation.«정의».«개인정보».wording.contains "다. 가목" &&
+    YouthProtection.«정의».«청소년».wording.contains "1월 1일") "정의의 목과 단서 보존"
+  let assembly := ((edition .nationalAssembly).translate? 125).getD #[]
+  check (!assembly[1]!.context.committee.any (·.name == "청원심사소위원회"))
+    "청원심사소위원회가 위원장의 소속을 바꾸지 않음"
+  let architecture := ((edition .architecture).translate? 13).getD #[]
+  check (architecture[4]!.context.committee.any (·.name == "국가건축정책위원회"))
+    "분과위원회를 둘 수 있어도 국가건축정책위원회의 위원 임기 유지"
+  check ({ law with seq := 0 }.declarationsAt "제6조제2항").isEmpty "다른 판의 선언을 가져오지 않음"
+
+end Declarations
+
 namespace Synthetic
 open KoreanLaw.Consistency
 
@@ -392,6 +456,7 @@ private def checkAgeRules : IO Unit := do
     "아동복지법ㆍ아동청소년성보호법ㆍ게임산업법의 서로 다른 연령 기준"
 
 def main : IO Unit := do
+  Declarations.checks
   Synthetic.checks
   checkGeneralLaws
   checkRevisions

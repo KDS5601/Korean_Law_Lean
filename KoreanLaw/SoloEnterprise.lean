@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 1인 창조기업 육성에 관한 법률 -/
 
 namespace KoreanLaw.SoloEnterprise
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«1인 창조기업» : LegalTerm .soloEnterprise :=
+  ⟨"1인 창조기업", "제2조제1호", "“1인 창조기업”이란 창의성과 전문성을 갖춘 1인 또는 5인 미만의 공동사업자로서 상시근로자 없이 사업을 영위하는 자(부동산업 등 대통령령으로 정하는 업종을 영위하는 자는 제외한다)를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«청년 1인 창조기업» : LegalTerm .soloEnterprise :=
+  ⟨"청년 1인 창조기업", "제2조제2호", "“청년 1인 창조기업”이란 39세 이하인 청년이 소유하거나 경영하는 1인 창조기업으로서 대통령령으로 정하는 기준에 해당하는 기업을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조. 설립 촉진과 성장기반 조성을 통한 육성 및 국민경제 발전. -/
 abbrev purpose (encourageFormation createGrowthBase fosterEnterprises developEconomy : Prop) :=

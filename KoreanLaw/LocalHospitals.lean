@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 지방의료원의 설립 및 운영에 관한 법률 -/
 
 namespace KoreanLaw.LocalHospitals
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«지방의료원» : LegalTerm .localHospitals :=
+  ⟨"지방의료원", "제2조", "이 법에서 “지방의료원”이란 지역주민에 대한 의료사업을 수행할 목적으로 이 법에 따라 설립된 의료기관을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

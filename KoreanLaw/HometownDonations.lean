@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 고향사랑 기부금에 관한 법률 -/
 
 namespace KoreanLaw.HometownDonations
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«고향사랑 기부금» : LegalTerm .hometownDonations :=
+  ⟨"고향사랑 기부금", "제2조제1호", "“고향사랑 기부금”이란 지방자치단체가 주민복리 증진 등의 용도로 사용하기 위한 재원을 마련하기 위하여 해당 지방자치단체의 주민이 아닌 사람으로부터 자발적으로 제공받거나 모금을 통하여 취득하는 금전을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«고향사랑 기부금의 모금» : LegalTerm .hometownDonations :=
+  ⟨"고향사랑 기부금의 모금", "제2조제2호", "“고향사랑 기부금의 모금”이란 지방자치단체가 광고, 정보통신망의 이용, 그 밖의 방법으로 해당 지방자치단체에 고향사랑 기부금을 제공하여 줄 것을 다른 사람에게 의뢰ㆍ권유 또는 요구하는 행위를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제8조제3항. 한 사람이 올해 이미 낸 금액과 이번 기부금을 합한 연간 상한액(원). -/
 abbrev withinAnnualLimit (alreadyDonated donation : Nat) : Prop :=

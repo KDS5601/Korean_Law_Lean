@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 대안교육기관에 관한 법률 -/
 
 namespace KoreanLaw.AlternativeEducation
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«대안교육» : LegalTerm .alternativeEducation :=
+  ⟨"대안교육", "제2조제1호", "\"대안교육\"이란 개인적 특성과 필요에 맞는 다양한 교육내용 및 교육방법을 통하여 개개인의 소질과 적성 개발을 목적으로 하는 학습자 중심의 교육을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«대안교육기관» : LegalTerm .alternativeEducation :=
+  ⟨"대안교육기관", "제2조제2호", "\"대안교육기관\"이란 「초ㆍ중등교육법」 제4조에 따른 인가를 받지 아니하고 이 법 제5조에 따라 등록하여 대안교육을 실시하는 시설ㆍ법인 또는 단체(이하 \"시설등\"이라 한다)를 말한다."⟩
+
+/-- 제9조제1항. 설치 선언. -/
+def «설치».«대안교육기관등록운영위원회» : Institution .alternativeEducation :=
+  ⟨"대안교육기관등록운영위원회", "제9조제1항", .required, "교육감은 대안교육기관의 등록ㆍ운영 및 지원 등에 관한 사항을 심의하기 위하여 대안교육기관등록운영위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

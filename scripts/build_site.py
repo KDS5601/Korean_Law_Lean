@@ -7,7 +7,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 DIST = ROOT / "dist"
-DOC = re.compile(r"^/-- (제\d+조(?:의\d+)?)[\s\S]*?-/(?P<body>[\s\S]*?)(?=^/-- |^end |\Z)", re.M)
+DOC = re.compile(r"^/-- (제\d+조(?:의\d+)?)[\s\S]*?-/(?P<body>[\s\S]*?)(?=^/-- |^-- 법정 용어와 설치기관 선언 끝|^end |\Z)", re.M)
 
 
 def attach_definitions(law):
@@ -20,8 +20,16 @@ def attach_definitions(law):
         if a["deleted"] or not block["body"].strip():
             raise ValueError((module, block[1]))
         a.setdefault("line", text.count("\n", 0, block.start()) + 1)
+        if re.match(r"def «(?:정의|설치)»\.", block["body"].strip()):
+            a["declarationCount"] = a.get("declarationCount", 0) + 1
+        elif "declarationCount" in a and "logicLine" not in a:
+            a["logicLine"] = a["code"].count("\n") + 3
         a["code"] = (a.get("code", "") + "\n\n" + block[0]).strip()
     for a in articles.values():
+        declarations = [d for c in a["clauses"] for d in c.get("declarations", [])]
+        if (len(declarations) != a.get("declarationCount", 0) or
+                any(f'⟨"{d["name"]}", "{d["ref"]}"' not in a["code"] for d in declarations)):
+            raise ValueError((module, a["num"], "Lean declaration mismatch"))
         for c in a["clauses"]:
             for ref in c.get("refs", []):
                 target = articles[ref["num"]]

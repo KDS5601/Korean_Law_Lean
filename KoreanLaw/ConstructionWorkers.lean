@@ -1,8 +1,33 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 건설근로자의 고용개선 등에 관한 법률 -/
 
 namespace KoreanLaw.ConstructionWorkers
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«사업주» : LegalTerm .constructionWorkers :=
+  ⟨"사업주", "제2조제1호", "“사업주(事業主)”란 근로자를 고용하여 대통령령으로 정하는 건설업(이하 “건설업”이라 한다)을 하는 자로서 관계 법령에 따라 면허ㆍ허가ㆍ등록 등을 받거나 한 자를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«건설근로자» : LegalTerm .constructionWorkers :=
+  ⟨"건설근로자", "제2조제2호", "“건설근로자”란 「근로기준법」 제2조에 따른 근로자로서 건설업에 종사하는 자를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«원수급인» : LegalTerm .constructionWorkers :=
+  ⟨"원수급인", "제2조제3호", "“원수급인(元受給人)”이란 발주자로부터 건설업의 공사를 도급받은 사업주를 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«하수급인» : LegalTerm .constructionWorkers :=
+  ⟨"하수급인", "제2조제4호", "“하수급인(下受給人)”이란 원수급인으로부터 건설업의 공사를 도급받은 사업주와 그로부터 건설업의 공사를 도급받은 사업주를 말한다."⟩
+
+/-- 제2조제5호. 정의 선언. -/
+def «정의».«퇴직공제» : LegalTerm .constructionWorkers :=
+  ⟨"퇴직공제", "제2조제5호", "“퇴직공제(退職共濟)”란 사업주가 건설근로자를 피공제자로 하여 건설근로자공제회에 공제부금(共濟賦金)을 내고 그 피공제자가 건설업에서 퇴직하는 등의 경우에 건설근로자공제회가 퇴직공제금을 지급하는 것을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제7조의3제3항. 도급인이 임금 지급내역 확인 결과 미지급을 발견한 경우의 통보 의무. -/
 abbrev notifyNonpayment (recordsChecked unpaid notifiedMinister : Prop) : Prop :=

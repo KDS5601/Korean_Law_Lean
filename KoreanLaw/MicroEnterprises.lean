@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 소상공인기본법 -/
 
 namespace KoreanLaw.MicroEnterprises
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1항. 정의 선언. -/
+def «정의».«소상공인» : LegalTerm .microEnterprises :=
+  ⟨"소상공인", "제2조제1항", "이 법에서 “소상공인”이란 「중소기업기본법」 제2조제2항에 따른 소기업(小企業) 중 다음 각 호의 요건을 모두 갖춘 자를 말한다.\n1. 상시 근로자 수가 10명 미만일 것\n2. 업종별 상시 근로자 수 등이 대통령령으로 정하는 기준에 해당할 것"⟩
+
+/-- 제10조제6항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .microEnterprises :=
+  ⟨"전문위원회", "제10조제6항", .optional, "실무조정회의는 소관 사항을 전문적으로 검토하기 위하여 분과별 전문위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조제1항. 소기업에 해당하고 근로자 수와 업종별 기준을 모두 충족해야 한다. -/
 abbrev qualifies (smallEnterprise : Prop) (regularWorkers : Nat) (industryCriteria : Prop) : Prop :=

@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 주민등록법 -/
 
 namespace KoreanLaw.ResidentRegistration
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제7조의5제1항. 설치 선언. -/
+def «설치».«주민등록번호변경위원회» : Institution .residentRegistration :=
+  ⟨"주민등록번호변경위원회", "제7조의5제1항", .required, "주민등록번호의 변경에 관한 사항을 심사ㆍ의결하기 위하여 행정안전부에 주민등록번호변경위원회(이하 \"변경위원회\"라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제6조제1항. 주민등록 대상의 공통 요건. -/
 abbrev registration (listedPerson addressOrResidence foreigner : Prop) (intendedDays : Nat) : Prop :=

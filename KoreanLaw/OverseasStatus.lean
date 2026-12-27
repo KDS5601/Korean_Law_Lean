@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 재외동포의 출입국과 법적 지위에 관한 법률 -/
 
 namespace KoreanLaw.OverseasStatus
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«재외동포» : LegalTerm .overseasStatus :=
+  ⟨"재외동포", "제2조", "이 법에서 \"재외동포\"란 다음 각 호의 어느 하나에 해당하는 자를 말한다.\n1. 대한민국의 국민으로서 외국의 영주권(永住權)을 취득한 자 또는 영주할 목적으로 외국에 거주하고 있는 자(이하 \"재외국민\"이라 한다)\n2. 대한민국의 국적을 보유하였던 자(대한민국정부 수립 전에 국외로 이주한 동포를 포함한다) 또는 그 직계비속(直系卑屬)으로서 외국국적을 취득한 자 중 대통령령으로 정하는 자(이하 \"외국국적동포\"라 한다)"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제6조제2항. 신고한 국내거소 이전 후 기한 내에 신거소 관할 기관에 신고할 의무. -/
 abbrev moveReport (moved reportedToNewAuthority : Prop) (elapsedDays : Nat) : Prop :=

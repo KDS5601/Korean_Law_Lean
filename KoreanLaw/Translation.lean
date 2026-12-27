@@ -18,6 +18,7 @@ structure Clause where
   original : Line
   lineIndex : Nat := 0
   context : TranslationContext := {}
+  declarations : Array Registered := #[]
   items : Array Line := #[]
   condition : Option String := none
   exceptWhen : Option String := none
@@ -136,9 +137,19 @@ private def translateArticle (e : Edition) (ix : Terms.Index) (a : Article) : Ar
         | .note => continue
         | _ => terms := ix.references a paragraph i line.text terms
     let committee := ix.owner? a p prior c.effect
-    out := out.push { c with context := { terms, committee } }
-    -- 복합 문장이나 열거 항목의 머리말도 뒤의 항에 소속을 제공할 수 있다.
-    prior := ix.advance a p prior
+    let declarations := e.declarationsFor p.label
+    out := out.push { c with context := { terms, committee }, declarations }
+    -- 소위원회의 신설만으로 이 조의 ‘위원장’ 등을 하위 기관에 귀속시키지 않는다.
+    let inferred := ix.advance a p prior
+    prior := match (declarations.filter (·.installation.isSome)).toList with
+      | [d] =>
+        let subordinate := ["소위원회", "분과위원회", "전문위원회"].any (d.name.endsWith ·)
+        if subordinate && !a.heading.contains d.name then prior
+        else if a.heading.contains d.name || inferred.any (fun x =>
+            x.source.number == p.number && x.source.line == p.line && d.name.endsWith x.name)
+          then some ⟨d.name, p⟩
+        else inferred
+      | _ => inferred
   return out
 
 /-- 조문 순서를 유지한다. 삭제 표시는 빈 배열로 남긴다. -/

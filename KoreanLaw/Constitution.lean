@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 대한민국헌법. 의결정족수는 다른 절차 요건과 구분한다. 날짜는 기산을 마친 경과 일수이다. -/
 
 namespace KoreanLaw.Constitution
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제114조제1항. 설치 선언. -/
+def «설치».«선거관리위원회» : Institution .constitution :=
+  ⟨"선거관리위원회", "제114조제1항", .required, "선거와 국민투표의 공정한 관리 및 정당에 관한 사무를 처리하기 위하여 선거관리위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조. 체제와 주권의 원천에 대한 세 명제를 구별한다. -/
 structure Republic (Power : Type) where

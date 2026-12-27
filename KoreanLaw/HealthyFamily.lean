@@ -1,8 +1,33 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 건강가정기본법 -/
 
 namespace KoreanLaw.HealthyFamily
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제3조제1호. 정의 선언. -/
+def «정의».«가족» : LegalTerm .healthyFamily :=
+  ⟨"가족", "제3조제1호", "“가족”이라 함은 혼인ㆍ혈연ㆍ입양으로 이루어진 사회의 기본단위를 말한다."⟩
+
+/-- 제3조제2호. 정의 선언. -/
+def «정의».«가정» : LegalTerm .healthyFamily :=
+  ⟨"가정", "제3조제2호", "“가정”이라 함은 가족구성원이 생계 또는 주거를 함께 하는 생활공동체로서 구성원의 일상적인 부양ㆍ양육ㆍ보호ㆍ교육 등이 이루어지는 생활단위를 말한다."⟩
+
+/-- 제3조제2호의2. 정의 선언. -/
+def «정의».«1인가구» : LegalTerm .healthyFamily :=
+  ⟨"1인가구", "제3조제2호의2", "“1인가구”라 함은 1명이 단독으로 생계를 유지하고 있는 생활단위를 말한다."⟩
+
+/-- 제3조제3호. 정의 선언. -/
+def «정의».«건강가정» : LegalTerm .healthyFamily :=
+  ⟨"건강가정", "제3조제3호", "“건강가정”이라 함은 가족구성원의 욕구가 충족되고 인간다운 삶이 보장되는 가정을 말한다."⟩
+
+/-- 제3조제4호. 정의 선언. -/
+def «정의».«건강가정사업» : LegalTerm .healthyFamily :=
+  ⟨"건강가정사업", "제3조제4호", "“건강가정사업”이라 함은 건강가정을 저해하는 문제(이하 “가정문제”라 한다)의 발생을 예방하고 해결하기 위한 여러 가지 조치와 가족의 부양ㆍ양육ㆍ보호ㆍ교육 등의 가정기능을 강화하기 위한 사업을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조제1항. 가족 구성원으로서 안정되고 인간다운 가정생활을 할 권리. -/
 abbrev familyLife (citizen rightToStableAndDignifiedFamilyLife : Prop) : Prop :=

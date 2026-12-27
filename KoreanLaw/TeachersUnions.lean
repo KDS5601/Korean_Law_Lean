@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 교원의 노동조합 설립 및 운영 등에 관한 법률 -/
 
 namespace KoreanLaw.TeachersUnions
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«교원» : LegalTerm .teachersUnions :=
+  ⟨"교원", "제2조", "이 법에서 \"교원\"이란 다음 각 호의 어느 하나에 해당하는 사람을 말한다.\n1. 「유아교육법」 제20조제1항에 따른 교원\n2. 「초ㆍ중등교육법」 제19조제1항에 따른 교원\n3. 「고등교육법」 제14조제2항 및 제4항에 따른 교원. 다만, 강사는 제외한다."⟩
+
+/-- 제11조제1항. 설치 선언. -/
+def «설치».«교원 노동관계 조정위원회» : Institution .teachersUnions :=
+  ⟨"교원 노동관계 조정위원회", "제11조제1항", .required, "교원의 노동쟁의를 조정ㆍ중재하기 위하여 중앙노동위원회에 교원 노동관계 조정위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

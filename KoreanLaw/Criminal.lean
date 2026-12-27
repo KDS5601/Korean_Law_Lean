@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 형법 총칙. 불처벌·감경 사유의 해당 여부와 최종 처벌 여부를 구별한다. -/
 
 namespace KoreanLaw.Criminal
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제91조. 정의 선언. -/
+def «정의».«국헌을 문란할 목적» : LegalTerm .criminal :=
+  ⟨"국헌을 문란할 목적", "제91조", "본장에서 국헌을 문란할 목적이라 함은 다음 각호의 1에 해당함을 말한다.\n1. 헌법 또는 법률에 정한 절차에 의하지 아니하고 헌법 또는 법률의 기능을 소멸시키는 것\n2. 헌법에 의하여 설치된 국가기관을 강압에 의하여 전복 또는 그 권능행사를 불가능하게 하는 것"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조제1항·제2항. 행위 시 범죄였던 행위에 대하여 확정 전 한 번의 법률 변경을 비교한다. -/
 def governingLaw : Change → ApplicableLaw

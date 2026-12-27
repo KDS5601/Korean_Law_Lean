@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 사면법 -/
 
 namespace KoreanLaw.Pardons
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제10조의2제1항. 설치 선언. -/
+def «설치».«사면심사위원회» : Institution .pardons :=
+  ⟨"사면심사위원회", "제10조의2제1항", .required, "제10조제1항에 따른 특별사면, 특정한 자에 대한 감형 및 복권 상신의 적정성을 심사하기 위하여 법무부장관 소속으로 사면심사위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제3호. 형의 선고로 자격이 상실 또는 정지된 복권 대상. -/
 abbrev restoration (lostBySentence suspendedBySentence : Prop) : Prop :=

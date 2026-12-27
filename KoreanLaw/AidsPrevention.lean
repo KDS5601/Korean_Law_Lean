@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 후천성면역결핍증 예방법 -/
 
 namespace KoreanLaw.AidsPrevention
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«감염인» : LegalTerm .aidsPrevention :=
+  ⟨"감염인", "제2조제1호", "\"감염인\"이란 인체면역결핍바이러스에 감염된 사람을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«후천성면역결핍증환자» : LegalTerm .aidsPrevention :=
+  ⟨"후천성면역결핍증환자", "제2조제2호", "\"후천성면역결핍증환자\"란 감염인 중 대통령령으로 정하는 후천성면역결핍증 특유의 임상증상이 나타난 사람을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

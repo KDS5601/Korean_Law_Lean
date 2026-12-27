@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 성폭력방지 및 피해자보호 등에 관한 법률 -/
 
 namespace KoreanLaw.SexualViolencePrevention
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«성폭력» : LegalTerm .sexualViolencePrevention :=
+  ⟨"성폭력", "제2조제1호", "\"성폭력\"이란 「성폭력범죄의 처벌 등에 관한 특례법」 제2조제1항에 규정된 죄에 해당하는 행위를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«성폭력행위자» : LegalTerm .sexualViolencePrevention :=
+  ⟨"성폭력행위자", "제2조제2호", "\"성폭력행위자\"란 「성폭력범죄의 처벌 등에 관한 특례법」 제2조제1항에 해당하는 죄를 범한 사람을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«성폭력피해자» : LegalTerm .sexualViolencePrevention :=
+  ⟨"성폭력피해자", "제2조제3호", "\"성폭력피해자\"란 성폭력으로 인하여 직접적으로 피해를 입은 사람을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

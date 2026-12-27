@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 행정기관 소속 위원회의 설치ㆍ운영에 관한 법률 -/
 
 namespace KoreanLaw.GovernmentCommittees
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제7조의2제1항. 설치 선언. -/
+def «설치».«정책자문위원회» : Institution .governmentCommittees :=
+  ⟨"정책자문위원회", "제7조의2제1항", .optional, "행정기관의 장은 소관 정책에 관한 각계 전문가의 의견을 청취ㆍ반영하기 위하여 정책자문위원회를 설치ㆍ운영할 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

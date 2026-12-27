@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 산림기본법 -/
 
 namespace KoreanLaw.Forestry
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제3조제1호. 정의 선언. -/
+def «정의».«지속가능한 산림경영» : LegalTerm .forestry :=
+  ⟨"지속가능한 산림경영", "제3조제1호", "\"지속가능한 산림경영\"이란 산림의 생태적 건전성과 산림자원의 장기적인 유지ㆍ증진을 통하여 현재 세대뿐만 아니라 미래 세대의 사회적ㆍ경제적ㆍ생태적ㆍ문화적 및 정신적으로 다양한 산림수요를 충족하게 할 수 있도록 산림을 보호하고 경영하는 것을 말한다."⟩
+
+/-- 제3조제2호. 정의 선언. -/
+def «정의».«산촌» : LegalTerm .forestry :=
+  ⟨"산촌", "제3조제2호", "\"산촌\"이란 산림면적의 비율이 현저히 높고 인구밀도가 낮은 지역으로서 대통령령으로 정하는 지역을 말한다."⟩
+
+/-- 제3조제3호. 정의 선언. -/
+def «정의».«산림복지» : LegalTerm .forestry :=
+  ⟨"산림복지", "제3조제3호", "\"산림복지\"란 국민에게 산림을 기반으로 산림문화ㆍ휴양, 산림교육 및 치유 등의 서비스를 창출ㆍ제공함으로써 국민의 복리 증진에 기여하기 위한 경제적ㆍ사회적ㆍ정서적 지원을 말한다."⟩
+
+/-- 제3조제4호. 정의 선언. -/
+def «정의».«탄소흡수원» : LegalTerm .forestry :=
+  ⟨"탄소흡수원", "제3조제4호", "\"탄소흡수원\"이란 「탄소흡수원 유지 및 증진에 관한 법률」 제2조제10호에 따른 탄소흡수원을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제5조제1항. 산림의 합리적 보전 및 이용. -/
 abbrev balance (state localGov pursuingForestPolicyOrProject effortToBalanceConservationAndUse : Prop) : Prop :=

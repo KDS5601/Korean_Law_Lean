@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 주민소환에 관한 법률 -/
 
 namespace KoreanLaw.ResidentRecall
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제17조. 정의 선언. -/
+def «정의».«주민소환투표운동» : LegalTerm .residentRecall :=
+  ⟨"주민소환투표운동", "제17조", "이 법에서 \"주민소환투표운동\"이라 함은 주민소환투표에 부쳐지거나 부쳐질 사항에 관하여 찬성 또는 반대하는 행위를 말한다. 다만, 다음 각 호의 어느 하나에 해당하는 행위는 주민소환투표운동으로 보지 아니한다.\n1. 주민소환투표에 부쳐지거나 부쳐질 사항에 관한 단순한 의견개진 및 의사표시\n2. 주민소환투표운동에 관한 준비행위"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

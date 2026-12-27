@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 변호사시험법 -/
 
 namespace KoreanLaw.BarExam
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제14조제1항. 설치 선언. -/
+def «설치».«변호사시험 관리위원회» : Institution .barExam :=
+  ⟨"변호사시험 관리위원회", "제14조제1항", .required, "시험을 실시하기 위하여 법무부에 변호사시험 관리위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

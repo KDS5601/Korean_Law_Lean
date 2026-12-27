@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 중소기업기본법 -/
 
 namespace KoreanLaw.SmallEnterprises
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제20조의4제7항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .smallEnterprises :=
+  ⟨"전문위원회", "제20조의4제7항", .optional, "실무조정회의는 소관 사항을 전문적으로 검토하기 위하여 분과별 전문위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조제1항. 중소기업자의 범위 중 열거된 호 중 하나 이상에 해당하는 조건. -/
 abbrev anyItem2p1

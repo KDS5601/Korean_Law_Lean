@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 여성기업지원에 관한 법률 -/
 
 namespace KoreanLaw.WomenEnterprises
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«여성기업» : LegalTerm .womenEnterprises :=
+  ⟨"여성기업", "제2조제1호", "\"여성기업\"이란 여성이 소유하고 경영하는 기업으로서 대통령령으로 정하는 기준에 해당하는 기업을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«여성경제인» : LegalTerm .womenEnterprises :=
+  ⟨"여성경제인", "제2조제2호", "\"여성경제인\"이란 기업의 임원으로서 그 기업의 최고의사 결정에 참여하는 여성을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«공공기관» : LegalTerm .womenEnterprises :=
+  ⟨"공공기관", "제2조제3호", "\"공공기관\"이란 「중소기업제품 구매촉진 및 판로지원에 관한 법률」 제2조제2호에 따른 공공기관을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

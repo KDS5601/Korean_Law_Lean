@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국민의 형사재판 참여에 관한 법률 -/
 
 namespace KoreanLaw.JuryTrial
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«배심원» : LegalTerm .juryTrial :=
+  ⟨"배심원", "제2조제1호", "\"배심원\"이란 이 법에 따라 형사재판에 참여하도록 선정된 사람을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«국민참여재판» : LegalTerm .juryTrial :=
+  ⟨"국민참여재판", "제2조제2호", "\"국민참여재판\"이란 배심원이 참여하는 형사재판을 말한다."⟩
+
+/-- 제55조제1항. 설치 선언. -/
+def «설치».«국민사법참여위원회» : Institution .juryTrial :=
+  ⟨"국민사법참여위원회", "제55조제1항", .required, "국민참여재판의 시행경과에 대한 분석 등을 통하여 국민참여재판 제도의 최종적인 형태를 결정하기 위하여 대법원에 국민사법참여위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

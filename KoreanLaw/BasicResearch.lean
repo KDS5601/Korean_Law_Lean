@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 기초연구진흥 및 기술개발지원에 관한 법률 -/
 
 namespace KoreanLaw.BasicResearch
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«기초연구» : LegalTerm .basicResearch :=
+  ⟨"기초연구", "제2조", "이 법에서 \"기초연구\"란 기초과학(자연현상에 대한 탐구 자체를 목적으로 하며, 공학ㆍ의학ㆍ농학 등의 밑바탕이 되는 기초 원리와 이론에 관한 학문을 말한다) 또는 기초과학과 공학ㆍ의학ㆍ농학 등과의 융합을 통하여 새로운 이론과 지식 등을 창출하는 연구활동을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

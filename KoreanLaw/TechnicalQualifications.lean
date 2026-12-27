@@ -1,8 +1,37 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국가기술자격법 -/
 
 namespace KoreanLaw.TechnicalQualifications
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«국가기술자격» : LegalTerm .technicalQualifications :=
+  ⟨"국가기술자격", "제2조제1호", "\"국가기술자격\"이란 「자격기본법」에 따른 국가자격 중 산업과 관련이 있는 기술ㆍ기능 및 서비스 분야의 자격을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«국가기술자격의 등급» : LegalTerm .technicalQualifications :=
+  ⟨"국가기술자격의 등급", "제2조제2호", "\"국가기술자격의 등급\"이란 기술인력이 보유한 직무 수행능력의 수준에 따라 차등적으로 부여되는 국가기술자격의 단계를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«국가기술자격의 직무분야» : LegalTerm .technicalQualifications :=
+  ⟨"국가기술자격의 직무분야", "제2조제3호", "\"국가기술자격의 직무분야\"란 산업현장에서 요구되는 직무 수행능력의 내용에 따라 국가기술자격을 분류한 것으로서 고용노동부령으로 정하는 것을 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«국가기술자격의 종목» : LegalTerm .technicalQualifications :=
+  ⟨"국가기술자격의 종목", "제2조제4호", "\"국가기술자격의 종목\"이란 국가기술자격의 등급을 직종별로 구분한 것으로 국가기술자격 취득의 기본단위를 말한다."⟩
+
+/-- 제6조제1항. 설치 선언. -/
+def «설치».«국가기술자격 정책심의위원회» : Institution .technicalQualifications :=
+  ⟨"국가기술자격 정책심의위원회", "제6조제1항", .required, "국가기술자격제도에 관한 중요한 사항을 심의하기 위하여 고용노동부에 국가기술자격 정책심의위원회(이하 \"정책심의회\"라 한다)를 둔다."⟩
+
+/-- 제6조제4항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .technicalQualifications :=
+  ⟨"전문위원회", "제6조제4항", .optional, "정책심의회를 효율적으로 운영하기 위하여 필요하다고 인정하는 경우에는 정책심의회에 분야별로 전문위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

@@ -218,6 +218,8 @@ def scan (editions : List Edition) : Report := Id.run do
       report := { report with articles := report.articles + 1 }
       for c in clauses do
         report := { report with clauses := report.clauses + 1 }
+        -- 용어의 뜻을 정한 선언은 별개의 행위 의무나 금지로 해석하지 않는다.
+        if c.declarations.any (·.installation.isNone) then continue
         if !c.items.isEmpty || c.unsplitConnective?.isSome || c.unsplitSentence?.isSome then continue
         let paragraph := match c.original.part with | .paragraph n => n | _ => 0
         let ref := Ref.mk e.code a.number paragraph

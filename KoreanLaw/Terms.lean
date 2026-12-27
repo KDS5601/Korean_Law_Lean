@@ -1,4 +1,4 @@
-import KoreanLaw.Source.Types
+import KoreanLaw.Registry
 import Std.Data.HashMap.Basic
 
 /-! 시행본 안에서 정의와 약칭의 근거를 찾는다. 정의의 단서나 인용 법률을
@@ -33,7 +33,13 @@ structure TermUse where
   kind : TermKind
   source : Provision
   committeeName : Option String := none
+  declaration : Option Registered := none
   deriving Repr, Inhabited
+
+/-- 명칭과 근거가 일치하는 해당 법령의 컴파일된 용어 선언을 참조한다. -/
+def TermUse.refersTo {law : Code} (t : TermUse) (term : LegalTerm law) : Bool :=
+  t.declaration.any fun d => d.law == law && d.citation == term.citation &&
+    d.name == term.name && d.wording == term.wording
 
 /-- 약칭의 철자만으로 정식 명칭을 추측하지 않는다. 소속은 별도로 기록한다. -/
 structure Committee where
@@ -105,19 +111,39 @@ private def definition? (a : Article) (s : String) (defaultScope : Option Scope)
       tail.contains "말한다."))
   return (words, scope)
 
-private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultScope : Option Scope) :
+private def Index.declare (ix : Index) (a : Article) (p : Provision) (defaultScope : Option Scope)
+    (declared : Array Registered) :
     Index := Id.run do
   let text := (p.text.replace "“" "\"").replace "”" "\""
   let mut out := ix
-  if let some (words, scope) := definition? a text defaultScope then
-    for word in words do
-      out := out.add { word, kind := .definition, source := p } scope
+  let parsed := definition? a text defaultScope
+  if declared.isEmpty then
+    -- 미등록 시행본과 시험 조문에서도 원문의 명시적 정의를 읽을 수 있다.
+    if let some (words, scope) := parsed then
+      for word in words do
+        out := out.add { word, kind := .definition, source := p } scope
+  else
+    -- 한자 병기와 공동 정의는 등록된 이름을 쓴다. 특정 항을 가리키는 등
+    -- 해석하지 못한 한정 문구를 법령 전체에 확대하지 않는다.
+    let first := text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳') ||
+      c.isDigit || c == '의' || c == '.'
+    let scope := (parsed.map Prod.snd) <|>
+      (if first.startsWith "본장에서 " then (chapter? a).map Scope.chapter
+       else if first.startsWith "\"" || !text.contains "\"" then defaultScope
+       else scope? a ((first.toString.splitOn "\"").headD "").trimAscii.toString)
+    if let some scope := scope then
+      for d in declared do
+        if d.installation.isNone then
+          out := out.add { word := d.name, kind := .definition, source := p, declaration := some d } scope
   let parts := text.splitOn "(이하 "
   for before in parts, after in parts.drop 1 do
     let region :: alias :: close :: _ := after.splitOn "\"" | continue
     let some scope := scope? a region.trimAscii.toString | continue
     unless close.startsWith "이라 한다)" || close.startsWith "라 한다)" do continue
-    let full := (before.takeEndWhile hangul).toString
+    -- 한 항에 정식 명칭과 약칭으로 쓴 설치 근거가 함께 있을 수 있다.
+    let full := declared.foldl (init := (before.takeEndWhile hangul).toString) fun name d =>
+      if d.installation.isSome && d.name.length > name.length && before.endsWith d.name
+      then d.name else name
     let committeeName := if alias.endsWith "위원회" && full.endsWith "위원회" &&
         full != "위원회" then some full else none
     out := out.add { word := alias, kind := .alias, source := p, committeeName } scope
@@ -148,9 +174,11 @@ def index (e : Edition) : Index := Id.run do
       if l.text.contains "사용하는 용어" then
         let intro := (l.text.dropWhile fun c => c.isWhitespace || ('①' ≤ c && c ≤ '⑳')).toString
         defaultScope := scope? a ((intro.splitOn "사용하는 용어").headD "").trimAscii.toString
-      unless l.text.contains "“" || l.text.contains "\"" || l.text.startsWith "본법에서 " do continue
+      unless defaultScope.isSome || l.text.contains "“" || l.text.contains "\"" ||
+          l.text.startsWith "본법에서 " || l.text.startsWith "본장에서 " do continue
       let sub := match l.part with | .detail n => letter ++ s!"{n})" | _ => letter
-      ix := ix.declare a ⟨e.code, e.seq, a.number, paragraph, item, i, l.text, sub⟩ defaultScope
+      let p : Provision := ⟨e.code, e.seq, a.number, paragraph, item, i, l.text, sub⟩
+      ix := ix.declare a p defaultScope (e.declarationsAt p.label)
   return ix
 
 private def Entry.applies (d : Entry) (a : Article) (paragraph line : Nat) : Bool := Id.run do
@@ -242,7 +270,7 @@ def Index.advance (ix : Index) (a : Article) (p : Provision) (prior : Option Com
   return prior
 
 private def memberRole (s : String) : Bool :=
-  !s.startsWith "위원회" && (s.startsWith "위원" || s.startsWith "부위원장" ||
+  !(s.takeWhile hangul).toString.contains "위원회" && (s.startsWith "위원" || s.startsWith "부위원장" ||
     s.startsWith "위촉위원" || s.startsWith "상임위원" || s.startsWith "비상임위원")
 
 /-- 명시한 위원회와 직위를 분리한다. 직위만 쓰면 소속은 문맥에서 찾는다. -/

@@ -97,6 +97,51 @@ class ArticleTest(unittest.TestCase):
 
 
 class RuleTest(unittest.TestCase):
+    def test_declarations_without_partial_rules(self):
+        manual = "namespace KoreanLaw.Sample\n\ndef manual : Nat := 7\n\nend KoreanLaw.Sample\n"
+        source = '''  ⟨⟨2, 0⟩, false, "", "제2조(정의)", #[
+    ⟨.body, "이 법에서 사용하는 용어의 뜻은 다음과 같다."⟩,
+    ⟨.item ⟨1, 0⟩, "1. “분쟁”이란 다음 각 목의 사유를 말한다. 다만, 합의가 있으면 제외한다."⟩,
+    ⟨.subitem "가", "가. 계약의 해지"⟩,
+    ⟨.item ⟨1, 2⟩, "1의2. “재결(裁決)”이란 위원회의 판단을 말한다."⟩]⟩'''
+        result = rules.refresh("Sample", manual, source)
+        self.assertEqual(result, rules.refresh("Sample", result, source))
+        self.assertIn("def «정의».«분쟁» : LegalTerm .sample", result)
+        self.assertIn("합의가 있으면 제외한다.\\n가. 계약의 해지", result)
+        self.assertIn('⟨"재결", "제2조제1호의2"', result)
+        self.assertNotIn("«재결(裁決)»", result)
+        changed = rules.refresh("Sample", result, source.replace("분쟁", "다툼"))
+        self.assertNotIn("분쟁", changed)
+        self.assertIn("«다툼»", changed)
+        self.assertIn("def manual : Nat := 7", changed)
+        self.assertNotIn("LegalTerm", rules.refresh("Sample", changed, source.replace("false", "true")))
+        with self.assertRaises(ValueError):
+            rules.refresh("Sample", result.replace(rules.declarations.END, ""), source)
+
+    def test_institutions_are_distinct_and_keep_conditions(self):
+        clauses = [
+            ("제1조", "", "목적", [("body", "이 법은 가위원회를 설치하고 그 운영에 관하여 규정함을 목적으로 한다.")]),
+            ("제2조제1항", "", "분쟁 조정위원회의 설치", [
+                ("paragraph 1", "① 중앙 분쟁 조정위원회를 두고, 지방 분쟁 조정위원회를 둔다.")]),
+            ("제2조제2항", "", "분쟁 조정위원회의 설치", [
+                ("paragraph 2", "② 분과위원회 및 소위원회를 둘 수 있다.")]),
+            ("제3조", "", "설치", [("body", "가위원회를 둔다. 다만, 다른 기관에서 대행할 수 있다.")]),
+            ("제4조", "", "보고", [("body", "가위원회를 두고 있는 기관은 관련 사항을 보고한다.")]),
+            ("제5조", "", "관할", [("body", "도지사에 두는 나위원회에서 심리ㆍ재결한다."),
+                              ("item ⟨1, 0⟩", "1. 소속 행정청")]),
+        ]
+        symbols = list(rules.declarations.symbols(clauses))
+        self.assertCountEqual([(s.name, s.kind) for s in symbols], [
+            ("중앙 분쟁 조정위원회", "required"), ("지방 분쟁 조정위원회", "required"),
+            ("분과위원회", "optional"), ("소위원회", "optional"),
+            ("가위원회", "qualified"), ("나위원회", "jurisdiction")])
+        self.assertIn("1. 소속 행정청", symbols[-1].wording)
+        repeated = [("제6조제" + str(i) + "항", "", "설치", [("body", "가위원회를 둔다.")])
+                    for i in (1, 2)]
+        first, second = rules.declarations.render("Sample", repeated)
+        self.assertIn("«가위원회_제6조제1항»", first)
+        self.assertIn("«가위원회_제6조제2항»", second)
+
     def test_deleted_entries_and_alternatives(self):
         source = '''  ⟨⟨1, 0⟩, true, "", "제1조", #[
     ⟨.body, "삭제 <2023. 1. 1.>"⟩]⟩,

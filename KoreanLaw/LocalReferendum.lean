@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 주민투표법 -/
 
 namespace KoreanLaw.LocalReferendum
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제20조제1항. 정의 선언. -/
+def «정의».«투표운동» : LegalTerm .localReferendum :=
+  ⟨"투표운동", "제20조제1항", "이 법에서 “투표운동”이라 함은 주민투표에 부쳐진 사항에 관하여 찬성 또는 반대하게 하거나 주민투표에 부쳐진 두 가지 사항중 하나를 지지하게 하는 행위를 말한다. 다만, 주민투표에 부쳐진 사항에 관한 단순한 의견개진 및 의사표시는 투표운동으로 보지 아니한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제5조제1항ㆍ제2항. 연령은 투표일, 등록과 체류 등은 투표인명부 작성기준일 기준. -/
 abbrev eligible (ageOnElectionDay : Nat) (resident registeredLocally foreignResident

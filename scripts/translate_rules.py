@@ -9,6 +9,8 @@ import json
 from pathlib import Path
 import re
 
+import declarations
+
 ROOT = Path(__file__).resolve().parents[1] / "KoreanLaw"
 MARK = "-- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다."
 ARTICLE = re.compile(r'^  ⟨⟨(\d+), (\d+)⟩, (true|false), (".*?"), (".*"), #\[$')
@@ -164,6 +166,9 @@ def blocks(source):
 
 
 def refresh(module, old, source):
+    old = declarations.refresh(module, old, articles(source))
+    if MARK not in old:
+        return old
     manual, marker, _ = old.partition(MARK)
     rules = list(blocks(source))
     if not marker or not rules:
@@ -176,19 +181,21 @@ def main():
     parser.add_argument("--write", action="store_true", help="replace marked sections after reviewing sources")
     args = parser.parse_args()
     changed = []
-    checked = 0
-    for path in sorted(ROOT.glob("*.lean")):
-        old = path.read_text(encoding="utf-8")
-        if MARK not in old:
+    checked = partial = 0
+    for src in sorted((ROOT / "Source").glob("*.lean")):
+        if src.name == "Types.lean":
             continue
-        source = (ROOT / "Source" / path.name).read_text(encoding="utf-8")
+        path = ROOT / src.name
+        old = path.read_text(encoding="utf-8")
+        partial += MARK in old
+        source = src.read_text(encoding="utf-8")
         generated = refresh(path.stem, old, source)
         checked += 1
         if generated != old:
             changed.append(path.stem)
             if args.write:
                 path.write_text(generated, encoding="utf-8")
-    print(f"{checked}개 법률 검사, {len(changed)}개 차이", *changed)
+    print(f"{checked}개 법령의 선언 및 {partial}개 법률의 부분 조건 검사, {len(changed)}개 차이", *changed)
     if changed and not args.write:
         raise SystemExit(1)
 

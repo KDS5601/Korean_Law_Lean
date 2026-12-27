@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 행정사법 -/
 
 namespace KoreanLaw.AdministrativeAgents
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제7조제1항. 설치 선언. -/
+def «설치».«행정사자격심의위원회» : Institution .administrativeAgents :=
+  ⟨"행정사자격심의위원회", "제7조제1항", .optional, "행정사 자격의 취득과 관련된 다음 각 호의 사항을 심의하기 위하여 행정안전부에 행정사자격심의위원회를 둘 수 있다.\n1. 행정사 자격시험 과목 등 시험에 관한 사항\n2. 행정사 자격시험 선발 인원의 결정에 관한 사항\n3. 행정사 자격시험의 일부면제 대상자의 요건에 관한 사항\n4. 그 밖에 행정사 자격의 취득과 관련한 중요 사항"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 소비자생활협동조합법 -/
 
 namespace KoreanLaw.ConsumerCooperatives
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«조합» : LegalTerm .consumerCooperatives :=
+  ⟨"조합", "제2조제1호", "\"조합\"이란 제1조의 목적을 달성하기 위하여 이 법에 따라 설립된 소비자생활협동조합을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«연합회» : LegalTerm .consumerCooperatives :=
+  ⟨"연합회", "제2조제2호", "\"연합회\"란 조합의 공동이익을 도모하기 위하여 이 법에 따라 설립된 소비자생활협동조합 연합회를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«전국연합회» : LegalTerm .consumerCooperatives :=
+  ⟨"전국연합회", "제2조제3호", "\"전국연합회\"란 조합과 연합회의 공동이익을 도모하기 위하여 이 법에 따라 설립된 소비자생활협동조합 전국연합회를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

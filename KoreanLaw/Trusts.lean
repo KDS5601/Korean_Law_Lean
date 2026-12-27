@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 신탁법 -/
 
 namespace KoreanLaw.Trusts
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«신탁» : LegalTerm .trusts :=
+  ⟨"신탁", "제2조", "이 법에서 \"신탁\"이란 신탁을 설정하는 자(이하 \"위탁자\"라 한다)와 신탁을 인수하는 자(이하 \"수탁자\"라 한다) 간의 신임관계에 기하여 위탁자가 수탁자에게 특정의 재산(영업이나 저작재산권의 일부를 포함한다)을 이전하거나 담보권의 설정 또는 그 밖의 처분을 하고 수탁자로 하여금 일정한 자(이하 \"수익자\"라 한다)의 이익 또는 특정의 목적을 위하여 그 재산의 관리, 처분, 운용, 개발, 그 밖에 신탁 목적의 달성을 위하여 필요한 행위를 하게 하는 법률관계를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제5항. 수탁자가 타인에게 다시 신탁을 설정할 수 있는 일반 요건. 신탁행위에 다른 정함이 없는 경우. -/
 abbrev furtherTrust (neededForPurpose beneficiaryConsent : Prop) : Prop :=

@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 공무원의 노동조합 설립 및 운영 등에 관한 법률 -/
 
 namespace KoreanLaw.OfficialsUnions
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«공무원» : LegalTerm .officialsUnions :=
+  ⟨"공무원", "제2조", "이 법에서 \"공무원\"이란 「국가공무원법」 제2조 및 「지방공무원법」 제2조에서 규정하고 있는 공무원을 말한다. 다만, 「국가공무원법」 제66조제1항 단서 및 「지방공무원법」 제58조제1항 단서에 따른 사실상 노무에 종사하는 공무원과 「교원의 노동조합 설립 및 운영 등에 관한 법률」의 적용을 받는 교원인 공무원은 제외한다."⟩
+
+/-- 제14조제1항. 설치 선언. -/
+def «설치».«공무원 노동관계 조정위원회» : Institution .officialsUnions :=
+  ⟨"공무원 노동관계 조정위원회", "제14조제1항", .required, "제8조에 따른 단체교섭이 결렬된 경우 이를 조정ㆍ중재하기 위하여 중앙노동위원회에 공무원 노동관계 조정위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+/-- 제15조제1항. 설치 선언. -/
+def «설치».«소위원회» : Institution .officialsUnions :=
+  ⟨"소위원회", "제15조제1항", .required, "위원회에는 전원회의와 소위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

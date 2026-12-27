@@ -1,8 +1,33 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 재한외국인 처우 기본법 -/
 
 namespace KoreanLaw.ForeignResidents
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«재한외국인» : LegalTerm .foreignResidents :=
+  ⟨"재한외국인", "제2조제1호", "\"재한외국인\"이란 대한민국의 국적을 가지지 아니한 자로서 대한민국에 거주할 목적을 가지고 합법적으로 체류하고 있는 자를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«재한외국인에 대한 처우» : LegalTerm .foreignResidents :=
+  ⟨"재한외국인에 대한 처우", "제2조제2호", "\"재한외국인에 대한 처우\"란 국가 및 지방자치단체가 재한외국인을 그 법적 지위에 따라 적정하게 대우하는 것을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«결혼이민자» : LegalTerm .foreignResidents :=
+  ⟨"결혼이민자", "제2조제3호", "\"결혼이민자\"란 대한민국 국민과 혼인한 적이 있거나 혼인관계에 있는 재한외국인을 말한다."⟩
+
+/-- 제8조제1항. 설치 선언. -/
+def «설치».«외국인정책위원회» : Institution .foreignResidents :=
+  ⟨"외국인정책위원회", "제8조제1항", .required, "외국인정책에 관한 주요 사항을 심의ㆍ조정하기 위하여 국무총리 소속으로 외국인정책위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+/-- 제8조제4항. 설치 선언. -/
+def «설치».«외국인정책실무위원회» : Institution .foreignResidents :=
+  ⟨"외국인정책실무위원회", "제8조제4항", .required, "위원회에 상정할 안건과 위원회에서 위임한 안건을 처리하기 위하여 위원회에 외국인정책실무위원회(이하 \"실무위원회\"라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조. 국가 및 지방자치단체의 책무. -/
 abbrev policy (state localGov adoptionEffort implementationEffort : Prop) : Prop :=

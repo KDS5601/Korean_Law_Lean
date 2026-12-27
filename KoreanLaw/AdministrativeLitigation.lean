@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 행정소송법 -/
 
 namespace KoreanLaw.AdministrativeLitigation
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1항제1호. 정의 선언. -/
+def «정의».«처분등» : LegalTerm .administrativeLitigation :=
+  ⟨"처분등", "제2조제1항제1호", "“처분등”이라 함은 행정청이 행하는 구체적 사실에 관한 법집행으로서의 공권력의 행사 또는 그 거부와 그 밖에 이에 준하는 행정작용(이하 “處分”이라 한다) 및 행정심판에 대한 재결을 말한다."⟩
+
+/-- 제2조제1항제2호. 정의 선언. -/
+def «정의».«부작위» : LegalTerm .administrativeLitigation :=
+  ⟨"부작위", "제2조제1항제2호", "“부작위”라 함은 행정청이 당사자의 신청에 대하여 상당한 기간내에 일정한 처분을 하여야 할 법률상 의무가 있음에도 불구하고 이를 하지 아니하는 것을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조. 행정소송의 네 가지 종류. -/
 inductive Action where

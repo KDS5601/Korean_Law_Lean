@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 약관의 규제에 관한 법률 -/
 
 namespace KoreanLaw.StandardTerms
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«약관» : LegalTerm .standardTerms :=
+  ⟨"약관", "제2조제1호", "“약관”이란 그 명칭이나 형태 또는 범위에 상관없이 계약의 한쪽 당사자가 여러 명의 상대방과 계약을 체결하기 위하여 일정한 형식으로 미리 마련한 계약의 내용을 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«사업자» : LegalTerm .standardTerms :=
+  ⟨"사업자", "제2조제2호", "“사업자”란 계약의 한쪽 당사자로서 상대 당사자에게 약관을 계약의 내용으로 할 것을 제안하는 자를 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«고객» : LegalTerm .standardTerms :=
+  ⟨"고객", "제2조제3호", "“고객”이란 계약의 한쪽 당사자로서 사업자로부터 약관을 계약의 내용으로 할 것을 제안받은 자를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조. 사업자와 고객이 약관과 다르게 합의한 사항의 우선 적용. -/
 abbrev priority (differentAgreement agreementPrevails : Prop) : Prop :=

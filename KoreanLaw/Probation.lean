@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 보호관찰 등에 관한 법률 -/
 
 namespace KoreanLaw.Probation
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제5조제1항. 설치 선언. -/
+def «설치».«심사위원회» : Institution .probation :=
+  ⟨"심사위원회", "제5조제1항", .required, "보호관찰에 관한 사항을 심사ㆍ결정하기 위하여 법무부장관 소속으로 보호관찰 심사위원회(이하 “심사위원회”라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제7조제1항. 심사위원회 위원장 포함 정원과 제4항의 상임위원 상한. -/
 abbrev committee (members standingMembers : Nat) : Prop :=

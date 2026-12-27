@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 한국은행법 -/
 
 namespace KoreanLaw.BankOfKorea
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제11조제1항. 정의 선언. -/
+def «정의».«금융기관» : LegalTerm .bankOfKorea :=
+  ⟨"금융기관", "제11조제1항", "이 법에서 \"금융기관\"이란 「은행법」 제2조에 따른 은행과 「금융지주회사법」에 따른 은행지주회사를 말한다."⟩
+
+/-- 제12조. 설치 선언. -/
+def «설치».«금융통화위원회» : Institution .bankOfKorea :=
+  ⟨"금융통화위원회", "제12조", .required, "한국은행에 정책결정기구로서 금융통화위원회를 둔다."⟩
+
+/-- 제77조제2항. 정의 선언. -/
+def «정의».«정부대행기관» : LegalTerm .bankOfKorea :=
+  ⟨"정부대행기관", "제77조제2항", "제1항에서 \"정부대행기관\"이란 생산ㆍ구매ㆍ판매 또는 배급에 있어서 정부를 위하여 공공의 사업 또는 기능을 수행하는 법인으로서 정부가 지정한 법인을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제21조제2항. 금융통화위원회의 일반 의결 요건. 특별 규정이 없는 경우. -/
 abbrev passes (v : Vote) : Prop :=

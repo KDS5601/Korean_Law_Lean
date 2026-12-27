@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 법무사법 -/
 
 namespace KoreanLaw.JudicialScriveners
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제5조의3제1항. 설치 선언. -/
+def «설치».«법무사자격 심의위원회» : Institution .judicialScriveners :=
+  ⟨"법무사자격 심의위원회", "제5조의3제1항", .optional, "법무사자격의 취득과 관련한 다음 각 호의 사항을 심의하기 위하여 법원행정처에 법무사자격 심의위원회를 둘 수 있다.\n1. 법무사시험의 과목과 문제 등 시험에 관한 사항\n2. 시험 선발인원의 결정에 관한 사항\n3. 시험의 일부 면제 대상자에 관한 사항\n4. 그 밖에 법무사자격의 취득과 관련한 중요 사항"⟩
+
+/-- 제49조제1항. 설치 선언. -/
+def «설치».«법무사 징계위원회» : Institution .judicialScriveners :=
+  ⟨"법무사 징계위원회", "제49조제1항", .required, "법무사에 대한 징계의결을 하기 위하여 지방법원에 법무사 징계위원회를 둔다."⟩
+
+/-- 제60조제1항. 설치 선언. -/
+def «설치».«분쟁조정위원회» : Institution .judicialScriveners :=
+  ⟨"분쟁조정위원회", "제60조제1항", .required, "위임인과 법무사 사이 또는 법무사와 법무사 사이의 직무상 분쟁을 조정하거나 그 고충을 처리하기 위하여 지방법무사회에 분쟁조정위원회를 둔다."⟩
+
+/-- 제66조제1항. 설치 선언. -/
+def «설치».«등록심사위원회» : Institution .judicialScriveners :=
+  ⟨"등록심사위원회", "제66조제1항", .required, "제9조에 따른 등록거부와 제10조제3호 및 제11조에 따른 등록취소에 관한 사항을 심사하기 위하여 대한법무사협회에 등록심사위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조제2항. 제1항제1호부터 제3호의 서류 중 다른 법률의 제한을 받는 서류에 대한 작성 금지. -/
 abbrev drafting (listedDocument restrictedByOtherLaw drafted : Prop) : Prop :=

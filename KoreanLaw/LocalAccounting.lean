@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 지방회계법 -/
 
 namespace KoreanLaw.LocalAccounting
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«중앙관서의 장» : LegalTerm .localAccounting :=
+  ⟨"중앙관서의 장", "제2조", "이 법에서 \"중앙관서의 장\"이란 다음 각 호의 어느 하나에 해당하는 사람을 말한다.\n1. 「헌법」이나 「정부조직법」, 그 밖의 법률에 따라 설치된 중앙행정기관의 장\n2. 국회사무총장, 법원행정처장, 헌법재판소사무처장 및 중앙선거관리위원회사무총장"⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조. 정의 중 열거된 호 중 하나 이상에 해당하는 조건. -/
 abbrev anyItem2

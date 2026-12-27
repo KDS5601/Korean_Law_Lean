@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 암관리법 -/
 
 namespace KoreanLaw.Cancer
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제6조. 설치 선언. -/
+def «설치».«국가암관리위원회» : Institution .cancer :=
+  ⟨"국가암관리위원회", "제6조", .required, "종합계획의 수립 등 암관리에 관한 중요사항을 심의하기 위하여 보건복지부장관 소속으로 국가암관리위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+/-- 제7조제3항. 설치 선언. -/
+def «설치».«전문위원회» : Institution .cancer :=
+  ⟨"전문위원회", "제7조제3항", .optional, "위원회는 업무를 효율적으로 수행하기 위하여 위원회의 위원과 외부 전문가로 구성되는 분야별 전문위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 경제사회노동위원회법 -/
 
 namespace KoreanLaw.LaborCouncil
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제3조제1항. 설치 선언. -/
+def «설치».«경제사회노동위원회» : Institution .laborCouncil :=
+  ⟨"경제사회노동위원회", "제3조제1항", .required, "경제사회노동위원회(이하 “위원회”라 한다)는 대통령 소속으로 둔다."⟩
+
+/-- 제8조제1항. 설치 선언. -/
+def «설치».«운영위원회» : Institution .laborCouncil :=
+  ⟨"운영위원회", "제8조제1항", .required, "위원회는 다음 각 호의 사항을 처리하기 위하여 운영위원회를 둔다.\n1. 위원회 회의에 상정할 의안의 검토ㆍ조정\n2. 위원회로부터 위임받은 사항의 처리\n3. 그 밖에 위원회 활동의 지원"⟩
+
+/-- 제11조제1항. 설치 선언. -/
+def «설치».«특별위원회» : Institution .laborCouncil :=
+  ⟨"특별위원회", "제11조제1항", .optional, "위원회는 긴급한 현안에 대응하거나 다른 법률에서 심의하도록 규정된 업무를 수행하기 위하여 운영위원회에 특별위원회를 둘 수 있다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

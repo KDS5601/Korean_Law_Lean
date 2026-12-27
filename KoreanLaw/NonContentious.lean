@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 비송사건절차법 -/
 
 namespace KoreanLaw.NonContentious
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제31조. 정의 선언. -/
+def «정의».«신청» : LegalTerm .nonContentious :=
+  ⟨"신청", "제31조", "이 편에서 “신청”이란 신청과 신고를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조. 제1편의 적용 범위. -/
 abbrev scope (nonContentious withinCourtJurisdiction specialRule : Prop) :=

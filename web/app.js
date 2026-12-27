@@ -87,7 +87,7 @@ function leanHTML(code) {
     const comment=inComment||line.startsWith('--')
     if(line.includes('-/'))inComment=false
     const body=comment?'<em>'+escapeHTML(line)+'</em>':escapeHTML(line)
-      .replace(/\b(def|abbrev|structure|inductive|where|deriving|if|then|else|match|with|variable|namespace|end|fun|let|some|none|do|return)\b|\b(Prop|Type|Nat|Bool|Int|Rat|List|String|Option|Array|Vote|Number|Repr|DecidableEq)\b|\b\d+\b|[∀∃→∨∧↔≤≥¬]/g,
+      .replace(/\b(def|abbrev|structure|inductive|where|deriving|if|then|else|match|with|variable|namespace|end|fun|let|some|none|do|return)\b|\b(Prop|Type|Nat|Bool|Int|Rat|List|String|Option|Array|Vote|Number|Repr|DecidableEq|LegalTerm|Institution)\b|\b\d+\b|[∀∃→∨∧↔≤≥¬]/g,
       (s,k,t)=>'<b class="'+(k?'key':t?'type':'val')+'">'+s+'</b>')
     return '<span class="line" data-no="'+(i+1)+'">'+(body||' ')+'</span>'
   }).join('')
@@ -115,10 +115,11 @@ function references(c,l) {
 function structure(c,l,focus) {
   const row=(k,t)=>'<div><dt>'+k+'</dt><dd>'+escapeHTML(t)+'</dd></div>'
   const extracted=c.when||c.except||c.form
+  const declarations=(c.declarations||[]).map(d=>d.kind==='용어 정의'?d.name:d.name+' ('+d.kind+')')
   return '<section class="struct '+(focus===c.i?'focused':'')+'"><div class="structTitle"><strong>'+numberLabel(c)+'</strong>'+
     (c.form?'<span class="form">'+c.form+'</span>':'')+c.reasons.map(chip).join('')+'</div>'+
     '<dl>'+(c.when?row('조건',c.when):'')+(c.except?row('예외',c.except):'')+
-    row(extracted?'효과':'원문',c.effect)+references(c,l)+'</dl>'+
+    row(extracted?'효과':'원문',c.effect)+(declarations.length?row('선언',declarations.join(' · ')):'')+references(c,l)+'</dl>'+
     (c.reasons.length?'<p class="why">'+criteria[c.reasons[0]].why+'</p>':'')+'</section>'
 }
 const sourcePath=l=>'https://github.com/KDS5601/Korean_Law_Lean/blob/main/KoreanLaw/'+l.module+'.lean'
@@ -136,6 +137,8 @@ function renderRead(l,j,focus){
   const nav=(k,dir,title)=>'<button class="step" data-step="'+k+'" aria-label="'+title+'" title="'+title+'" '+(l.articles[j+k]?'':'disabled')+'>'+icon(dir)+'</button>'
   const code=leanSource(l,a)
   const noCode='삭제 표시가 있는 조문입니다.'
+  const declared=a.clauses.flatMap(c=>c.declarations||[])
+  const badge=declared.length?(declared.every(d=>d.kind==='용어 정의')?'용어 선언 ':declared.every(d=>d.kind!=='용어 정의')?'설치 선언 ':'선언 ')+declared.length+'개':a.code?'개별 정의':'구조 조회'
   const count=a.clauses.filter(c=>c.reasons.length).length
   document.title=l.name+' '+a.title+' · 한국법 Lean'
   $('main').innerHTML='<div class="headline"><div><h1>'+escapeHTML(l.name)+'</h1><div class="meta">'+icon('calendar')+escapeHTML(l.description.replaceAll('] [','   ·   ').replace(/[\[\]]/g,''))+'</div></div>'+
@@ -144,14 +147,27 @@ function renderRead(l,j,focus){
     link(l.url)+'국가법령정보센터 '+icon('external')+'</a></div>'+
     '<div class="pair"><section class="original box"><div class="boxHead">'+icon('book')+'법령 원문<button class="utility" data-copy="law" aria-label="원문 복사" title="원문 복사">'+icon('copy')+'</button></div>'+
     '<div class="paper"><h2>'+escapeHTML(a.title.replace('조(','조 ('))+'</h2>'+sourceText(a,focus)+'</div></section>'+
-    '<section class="lean box"><div class="boxHead">'+icon('code')+'Lean 4'+(code?'<span class="badge">'+(a.code?'개별 정의':'구조 조회')+'</span>':'')+
+    '<section class="lean box"><div class="boxHead">'+icon('code')+'Lean 4'+(code?'<span class="badge">'+badge+'</span>':'')+
+    (a.logicLine?'<button id="logicJump" type="button">추가 정의 ↓</button>':'')+
     (code?'<button class="utility" data-copy="code" aria-label="Lean 코드 복사" title="Lean 코드 복사">'+icon('copy')+'</button>':'')+'</div>'+
     (code?'<pre><code>'+leanHTML(code)+'</code></pre><div class="codeLink">'+link(a.code?sourcePath(l)+'#L'+a.line:sourcePath({module:'Translation'}))+escapeHTML(a.code?l.module:'Translation')+'.lean '+icon('external')+'</a></div>':
     '<div class="noCode">'+icon('code')+'<strong>'+noCode+'</strong>'+'</div>')+'</section></div>'+
     (a.deleted?'':'<div class="secHead"><h2>'+icon('tree')+'문장별 구조</h2>'+(count?'<a class="flag" href="#review/'+l.seq+'">이 법령의 미분리 문장 '+icon('arrow')+'</a>':'')+
       '<button class="help" data-more="method">'+icon('info')+' 표시 기준</button></div><div class="structs">'+a.clauses.map(c=>structure(c,l,focus)).join('')+'</div>')+
-    '<footer>개별 정의는 조문의 일부만 다룰 수 있습니다. 미분리 표시는 Lean의 번역 상태를 뜻합니다. 법문 수정을 권고하지 않습니다.</footer>'
+    '<footer>선언은 용어와 기관을 참조하기 위한 Lean 코드입니다. 개별 정의는 조문의 일부만 다룰 수 있습니다. 미분리 표시는 Lean의 번역 상태를 뜻합니다. 법문 수정을 권고하지 않습니다.</footer>'
   $('jump').onclick=()=>openSearch(true)
+  if(a.logicLine){
+    const pre=$('main').querySelector('.lean pre')
+    const target=pre.querySelector('[data-no="'+a.logicLine+'"]')
+    const jump=$('logicJump')
+    const atDefinition=()=>target.getBoundingClientRect().top-pre.getBoundingClientRect().top<pre.clientHeight-12 && pre.scrollTop>0
+    pre.onscroll=()=>{jump.textContent=atDefinition()?'선언 ↑':'추가 정의 ↓'}
+    jump.onclick=()=>{
+      const delta=target.getBoundingClientRect().top-pre.getBoundingClientRect().top
+      pre.scrollTop=atDefinition()?0:pre.scrollTop+delta-12
+    }
+    requestAnimationFrame(()=>{jump.hidden=pre.scrollHeight<=pre.clientHeight})
+  }
   if(Number.isInteger(focus)){
     const line=$('line'+focus)
     if(line)requestAnimationFrame(()=>line.scrollIntoView({block:'center'}))
@@ -281,6 +297,7 @@ function showMore(type){
     '<p><strong>개별 Lean 명제</strong>는 정의마다 독립적으로 검사합니다. 명제 자체, 전제 또는 전제와 결론을 함께 가정해 모순을 증명하고 Lean 커널이 확인한 경우에만 그 이유를 표시합니다.</p>'+
     '<p><strong>검사 범위</strong>에는 삭제되지 않은 본문이 들어갑니다. 문구 대조에서는 열거 항목이나 미분리 문장이 딸린 경우를 건너뜁니다. 문맥에 따라 같은 단어의 뜻이 달라지거나 표현이 다르면 오탐과 누락이 생길 수 있습니다. 전문·부칙과 법률의 우선순위는 검사하지 않습니다.</p>':
     type==='method'?
+    '<p><strong>용어 선언</strong>은 법령별 용어와 근거 조항, 정의 문언을 담습니다. <strong>설치 선언</strong>은 기관의 명칭과 설치 근거를 기록합니다. 설치 의무·재량 표시는 해당 문구를 읽은 결과로, 실제 설치 여부나 적용 조건은 별도로 확인해야 합니다.</p>'+
     '<p><strong>개별 정의</strong>는 조문에 명시된 내용 중 일부를 직접 옮긴 Lean 코드입니다. 파일의 공통 자료형과 보조 정의는 GitHub에서 볼 수 있습니다.</p>'+
     '<p><strong>문장별 구조</strong>는 번호 없는 본문이나 한 항을 단위로 표시합니다. 조건·단서 및 문장 끝 표현을 자동으로 분리합니다. 호와 목은 원문에서 함께 확인하세요.</p>'+
     '<p><strong>소속·정의·약칭</strong> 아래의 링크를 누르면 번역에 사용한 근거 조문이 열립니다. 해당 시행본의 본문과 호·목에서 용어를 찾습니다. 단서와 다른 법령의 인용은 원문을 확인하세요.</p>'+

@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 112신고의 운영 및 처리에 관한 법률 -/
 
 namespace KoreanLaw.Report112
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«112» : LegalTerm .report112 :=
+  ⟨"112", "제2조제1호", "“112”란 「전기통신사업법」 제48조에 따른 전기통신번호자원 관리계획에 따라 부여하는 특수번호인 112를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«112신고» : LegalTerm .report112 :=
+  ⟨"112신고", "제2조제2호", "“112신고”란 범죄나 각종 사건ㆍ사고 등 위급한 상황이 발생하였거나 발생할 것이 예상될 때 그 피해자 또는 이를 인지한 사람이 112를 이용한 음성, 문자 신고와 그 밖의 인터넷, 영상, 스마트기기 등을 통하여 신고하는 것을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제1조. 생명·신체 및 재산 보호와 공공의 안녕·질서 유지. -/
 abbrev purpose (life body property publicPeace order : Prop) :=

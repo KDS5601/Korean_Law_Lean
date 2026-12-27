@@ -1,8 +1,37 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 채용절차의 공정화에 관한 법률 -/
 
 namespace KoreanLaw.HiringProcedures
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«구인자» : LegalTerm .hiringProcedures :=
+  ⟨"구인자", "제2조제1호", "“구인자”란 구직자를 채용하려는 자를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«구직자» : LegalTerm .hiringProcedures :=
+  ⟨"구직자", "제2조제2호", "“구직자”란 직업을 구하기 위하여 구인자의 채용광고에 응시하는 사람을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«기초심사자료» : LegalTerm .hiringProcedures :=
+  ⟨"기초심사자료", "제2조제3호", "“기초심사자료”란 구직자의 응시원서, 이력서 및 자기소개서를 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«입증자료» : LegalTerm .hiringProcedures :=
+  ⟨"입증자료", "제2조제4호", "“입증자료”란 학위증명서, 경력증명서, 자격증명서 등 기초심사자료에 기재한 사항을 증명하는 모든 자료를 말한다."⟩
+
+/-- 제2조제5호. 정의 선언. -/
+def «정의».«심층심사자료» : LegalTerm .hiringProcedures :=
+  ⟨"심층심사자료", "제2조제5호", "“심층심사자료”란 작품집, 연구실적물 등 구직자의 실력을 알아볼 수 있는 모든 물건 및 자료를 말한다."⟩
+
+/-- 제2조제6호. 정의 선언. -/
+def «정의».«채용서류» : LegalTerm .hiringProcedures :=
+  ⟨"채용서류", "제2조제6호", "“채용서류”란 기초심사자료, 입증자료, 심층심사자료를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조. 상시 근로자 수와 국가ㆍ지방자치단체 공무원 채용의 적용 제외. -/
 abbrev covered (regularWorkers : Nat) (stateOrLocalGovernment recruitingOfficials : Prop) : Prop :=

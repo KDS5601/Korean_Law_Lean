@@ -1,8 +1,29 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 상업등기법 -/
 
 namespace KoreanLaw.CommercialRegistration
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«상업등기» : LegalTerm .commercialRegistration :=
+  ⟨"상업등기", "제2조제1호", "\"상업등기\"란 「상법」 또는 다른 법령에 따라 상인 또는 합자조합에 관한 일정한 사항을 등기부에 기록하는 것 또는 그 기록 자체를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«등기부» : LegalTerm .commercialRegistration :=
+  ⟨"등기부", "제2조제2호", "\"등기부\"란 전산정보처리조직에 의하여 입력ㆍ처리된 등기정보자료를 대법원규칙으로 정하는 바에 따라 편성한 것을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«등기부부본자료» : LegalTerm .commercialRegistration :=
+  ⟨"등기부부본자료", "제2조제3호", "\"등기부부본자료\"(登記簿副本資料)란 등기부와 동일한 내용으로 보조기억장치에 기록된 자료를 말한다."⟩
+
+/-- 제2조제4호. 정의 선언. -/
+def «정의».«등기기록» : LegalTerm .commercialRegistration :=
+  ⟨"등기기록", "제2조제4호", "\"등기기록\"이란 하나의 회사ㆍ합자조합ㆍ상호, 한 사람의 미성년자ㆍ법정대리인ㆍ지배인에 관한 등기정보자료를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항. 상업등기 신청의 접수 간주 시각. -/
 abbrev deemedReceipt (storageTime receiptTime : Nat) : Prop := receiptTime = storageTime

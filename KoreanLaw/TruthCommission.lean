@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 진실ㆍ화해를 위한 과거사정리 기본법 -/
 
 namespace KoreanLaw.TruthCommission
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제4조제1항. 설치 선언. -/
+def «설치».«진실ㆍ화해를위한과거사정리위원회» : Institution .truthCommission :=
+  ⟨"진실ㆍ화해를위한과거사정리위원회", "제4조제1항", .required, "이 법에서 정하는 업무를 수행하기 위하여 진실ㆍ화해를위한과거사정리위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+/-- 제7조제1항. 설치 선언. -/
+def «설치».«소위원회» : Institution .truthCommission :=
+  ⟨"소위원회", "제7조제1항", .optional, "위원회는 진실규명 등 그 밖의 위원회 업무의 일부를 수행하게 하기 위하여 소위원회를 둘 수 있다."⟩
+
+/-- 제20조제1항. 설치 선언. -/
+def «설치».«징계위원회» : Institution .truthCommission :=
+  ⟨"징계위원회", "제20조제1항", .required, "위원회 직원의 징계처분을 의결하기 위하여 위원회에 징계위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항. 피해자 등의 권리 등. -/
 abbrev submissions (victim bereavedFamily inquiryUnderArticle2 rightToSubmitViews : Prop) : Prop :=

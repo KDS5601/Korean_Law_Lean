@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 스토킹방지 및 피해자보호 등에 관한 법률 -/
 
 namespace KoreanLaw.StalkingPrevention
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«스토킹» : LegalTerm .stalkingPrevention :=
+  ⟨"스토킹", "제2조제1호", "\"스토킹\"이란 「스토킹범죄의 처벌 등에 관한 법률」 제2조제1호에 따른 스토킹행위 및 같은 조 제2호에 따른 스토킹범죄를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«스토킹행위자» : LegalTerm .stalkingPrevention :=
+  ⟨"스토킹행위자", "제2조제2호", "\"스토킹행위자\"란 스토킹을 한 사람을 말한다."⟩
+
+/-- 제2조제3호. 정의 선언. -/
+def «정의».«피해자» : LegalTerm .stalkingPrevention :=
+  ⟨"피해자", "제2조제3호", "\"피해자\"란 스토킹으로 직접적인 피해를 입은 사람을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

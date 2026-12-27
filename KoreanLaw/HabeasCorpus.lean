@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 인신보호법 -/
 
 namespace KoreanLaw.HabeasCorpus
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1항. 정의 선언. -/
+def «정의».«피수용자» : LegalTerm .habeasCorpus :=
+  ⟨"피수용자", "제2조제1항", "이 법에서 \"피수용자\"란 자유로운 의사에 반하여 국가, 지방자치단체, 공법인 또는 개인, 민간단체 등이 운영하는 의료시설ㆍ복지시설ㆍ수용시설ㆍ보호시설(이하 \"수용시설\"이라 한다)에 수용ㆍ보호 또는 감금되어 있는 자를 말한다. 다만, 형사절차에 따라 체포ㆍ구속된 자, 수형자 및 「출입국관리법」에 따라 보호된 자는 제외한다."⟩
+
+/-- 제2조제2항. 정의 선언. -/
+def «정의».«수용자» : LegalTerm .habeasCorpus :=
+  ⟨"수용자", "제2조제2항", "이 법에서 \"수용자\"란 수용시설의 장 또는 운영자를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

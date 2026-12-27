@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 공직자윤리법 -/
 
 namespace KoreanLaw.PublicEthics
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제9조제1항. 설치 선언. -/
+def «설치».«공직자윤리위원회» : Institution .publicEthics :=
+  ⟨"공직자윤리위원회", "제9조제1항", .required, "다음 각 호의 사항을 심사ㆍ결정하기 위하여 국회ㆍ대법원ㆍ헌법재판소ㆍ중앙선거관리위원회ㆍ정부ㆍ지방자치단체 및 특별시ㆍ광역시ㆍ특별자치시ㆍ도ㆍ특별자치도교육청에 각각 공직자윤리위원회를 둔다.\n1. 재산등록사항의 심사와 그 결과의 처리\n2. 제8조제12항 후단에 따른 승인\n3. 제18조에 따른 취업제한 여부의 확인 및 취업승인과 제18조의2제3항에 따른 업무취급의 승인\n4. 그 밖에 이 법 또는 다른 법령에 따라 공직자윤리위원회의 권한으로 정한 사항"⟩
+
+/-- 제14조의5제1항. 설치 선언. -/
+def «설치».«주식백지신탁 심사위원회» : Institution .publicEthics :=
+  ⟨"주식백지신탁 심사위원회", "제14조의5제1항", .required, "공개대상자등 및 그 이해관계인이 보유하고 있는 주식의 직무관련성을 심사ㆍ결정하기 위하여 인사혁신처에 주식백지신탁 심사위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조의2제3항. 공직을 이용한 사익 추구ㆍ부정한 특혜 및 직무상 취득 정보의 부당 이용 금지. -/
 abbrev integrity (privateGain improperFavor personalMisuse inducedMisuse : Prop) : Prop :=

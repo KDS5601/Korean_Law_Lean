@@ -23,7 +23,17 @@ private def contextJson (c : Clause) : List (String × Json) := Id.run do
   for t in c.context.terms do
     let kind := if t.kind == .definition then "정의" else "약칭"
     refs := refs.push (entry kind t.word t.source)
-  return if refs.isEmpty then [] else [("refs", Json.arr refs)]
+  let links := if refs.isEmpty then [] else [("refs", Json.arr refs)]
+  if c.declarations.isEmpty then return links
+  let entries := c.declarations.map fun d =>
+    let kind := match d.installation with
+      | none => "용어 정의"
+      | some .required => "설치 의무"
+      | some .optional => "설치 재량"
+      | some .qualified => "설치 조건·예외"
+      | some .jurisdiction => "설치·관할"
+    Json.mkObj [("name", toJson d.name), ("ref", toJson d.citation), ("kind", toJson kind)]
+  return ("declarations", Json.arr entries) :: links
 
 private def clauseJson (c : Clause) : Json :=
   let paragraph := match c.original.part with

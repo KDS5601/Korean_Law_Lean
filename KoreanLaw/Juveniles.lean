@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 소년법 -/
 
 namespace KoreanLaw.Juveniles
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조. 정의 선언. -/
+def «정의».«소년» : LegalTerm .juveniles :=
+  ⟨"소년", "제2조", "이 법에서 \"소년\"이란 19세 미만인 자를 말하며, \"보호자\"란 법률상 감호교육(監護敎育)을 할 의무가 있는 자 또는 현재 감호하는 자를 말한다."⟩
+
+/-- 제2조. 정의 선언. -/
+def «정의».«보호자» : LegalTerm .juveniles :=
+  ⟨"보호자", "제2조", "이 법에서 \"소년\"이란 19세 미만인 자를 말하며, \"보호자\"란 법률상 감호교육(監護敎育)을 할 의무가 있는 자 또는 현재 감호하는 자를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조. 법률상 감호교육 의무가 있거나 현재 감호하는 보호자. -/
 abbrev guardian (legalDuty actualCustody : Prop) : Prop :=

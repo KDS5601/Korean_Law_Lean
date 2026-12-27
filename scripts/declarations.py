@@ -1,0 +1,174 @@
+"""Generate law-scoped Lean symbols. Only explicit naming or establishment creates a symbol."""
+from collections import Counter
+from dataclasses import dataclass
+import json
+import re
+
+BEGIN = "-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)"
+END = "-- 법정 용어와 설치기관 선언 끝"
+LABEL = re.compile(r'^(?:정의(?: 등)?|定義|용어의 (?:정의|뜻)|.+의 정의(?: 등| 및 구분)?)$')
+PREFIX = re.compile(r'^(?:[①-⑳]|\d+(?:의\d+)?\.)\s*')
+CLEAN = str.maketrans({"“": '"', "”": '"'})
+# Hanja glosses and embedded abbreviations do not belong to the name.
+QUOTED = re.compile(
+    r'(?P<words>"[^"]+"(?:\s*(?:또는|및|,|ㆍ)\s*"[^"]+")*)'
+    r'(?:\([^()"]+\))?\s*(?:이?란|이?라 함은|은 |는 )')
+HEADER = re.compile(r'(?:이 (?:법|편|장|절|조|항)에서(?: 사용하는)?|본법에서|'
+                    r'제[^"()]{1,60}(?:에서|의))\s*(?=")')
+NAMED = r'(?P<name>[가-힣0-9ㆍ·]*위원회)(?:\(이하 [^)]*?"(?P<alias>[^"]+)"이?라 한다\))?'
+COMMITTEE = re.compile(
+    NAMED + r'(?:를\s*(?:각각 |각 |지정 또는 )?|는 (?:[^.,()]+ 경우에 )?[가-힣ㆍ ]+ 소속으로 )'
+    r'(?P<verb>둔다|두어야 한다|둘 수 있다|설치(?:ㆍ운영)?'
+    r'(?:한다|할 수 있다|하여야 한다|해야 한다|하고|하며)|두고|두며|두되)(?=[., ]|$)(?! 있)')
+PAIRED = re.compile(NAMED + r'(?:와 | 및 | 또는 )$')
+ALLOCATED = re.compile(r'두는 ([가-힣]+위원회)에서 심리ㆍ재결한다\.')
+OLD = re.compile(r'^(?:본법에서 |본장에서 )?([가-힣 ]+?)이?(?:라 함은|란) ')
+
+
+@dataclass(frozen=True)
+class Symbol:
+    ref: str
+    name: str
+    kind: str
+    wording: str
+
+
+def defined_names(label, text):
+    """Do not interpret references or embedded '이하' aliases as new definitions."""
+    in_definition = bool(LABEL.fullmatch(label))
+    text = PREFIX.sub("", text.translate(CLEAN))
+    text = re.sub(r'\(이하 "[^"]+"이?라 한다\)|\([一-龥豈-﫿]+\)', '', text)
+    intro = HEADER.match(text)
+    start = intro.end() if intro else 0
+    if in_definition and '"' in text:
+        start = text.index('"')
+    if (in_definition or intro) and (m := QUOTED.match(text, start)):
+        if m[0].endswith(("은 ", "는 ")) and not (in_definition and ("말하" in text or "말한다" in text)):
+            return []
+        names = re.findall(r'"([^"]+)"', m['words'])
+        for other in re.finditer(r'말하며,\s*', text[m.end():]):
+            if nxt := QUOTED.match(text, m.end() + other.end()):
+                names.extend(re.findall(r'"([^"]+)"', nxt['words']))
+        return names
+    if not in_definition and text.startswith('"') and (m := QUOTED.match(text)):
+        if '말한다' in text and ('란' in m[0] or '라 함은' in m[0]):
+            return re.findall(r'"([^"]+)"', m['words'])
+    if not in_definition:
+        return []
+    if m := OLD.match(text):
+        return [m[1]]
+    if label.endswith("의 정의"):
+        subject = label.removesuffix("의 정의")
+        if text.startswith(subject + "은 다음") or subject + "으로 한다." in text:
+            return [subject]
+        return re.findall(r'([가-힣]+)이라 (?:하고|한다\.)', text)
+    return []
+
+
+def committee_names(label, head, match):
+    """Keep a multi-word title when the heading and the actual installation agree."""
+    stem = match["name"]
+    before = head[:match.start()]
+    name = stem
+    if stem in label:
+        words = label.split(stem, 1)[0].split()
+        for i in range(len(words)):
+            candidate = " ".join(words[i:] + [stem])
+            if (before + stem).endswith(candidate):
+                name = candidate
+                break
+    prefix = (before + stem).removesuffix(name)
+    # 중앙/지방 공동주택관리 분쟁조정위원회 등은 같은 항에도 따로 설치된다.
+    if m := re.search(r'(?:^| )(중앙|지방|시ㆍ도|시ㆍ군ㆍ구|교육공무원|공립대학) $', prefix):
+        name = m[1] + " " + name
+        prefix = prefix[:m.start(1)]
+    if name == "위원회":
+        name = match["alias"]
+    if name and name != "위원회":
+        yield name
+    if other := PAIRED.search(prefix):
+        yield from committee_names(label, prefix, other)
+
+
+def symbols(clauses):
+    for ref, _, label, lines in clauses:
+        item = ""
+        for i, (kind, text) in enumerate(lines):
+            if kind.startswith("detail "):
+                continue
+            clean = text.split(" <")[0]
+            loc = ref
+            if kind.startswith("item "):
+                n, sub = re.findall(r'\d+', kind)
+                item = f"제{n}호" + (f"의{sub}" if sub != "0" else "")
+                loc += item
+            elif kind.startswith("subitem "):
+                loc += item + kind.split('"')[1] + "목"
+                clean = re.sub(r'^[가-힣]\.\s*', '', clean)
+            names = defined_names(label, clean)
+            if names:
+                parts = [PREFIX.sub("", clean)]
+                for part, detail in lines[i + 1:]:
+                    if (i and part.startswith("item ")) or (kind.startswith("subitem ") and part.startswith("subitem ")):
+                        break
+                    parts.append(detail.split(" <")[0])
+                for name in names:
+                    yield Symbol(loc, name, "term", "\n".join(parts))
+            if i or label == "목적":
+                continue
+            head = PREFIX.sub("", clean)
+            wording = "\n".join([head, *(s.split(" <")[0] for _, s in lines[1:])])
+            modes = {}
+            normalized = head.translate(CLEAN)
+            for match in COMMITTEE.finditer(normalized):
+                for name in committee_names(label, normalized, match):
+                    mode = "optional" if "수 있다" in match["verb"] else "required"
+                    if ("다만," in head or "필요한 경우에" in match[0]
+                            or name in modes and modes[name] != mode):
+                        mode = "qualified"
+                    modes[name] = mode
+            for name, mode in modes.items():
+                yield Symbol(ref, name, mode, wording)
+            if m := ALLOCATED.search(head):
+                yield Symbol(ref, m[1], "jurisdiction", wording)
+
+
+def render(module, clauses):
+    entries = list(symbols(clauses))
+    counts = Counter((e.kind == "term", e.name) for e in entries)
+    seen = set()
+    code = module[0].lower() + module[1:]
+    for e in entries:
+        is_term = e.kind == "term"
+        group, ty = ("정의", "LegalTerm") if is_term else ("설치", "Institution")
+        name = e.name if counts[is_term, e.name] == 1 else f"{e.name}_{e.ref}"
+        if any(c in name for c in "«»\n") or (group, name) in seen:
+            raise ValueError(f"{module} {e.ref} {name}")
+        seen.add((group, name))
+        mode = "" if is_term else f".{e.kind}, "
+        word = json.dumps(e.name, ensure_ascii=False)
+        wording = json.dumps(e.wording, ensure_ascii=False)
+        yield (f"/-- {e.ref}. {group} 선언. -/\n"
+               f"def «{group}».«{name}» : {ty} .{code} :=\n"
+               f'  ⟨{word}, "{e.ref}", {mode}{wording}⟩')
+
+
+def refresh(module, old, clauses):
+    if BEGIN in old or END in old:
+        if old.count(BEGIN) != 1 or old.count(END) != 1:
+            raise ValueError(f"{module}: broken declaration boundary")
+        before, _, rest = old.partition(BEGIN)
+        _, _, after = rest.partition(END + "\n\n")
+        if not after:
+            raise ValueError(f"{module}: missing end of declaration section")
+        old = before + after
+    definitions = list(render(module, clauses))
+    if not definitions:
+        return old
+    start = f"namespace KoreanLaw.{module}\n\n"
+    if start not in old:
+        raise ValueError(f"{module}: missing namespace")
+    if "import KoreanLaw.Declaration\n" not in old:
+        old = "import KoreanLaw.Declaration\n" + old
+    block = "\n\n".join([BEGIN, *definitions, END]) + "\n\n"
+    return old.replace(start, start + block, 1)

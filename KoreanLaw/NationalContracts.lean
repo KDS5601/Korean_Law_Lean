@@ -1,8 +1,17 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국가를 당사자로 하는 계약에 관한 법률 -/
 
 namespace KoreanLaw.NationalContracts
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제29조제1항. 설치 선언. -/
+def «설치».«국가계약분쟁조정위원회» : Institution .nationalContracts :=
+  ⟨"국가계약분쟁조정위원회", "제29조제1항", .required, "국가를 당사자로 하는 계약에서 발생하는 분쟁을 심사ㆍ조정하게 하기 위하여 재정경제부에 국가계약분쟁조정위원회(이하 \"위원회\"라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제4조제1항. 국제입찰에 따른 정부조달계약의 범위 중 열거된 호 중 하나 이상에 해당하는 조건. -/
 abbrev anyItem4p1

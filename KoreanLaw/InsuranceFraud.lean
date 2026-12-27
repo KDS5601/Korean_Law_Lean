@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 보험사기방지 특별법 -/
 
 namespace KoreanLaw.InsuranceFraud
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1호. 정의 선언. -/
+def «정의».«보험사기행위» : LegalTerm .insuranceFraud :=
+  ⟨"보험사기행위", "제2조제1호", "\"보험사기행위\"란 보험사고의 발생, 원인 또는 내용에 관하여 보험자를 기망하여 보험금을 청구하는 행위를 말한다."⟩
+
+/-- 제2조제2호. 정의 선언. -/
+def «정의».«보험회사» : LegalTerm .insuranceFraud :=
+  ⟨"보험회사", "제2조제2호", "\"보험회사\"란 「보험업법」 제4조에 따른 허가를 받아 보험업을 경영하는 자를 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 -- 이 아래는 scripts/translate_rules.py로 조문에서 추출한 부분 조건입니다.
 

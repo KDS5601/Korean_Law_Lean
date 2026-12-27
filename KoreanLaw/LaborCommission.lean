@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 노동위원회법 -/
 
 namespace KoreanLaw.LaborCommission
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제2항. 설치 선언. -/
+def «설치».«지방노동위원회» : Institution .laborCommission :=
+  ⟨"지방노동위원회", "제2조제2항", .required, "중앙노동위원회와 지방노동위원회는 고용노동부장관 소속으로 두며, 지방노동위원회의 명칭ㆍ위치 및 관할구역은 대통령령으로 정한다."⟩
+
+/-- 제2조제2항. 설치 선언. -/
+def «설치».«중앙노동위원회» : Institution .laborCommission :=
+  ⟨"중앙노동위원회", "제2조제2항", .required, "중앙노동위원회와 지방노동위원회는 고용노동부장관 소속으로 두며, 지방노동위원회의 명칭ㆍ위치 및 관할구역은 대통령령으로 정한다."⟩
+
+/-- 제2조제3항. 설치 선언. -/
+def «설치».«특별노동위원회» : Institution .laborCommission :=
+  ⟨"특별노동위원회", "제2조제3항", .qualified, "특별노동위원회는 관계 법률에서 정하는 사항을 관장하기 위하여 필요한 경우에 해당 사항을 관장하는 중앙행정기관의 장 소속으로 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제17조제2항. 부문별 위원회의 전원 출석과 출석위원 과반수 찬성. 제3항 특례는 별도. -/
 abbrev panelPasses (v : Vote) : Prop :=

@@ -1,8 +1,25 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 국토기본법 -/
 
 namespace KoreanLaw.NationalTerritory
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제6조제1항. 정의 선언. -/
+def «정의».«국토계획» : LegalTerm .nationalTerritory :=
+  ⟨"국토계획", "제6조제1항", "이 법에서 \"국토계획\"이란 국토를 이용ㆍ개발 및 보전할 때 미래의 경제적ㆍ사회적 변동에 대응하여 국토가 지향하여야 할 발전 방향을 설정하고 이를 달성하기 위한 계획을 말한다."⟩
+
+/-- 제26조제1항. 설치 선언. -/
+def «설치».«국토정책위원회» : Institution .nationalTerritory :=
+  ⟨"국토정책위원회", "제26조제1항", .required, "국토계획 및 정책에 관한 중요 사항을 심의하기 위하여 국무총리 소속으로 국토정책위원회를 둔다."⟩
+
+/-- 제28조제1항. 설치 선언. -/
+def «설치».«분과위원회» : Institution .nationalTerritory :=
+  ⟨"분과위원회", "제28조제1항", .required, "국토정책위원회의 업무를 효율적으로 수행하기 위하여 대통령령으로 정하는 바에 따라 분야별로 분과위원회를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제3조제1항. 지역 특성에 따른 발전과 자립적 경쟁력을 위한 국토 여건 조성. -/
 abbrev balancedDevelopment (state localGov distinctRegionalDevelopment autonomousCompetitiveness livingConditions : Prop) : Prop :=

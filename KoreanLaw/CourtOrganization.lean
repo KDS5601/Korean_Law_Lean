@@ -1,8 +1,41 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 법원조직법 -/
 
 namespace KoreanLaw.CourtOrganization
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제25조제1항. 설치 선언. -/
+def «설치».«사법정책자문위원회» : Institution .courtOrganization :=
+  ⟨"사법정책자문위원회", "제25조제1항", .optional, "대법원장은 필요하다고 인정할 경우에는 대법원장의 자문기관으로 사법정책자문위원회를 둘 수 있다."⟩
+
+/-- 제25조의2제1항. 설치 선언. -/
+def «설치».«법관인사위원회» : Institution .courtOrganization :=
+  ⟨"법관인사위원회", "제25조의2제1항", .required, "법관의 인사에 관한 중요 사항을 심의하기 위하여 대법원에 법관인사위원회(이하 “인사위원회”라 한다)를 둔다."⟩
+
+/-- 제41조의2제1항. 설치 선언. -/
+def «설치».«대법관후보추천위원회» : Institution .courtOrganization :=
+  ⟨"대법관후보추천위원회", "제41조의2제1항", .required, "대법원장이 제청할 대법관 후보자의 추천을 위하여 대법원에 대법관후보추천위원회(이하 “추천위원회”라 한다)를 둔다."⟩
+
+/-- 제48조제1항. 설치 선언. -/
+def «설치».«법관징계위원회» : Institution .courtOrganization :=
+  ⟨"법관징계위원회", "제48조제1항", .required, "대법원에 법관징계위원회를 둔다."⟩
+
+/-- 제74조의5제1항. 설치 선언. -/
+def «설치».«운영위원회_제74조의5제1항» : Institution .courtOrganization :=
+  ⟨"운영위원회", "제74조의5제1항", .required, "사법연수원에 교육의 기본방향, 교과과정, 그 밖에 대법원규칙으로 정하는 사법연수원의 운영과 교육에 관한 중요 사항을 심의하기 위하여 운영위원회를 둔다."⟩
+
+/-- 제76조의6제1항. 설치 선언. -/
+def «설치».«운영위원회_제76조의6제1항» : Institution .courtOrganization :=
+  ⟨"운영위원회", "제76조의6제1항", .required, "사법정책연구원의 운영과 연구에 관한 중요사항을 심의하기 위하여 사법정책연구원에 운영위원회를 둔다."⟩
+
+/-- 제81조의2제1항. 설치 선언. -/
+def «설치».«양형위원회» : Institution .courtOrganization :=
+  ⟨"양형위원회", "제81조의2제1항", .required, "형(刑)을 정할 때 국민의 건전한 상식을 반영하고 국민이 신뢰할 수 있는 공정하고 객관적인 양형(量刑)을 실현하기 위하여 대법원에 양형위원회(이하 “위원회”라 한다)를 둔다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제2조제1항. 헌법상 예외를 제외한 법률상 쟁송의 심판. -/
 abbrev jurisdiction (dispute constitutionalException courtAdjudicates : Prop) :=

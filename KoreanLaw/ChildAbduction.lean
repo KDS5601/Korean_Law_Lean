@@ -1,8 +1,21 @@
+import KoreanLaw.Declaration
 import KoreanLaw.Core
 
 /-! 헤이그 국제아동탈취협약 이행에 관한 법률 -/
 
 namespace KoreanLaw.ChildAbduction
+
+-- 법정 용어와 설치기관 선언 시작 (scripts/translate_rules.py)
+
+/-- 제2조제1항제1호. 정의 선언. -/
+def «정의».«아동» : LegalTerm .childAbduction :=
+  ⟨"아동", "제2조제1항제1호", "“아동”이란 「국제적 아동탈취의 민사적 측면에 관한 협약」(이하 “협약”이라 한다) 제4조에 따라 협약의 적용을 받는 16세 미만인 사람을 말한다."⟩
+
+/-- 제2조제1항제2호. 정의 선언. -/
+def «정의».«중앙당국» : LegalTerm .childAbduction :=
+  ⟨"중앙당국", "제2조제1항제2호", "“중앙당국”이란 협약 제6조에 따라 지정되어 협약에 따른 아동반환 지원 등의 역할을 수행하는 각 체약국의 국가기관을 말한다."⟩
+
+-- 법정 용어와 설치기관 선언 끝
 
 /-- 제5조제2항. 협약 제27조에 따라 신청 수리를 거절할 수 있는 사유. -/
 abbrev mayDecline (requirementsMet clearlyUngrounded : Prop) : Prop :=
